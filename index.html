@@ -10024,11 +10024,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }, 100);
       }
 
-      async function loadDailyLeaderboard(dayKey = getDailyDayKey(0)) {
+      async function loadDailyLeaderboard(dayKey = getDailyDayKey(0), saveErrorMsg = "") {
         const client = ensureSupabaseClient();
         if (!client) {
           dEl.topStatus.textContent = "Supabase не подключён";
-          dEl.topList.innerHTML = `<div class="history-empty">Нет подключения к базе данных.</div>`;
+          dEl.topList.innerHTML = `<div class="history-empty">Не загрузилась библиотека Supabase. Проверь интернет или отключи блокировщик рекламы.</div>`;
           return;
         }
 
@@ -10045,17 +10045,30 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             .limit(20);
 
           if (error) {
-            dEl.topList.innerHTML = `<div class="history-empty">Не удалось загрузить Топ дня.</div>`;
+            console.error("Daily leaderboard error:", error);
+            let reason = error.message || "Ошибка запроса";
+            if (error.code === "42P01" || error.code === "PGRST205") {
+              reason = "Таблица daily_results не найдена в Supabase (выполни SQL-скрипт).";
+            } else if (error.code === "42501") {
+              reason = "Нет прав RLS на чтение таблицы daily_results.";
+            }
+            dEl.topStatus.textContent = "⚠️ Ошибка загрузки Топа";
+            dEl.topList.innerHTML = `<div class="history-empty">Не удалось загрузить Топ дня: ${reason}</div>`;
             return;
           }
 
           const rows = Array.isArray(data) ? data : [];
           const myKey = getOrCreateDailyPlayerKey();
-          dEl.topStatus.textContent = `🏆 Топ дня (${dayKey}) • Игроков: ${rows.length}`;
+          dEl.topStatus.textContent = saveErrorMsg
+            ? `⚠️ ${saveErrorMsg}`
+            : `🏆 Топ дня (${dayKey}) • Игроков: ${rows.length}`;
           dEl.topList.innerHTML = "";
 
           if (rows.length === 0) {
-            dEl.topList.innerHTML = `<div class="history-empty">Сегодня пока никто не прошёл дейлик. Будь первым!</div>`;
+            const emptyMsg = saveErrorMsg
+              ? `Не удалось сохранить твой результат (${saveErrorMsg}).`
+              : "Сегодня пока никто не прошёл дейлик. Будь первым!";
+            dEl.topList.innerHTML = `<div class="history-empty">${emptyMsg}</div>`;
             return;
           }
 
@@ -10104,19 +10117,21 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             dEl.topList.appendChild(card);
           });
         } catch (e) {
+          console.error("Daily leaderboard exception:", e);
+          dEl.topStatus.textContent = "⚠️ Ошибка сети";
           dEl.topList.innerHTML = `<div class="history-empty">Ошибка сети при загрузке рейтинга.</div>`;
         }
       }
 
       async function submitDailyToSupabase(dayKey, correctCount, timeMs, pattern, streakCount) {
         const client = ensureSupabaseClient();
-        if (!client) return;
+        if (!client) return "Нет подключения к Supabase";
 
         const prof = getSanitizedProfilePayload();
         const playerKey = getOrCreateDailyPlayerKey();
 
         try {
-          await client.from("daily_results").insert({
+          const { error } = await client.from("daily_results").insert({
             day_key: dayKey,
             player_key: playerKey,
             player_name: prof.nickname,
@@ -10127,7 +10142,20 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             pattern,
             streak: streakCount
           });
-        } catch (e) {}
+
+          if (error) {
+            // 23505 = игрок уже отправлял результат сегодня, это не критическая ошибка
+            if (error.code === "23505") return "";
+            console.error("Daily submit error:", error);
+            if (error.code === "42501") return "Нет прав RLS на запись (INSERT)";
+            if (error.code === "42P01" || error.code === "PGRST205") return "Таблица daily_results не создана";
+            return error.message || "Ошибка сохранения результата";
+          }
+          return "";
+        } catch (e) {
+          console.error("Daily submit exception:", e);
+          return "Ошибка сети при отправке результата";
+        }
       }
 
       function prepareDailyVocabTools(q, correctAnswerText) {
@@ -10523,8 +10551,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
 
         renderDailySummaryView(resultObj, streak);
-        await submitDailyToSupabase(dayKey, correctCount, timeMs, pattern, streak.current);
-        loadDailyLeaderboard(dayKey);
+        const saveErr = await submitDailyToSupabase(dayKey, correctCount, timeMs, pattern, streak.current);
+loadDailyLeaderboard(dayKey, saveErr);
       }
 
       function openDailyScreen() {
