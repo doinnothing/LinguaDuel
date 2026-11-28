@@ -3433,6 +3433,99 @@
     .auth-msg.err { display: block; background: var(--danger-bg); color: var(--danger-text); border: 1.5px solid var(--danger-color); }
     .auth-msg.ok  { display: block; background: var(--success-bg); color: var(--success-text); border: 1.5px solid var(--success-color); }
     .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    /* ==========================================================================
+       10. DAILY CHALLENGE & STREAK STYLES
+       ========================================================================== */
+    .rank-pill.streak-pill {
+      background: var(--stakes-bg);
+      border-color: var(--stakes-border);
+      color: var(--stakes-text);
+    }
+
+    .daily-trigger-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface));
+      border: 2px solid var(--accent-color);
+      box-shadow: 0 4px 0 var(--accent-shadow);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .daily-trigger-btn:hover {
+      filter: brightness(1.03);
+    }
+
+    .daily-trigger-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--accent-shadow);
+    }
+
+    .daily-trigger-btn.done {
+      border-color: var(--success-color);
+      box-shadow: 0 4px 0 var(--success-shadow);
+      background: linear-gradient(135deg, var(--success-bg), var(--bg-surface));
+    }
+
+    .daily-trigger-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .daily-wordle-grid {
+      font-size: 20px;
+      letter-spacing: 3px;
+      background: var(--bg-inset);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: center;
+      user-select: all;
+    }
+
+    .daily-top-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 5px 0 var(--shadow-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .daily-top-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .daily-streak-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--stakes-bg);
+      border: 2px solid var(--stakes-border);
+      color: var(--stakes-text);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
   </style>
 </head>
 <body>
@@ -3683,10 +3776,18 @@
             <div class="profile-rank-row">
               <span id="profile-rank-badge" class="rank-pill">🌱 Новичок • 0 ELO</span>
               <span id="profile-rank-next" class="rank-next-hint">До «Путник»: 50</span>
+              <span id="profile-streak-badge" class="rank-pill streak-pill">🔥 0 дн.</span>
             </div>
           </div>
         </div>
 
+        <button type="button" id="btn-open-daily" class="daily-trigger-btn">
+          <div>
+            <span class="history-trigger-left">🔥 Дейлик дня (10 вопросов)</span>
+            <span id="daily-trigger-sub" class="daily-trigger-sub">2 A0 • 4 A1 • 4 A2–B1 • Топ дня</span>
+          </div>
+          <span id="daily-lobby-pill" class="history-wl-counter">Играть →</span>
+        </button>
         <button type="button" id="btn-open-history" class="history-trigger-btn">
           <span class="history-trigger-left">📜 История игр</span>
           <span id="history-wl-counter" class="history-wl-counter">В: 0 / П: 0</span>
@@ -4188,6 +4289,136 @@
         <button type="button" id="btn-review-summary-back" class="secondary-btn">Вернуться в меню</button>
       </div>
     </section>
+    <!-- ======================================================================
+         SCREEN 5: DAILY CHALLENGE (10 ВОПРОСОВ + СТРИК + ТОП ДНЯ)
+         ====================================================================== -->
+    <section id="screen-daily" class="screen">
+      <!-- Состояние 1: Стартовый экран дейлика -->
+      <div id="daily-intro-card" class="gameover-card" style="display: none;">
+        <div class="gameover-icon">🔥</div>
+        <h2 class="gameover-title">Дейлик дня</h2>
+        <p id="daily-intro-date" class="gameover-sub">Одинаковые 10 вопросов для всех игроков</p>
+
+        <div class="daily-streak-banner">
+          <span id="daily-intro-streak">🔥 Твоя серия: 0 дн.</span>
+          <span id="daily-intro-best">🏆 Рекорд: 0 дн.</span>
+        </div>
+
+        <div class="room-rules-banner">
+          🧩 Состав: 2 A0 • 4 A1 • 4 A2–B1 • ⏱️ На чистое время
+        </div>
+
+        <button type="button" id="btn-daily-start" class="primary-btn">🚀 Начать дейлик</button>
+        <button type="button" id="btn-daily-intro-back" class="secondary-btn">← Вернуться в меню</button>
+      </div>
+
+      <!-- Состояние 2: Прохождение 10 вопросов -->
+      <div id="daily-play-area" style="display: none; flex-direction: column; gap: 12px;">
+        <div class="duel-hud">
+          <div class="review-hud-row">
+            <span class="rank-pill">🔥 Дейлик дня</span>
+            <span id="daily-progress-pill" class="stake-badge">Вопрос 1 / 10</span>
+            <button type="button" id="btn-daily-exit" class="review-back-pill">← В меню</button>
+          </div>
+          <div class="status-strip">
+            <span id="daily-score-text" class="bot-live-indicator">Верно: 0</span>
+            <span id="daily-timer-text" class="timer-text">⏱️ 0.0с</span>
+          </div>
+          <div class="timer-track">
+            <div id="daily-progress-bar" class="timer-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <span id="daily-q-badge" class="q-type-badge">Вопрос</span>
+          <div id="daily-visual-stage" class="visual-stage"></div>
+
+          <div id="daily-audio-stage" class="audio-stage">
+            <div class="audio-controls-row">
+              <button type="button" id="btn-daily-audio-play" class="audio-play-btn">
+                🔊 Послушать фразу
+              </button>
+              <button type="button" id="btn-daily-audio-slow" class="audio-slow-btn" title="Прослушать медленно (0.75x)">
+                🐢 Медленно
+              </button>
+            </div>
+            <details id="daily-audio-spoiler" class="audio-fallback-spoiler">
+              <summary id="daily-audio-spoiler-summary">📝 Показать текст фразы (если не слышно)</summary>
+              <div id="daily-audio-fallback-text" class="audio-fallback-text"></div>
+            </details>
+          </div>
+
+          <div id="daily-prompt" class="question-prompt">Загрузка...</div>
+          <div id="daily-subprompt" class="question-subprompt" style="display:none;"></div>
+
+          <div id="daily-options-list" class="options-list"></div>
+
+          <div id="daily-builder-stage" class="builder-stage">
+            <div id="daily-builder-answer-zone" class="builder-answer-zone"></div>
+            <div id="daily-builder-feedback" class="builder-feedback"></div>
+            <div id="daily-builder-word-bank" class="builder-word-bank"></div>
+          </div>
+
+          <button type="button" id="btn-daily-submit" class="submit-answer-btn" disabled>
+            Проверить ответ
+          </button>
+
+          <div id="daily-result-box" class="round-result-box">
+            <div class="outcome-header">
+              <span id="daily-outcome-title" class="outcome-title">Результат</span>
+              <span id="daily-outcome-pill" class="outcome-dmg-pill">✓</span>
+            </div>
+            <p id="daily-explanation-text" class="explanation-text"></p>
+
+            <div id="daily-vocab-strip" class="vocab-round-strip" style="display: none;">
+              <span class="vocab-round-label">📖 Нажми на слово, чтобы сохранить его в словарь с озвучкой:</span>
+              <div id="daily-vocab-chips" class="vocab-chips-row"></div>
+            </div>
+
+            <button type="button" id="btn-daily-next" class="primary-btn">
+              Следующий вопрос →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Состояние 3: Итог дейлика + шеринг -->
+      <div id="daily-summary-card" class="gameover-card" style="display: none;">
+        <div id="daily-summary-icon" class="gameover-icon">🏆</div>
+        <h2 id="daily-summary-title" class="gameover-title victory">Дейлик пройден!</h2>
+        <p id="daily-summary-sub" class="gameover-sub"></p>
+
+        <div class="daily-streak-banner">
+          <span id="daily-summary-streak">🔥 Серия: 1 дн.</span>
+          <span id="daily-summary-best">🏆 Рекорд: 1 дн.</span>
+        </div>
+
+        <div id="daily-wordle-grid" class="daily-wordle-grid">🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩</div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Правильных ответов</span>
+            <span id="daily-stat-score" class="stat-val">0 / 10</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Чистое время</span>
+            <span id="daily-stat-time" class="stat-val">0.0 сек</span>
+          </div>
+        </div>
+
+        <button type="button" id="btn-daily-share" class="copy-btn">📋 Поделиться результатом</button>
+        <button type="button" id="btn-daily-summary-back" class="secondary-btn">← Вернуться в меню</button>
+      </div>
+
+      <!-- Общий блок: Топ игроков дня из Supabase (виден и до старта, и после финиша) -->
+      <div id="daily-top-card" class="daily-top-card">
+        <div class="history-toolbar">
+          <span id="daily-top-status" class="history-summary-pill">🏆 Топ игроков дня</span>
+          <button type="button" id="btn-refresh-daily-top" class="change-avatar-link">↻ Обновить</button>
+        </div>
+        <div id="daily-top-list" class="daily-top-list"></div>
+      </div>
+    </section>
   </div>
 
   <!-- Supabase JS v2 CDN -->
@@ -4453,7 +4684,8 @@
       friendLobby: document.getElementById("screen-friend-lobby"),
       duel: document.getElementById("screen-duel"),
       gameover: document.getElementById("screen-gameover"),
-      mistakesReview: document.getElementById("screen-mistakes-review")
+      mistakesReview: document.getElementById("screen-mistakes-review"),
+      daily: document.getElementById("screen-daily")
     };
 
     const el = {
@@ -5442,7 +5674,7 @@
         tok.classList.toggle("saved", savedKeys.has(key));
       });
 
-      [el.vocabRoundChips, el.reviewVocabChips].forEach(chipsBox => {
+      [el.vocabRoundChips, el.reviewVocabChips, document.getElementById("daily-vocab-chips")].forEach(chipsBox => {
         if (!chipsBox) return;
         chipsBox.querySelectorAll(".vocab-chip").forEach(chip => {
           const key = (chip.dataset.vocabKey || "").toLowerCase();
@@ -6000,10 +6232,13 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         if (
           target.id === "btn-sound-toggle" ||
           target.id === "btn-review-submit" ||
+          target.id === "btn-daily-submit" ||
           target.id === "btn-audio-play" ||
           target.id === "btn-audio-slow" ||
           target.id === "btn-review-audio-play" ||
           target.id === "btn-review-audio-slow" ||
+          target.id === "btn-daily-audio-play" ||
+          target.id === "btn-daily-audio-slow" ||
           target.classList.contains("reaction-btn")
         ) {
           return;
@@ -6588,6 +6823,12 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         updateResumeDuelBanner();
         updateHistorySummaryUI();
         updateVocabCounterUI();
+        if (name === "lobby") {
+        updateResumeDuelBanner();
+        updateHistorySummaryUI();
+        updateVocabCounterUI();
+        if (typeof updateDailyLobbyUI === "function") updateDailyLobbyUI();
+      }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -9286,6 +9527,863 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       });
     })();
 
+    /* ==========================================================================
+       9.7. DAILY CHALLENGE, STREAK & SUPABASE DAILY LEADERBOARD
+       ========================================================================== */
+    const DAILY_STREAK_KEY = "linguaduel_daily_streak";
+    const DAILY_GUEST_KEY = "linguaduel_daily_guest_id";
+    const DAILY_RESULT_PREFIX = "linguaduel_daily_result_";
+
+    function getDailyDayKey(offsetDays = 0) {
+      // День сбрасывается ровно в 00:00 по МСК (UTC+3)
+      const mskMs = Date.now() + 3 * 60 * 60 * 1000 + offsetDays * 86400000;
+      return new Date(mskMs).toISOString().slice(0, 10);
+    }
+
+    function getOrCreateDailyPlayerKey() {
+      if (state.authUser && state.authUser.id) {
+        return state.authUser.id;
+      }
+      try {
+        let gid = localStorage.getItem(DAILY_GUEST_KEY);
+        if (!gid) {
+          gid = "guest_" + generateRandomId(12);
+          localStorage.setItem(DAILY_GUEST_KEY, gid);
+        }
+        return gid;
+      } catch (e) {
+        return state.clientId;
+      }
+    }
+
+    function loadDailyStreakRaw() {
+      try {
+        const raw = localStorage.getItem(DAILY_STREAK_KEY);
+        if (!raw) return { count: 0, best: 0, lastDayKey: null };
+        const p = JSON.parse(raw);
+        return {
+          count: Math.max(0, Number(p.count) || 0),
+          best: Math.max(0, Number(p.best) || 0),
+          lastDayKey: typeof p.lastDayKey === "string" ? p.lastDayKey : null
+        };
+      } catch (e) {
+        return { count: 0, best: 0, lastDayKey: null };
+      }
+    }
+
+    function getEffectiveDailyStreak() {
+      const data = loadDailyStreakRaw();
+      const today = getDailyDayKey(0);
+      const yesterday = getDailyDayKey(-1);
+      const isActive = data.lastDayKey === today || data.lastDayKey === yesterday;
+      return {
+        current: isActive ? data.count : 0,
+        best: Math.max(data.best, isActive ? data.count : 0),
+        lastDayKey: data.lastDayKey
+      };
+    }
+
+    function recordDailyStreakCompletion(dayKey) {
+      const raw = loadDailyStreakRaw();
+      const yesterday = getDailyDayKey(-1);
+
+      if (raw.lastDayKey === dayKey) {
+        return getEffectiveDailyStreak();
+      }
+
+      const nextCount = raw.lastDayKey === yesterday ? raw.count + 1 : 1;
+      const nextBest = Math.max(raw.best, nextCount);
+      const updated = { count: nextCount, best: nextBest, lastDayKey: dayKey };
+
+      try {
+        localStorage.setItem(DAILY_STREAK_KEY, JSON.stringify(updated));
+      } catch (e) {}
+
+      return { current: nextCount, best: nextBest, lastDayKey: dayKey };
+    }
+
+    function loadTodayDailyResult(dayKey = getDailyDayKey(0)) {
+      try {
+        const raw = localStorage.getItem(DAILY_RESULT_PREFIX + dayKey);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveTodayDailyResult(dayKey, resultObj) {
+      try {
+        localStorage.setItem(DAILY_RESULT_PREFIX + dayKey, JSON.stringify(resultObj));
+      } catch (e) {}
+    }
+
+    function updateDailyLobbyUI() {
+      const streak = getEffectiveDailyStreak();
+      const todayResult = loadTodayDailyResult();
+
+      const streakBadge = document.getElementById("profile-streak-badge");
+      if (streakBadge) {
+        streakBadge.textContent = `🔥 ${streak.current} дн.`;
+      }
+
+      const btnDaily = document.getElementById("btn-open-daily");
+      const pill = document.getElementById("daily-lobby-pill");
+      const sub = document.getElementById("daily-trigger-sub");
+
+      if (btnDaily && pill && sub) {
+        if (todayResult) {
+          btnDaily.classList.add("done");
+          pill.textContent = `✓ ${todayResult.correctCount}/10`;
+          sub.textContent = `Серия: ${streak.current} дн. • Смотреть Топ дня`;
+        } else {
+          btnDaily.classList.remove("done");
+          pill.textContent = "Играть →";
+          sub.textContent = `2 A0 • 4 A1 • 4 A2–B1 • Серия: ${streak.current} дн.`;
+        }
+      }
+    }
+
+    (function initDailyChallenge() {
+      // Детерминированный хеш + PRNG, чтобы у всех игроков были одинаковые 10 вопросов
+      function hashDailyStr(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function seededShuffle(arr, rng) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // Подбираем 10 вопросов на день: 2 A0 + 4 A1 + 4 A2–B1
+      function getDailyQuestions(dayKey) {
+        const rng = mulberry32(hashDailyStr("linguaduel_daily_v1_" + dayKey));
+        const byId = (a, b) => String(a.id).localeCompare(String(b.id));
+
+        const pool0 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 0).sort(byId), rng);
+        const pool1 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 1).sort(byId), rng);
+        const pool2 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 2).sort(byId), rng);
+
+        const picked = [
+          ...pool0.slice(0, 2),
+          ...pool1.slice(0, 4),
+          ...pool2.slice(0, 4)
+        ];
+
+        // Страховка: если в каком-то уровне мало вопросов, добираем до 10 из остальных
+        if (picked.length < 10) {
+          const used = new Set(picked.map(q => q.id));
+          const rest = seededShuffle(QUESTION_BANK.filter(q => !used.has(q.id)).sort(byId), rng);
+          while (picked.length < 10 && rest.length > 0) {
+            picked.push(rest.shift());
+          }
+        }
+
+        // Идут по нарастающей сложности: A0 -> A1 -> A2-B1
+        return picked;
+      }
+
+      const dEl = {
+        btnOpen: document.getElementById("btn-open-daily"),
+        introCard: document.getElementById("daily-intro-card"),
+        introDate: document.getElementById("daily-intro-date"),
+        introStreak: document.getElementById("daily-intro-streak"),
+        introBest: document.getElementById("daily-intro-best"),
+        btnStart: document.getElementById("btn-daily-start"),
+        btnIntroBack: document.getElementById("btn-daily-intro-back"),
+
+        playArea: document.getElementById("daily-play-area"),
+        progressPill: document.getElementById("daily-progress-pill"),
+        btnExit: document.getElementById("btn-daily-exit"),
+        scoreText: document.getElementById("daily-score-text"),
+        timerText: document.getElementById("daily-timer-text"),
+        progressBar: document.getElementById("daily-progress-bar"),
+        qBadge: document.getElementById("daily-q-badge"),
+        visualStage: document.getElementById("daily-visual-stage"),
+        audioStage: document.getElementById("daily-audio-stage"),
+        btnAudioPlay: document.getElementById("btn-daily-audio-play"),
+        btnAudioSlow: document.getElementById("btn-daily-audio-slow"),
+        audioSpoiler: document.getElementById("daily-audio-spoiler"),
+        audioSpoilerSummary: document.getElementById("daily-audio-spoiler-summary"),
+        audioFallbackText: document.getElementById("daily-audio-fallback-text"),
+        prompt: document.getElementById("daily-prompt"),
+        subprompt: document.getElementById("daily-subprompt"),
+        optionsList: document.getElementById("daily-options-list"),
+        builderStage: document.getElementById("daily-builder-stage"),
+        builderAnswerZone: document.getElementById("daily-builder-answer-zone"),
+        builderFeedback: document.getElementById("daily-builder-feedback"),
+        builderWordBank: document.getElementById("daily-builder-word-bank"),
+        btnSubmit: document.getElementById("btn-daily-submit"),
+        resultBox: document.getElementById("daily-result-box"),
+        outcomeTitle: document.getElementById("daily-outcome-title"),
+        outcomePill: document.getElementById("daily-outcome-pill"),
+        explanationText: document.getElementById("daily-explanation-text"),
+        vocabStrip: document.getElementById("daily-vocab-strip"),
+        vocabChips: document.getElementById("daily-vocab-chips"),
+        btnNext: document.getElementById("btn-daily-next"),
+
+        summaryCard: document.getElementById("daily-summary-card"),
+        summaryIcon: document.getElementById("daily-summary-icon"),
+        summaryTitle: document.getElementById("daily-summary-title"),
+        summarySub: document.getElementById("daily-summary-sub"),
+        summaryStreak: document.getElementById("daily-summary-streak"),
+        summaryBest: document.getElementById("daily-summary-best"),
+        wordleGrid: document.getElementById("daily-wordle-grid"),
+        statScore: document.getElementById("daily-stat-score"),
+        statTime: document.getElementById("daily-stat-time"),
+        btnShare: document.getElementById("btn-daily-share"),
+        btnSummaryBack: document.getElementById("btn-daily-summary-back"),
+
+        topCard: document.getElementById("daily-top-card"),
+        topStatus: document.getElementById("daily-top-status"),
+        btnRefreshTop: document.getElementById("btn-refresh-daily-top"),
+        topList: document.getElementById("daily-top-list")
+      };
+
+      const dailyAudioUi = {
+        stage: dEl.audioStage,
+        playBtn: dEl.btnAudioPlay,
+        slowBtn: dEl.btnAudioSlow,
+        spoiler: dEl.audioSpoiler,
+        summary: dEl.audioSpoilerSummary,
+        text: dEl.audioFallbackText
+      };
+
+      const dailyState = {
+        dayKey: getDailyDayKey(0),
+        questions: [],
+        index: 0,
+        results: [],        // boolean[] (true/false по каждому из 10 вопросов)
+        totalTimeMs: 0,
+        questionStartAt: 0,
+        liveTimerId: null,
+        shuffledOptions: [],
+        correctOptionIndex: 0,
+        draftChoice: null,
+        builderBankWords: [],
+        builderSelectedIndices: [],
+        resolved: false
+      };
+
+      function stopDailyClock() {
+        if (dailyState.liveTimerId) {
+          clearInterval(dailyState.liveTimerId);
+          dailyState.liveTimerId = null;
+        }
+      }
+
+      function startDailyClock() {
+        stopDailyClock();
+        dailyState.questionStartAt = performance.now();
+        dailyState.liveTimerId = setInterval(() => {
+          if (dailyState.resolved) return;
+          const curMs = dailyState.totalTimeMs + (performance.now() - dailyState.questionStartAt);
+          dEl.timerText.textContent = `⏱️ ${(curMs / 1000).toFixed(1)}с`;
+        }, 100);
+      }
+
+      async function loadDailyLeaderboard(dayKey = getDailyDayKey(0)) {
+        const client = ensureSupabaseClient();
+        if (!client) {
+          dEl.topStatus.textContent = "Supabase не подключён";
+          dEl.topList.innerHTML = `<div class="history-empty">Нет подключения к базе данных.</div>`;
+          return;
+        }
+
+        dEl.topStatus.textContent = `🏆 Топ дня (${dayKey})`;
+        dEl.topList.innerHTML = `<div class="history-empty">⏳ Загружаем рейтинг дня...</div>`;
+
+        try {
+          const { data, error } = await client
+            .from("daily_results")
+            .select("player_key, player_name, avatar_type, avatar_data, correct_count, time_ms, streak")
+            .eq("day_key", dayKey)
+            .order("correct_count", { ascending: false })
+            .order("time_ms", { ascending: true })
+            .limit(20);
+
+          if (error) {
+            dEl.topList.innerHTML = `<div class="history-empty">Не удалось загрузить Топ дня.</div>`;
+            return;
+          }
+
+          const rows = Array.isArray(data) ? data : [];
+          const myKey = getOrCreateDailyPlayerKey();
+          dEl.topStatus.textContent = `🏆 Топ дня (${dayKey}) • Игроков: ${rows.length}`;
+          dEl.topList.innerHTML = "";
+
+          if (rows.length === 0) {
+            dEl.topList.innerHTML = `<div class="history-empty">Сегодня пока никто не прошёл дейлик. Будь первым!</div>`;
+            return;
+          }
+
+          rows.forEach((row, idx) => {
+            const isMe = row.player_key === myKey;
+            const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+            const sec = (Math.max(1, Number(row.time_ms) || 1000) / 1000).toFixed(1);
+
+            const card = document.createElement("div");
+            card.className = `leaderboard-row${isMe ? " me" : ""}`;
+
+            const left = document.createElement("div");
+            left.className = "leaderboard-left";
+
+            const pos = document.createElement("span");
+            pos.className = "leaderboard-pos";
+            pos.textContent = medal;
+
+            const av = document.createElement("div");
+            av.className = "avatar-circle leaderboard-avatar";
+            renderAvatarInto(av, row.avatar_type === "image" ? "image" : "emoji", row.avatar_data || "🦊", "🦊");
+
+            const info = document.createElement("div");
+            info.className = "leaderboard-info";
+
+            const name = document.createElement("span");
+            name.className = "leaderboard-name";
+            name.textContent = (row.player_name || "Игрок") + (isMe ? " (Ты)" : "");
+
+            const sub = document.createElement("span");
+            sub.className = "leaderboard-sub";
+            sub.textContent = `⏱️ ${sec}с • 🔥 ${row.streak || 1} дн.`;
+
+            info.appendChild(name);
+            info.appendChild(sub);
+            left.appendChild(pos);
+            left.appendChild(av);
+            left.appendChild(info);
+
+            const badge = document.createElement("span");
+            badge.className = "leaderboard-elo";
+            badge.textContent = `${row.correct_count}/10`;
+
+            card.appendChild(left);
+            card.appendChild(badge);
+            dEl.topList.appendChild(card);
+          });
+        } catch (e) {
+          dEl.topList.innerHTML = `<div class="history-empty">Ошибка сети при загрузке рейтинга.</div>`;
+        }
+      }
+
+      async function submitDailyToSupabase(dayKey, correctCount, timeMs, pattern, streakCount) {
+        const client = ensureSupabaseClient();
+        if (!client) return;
+
+        const prof = getSanitizedProfilePayload();
+        const playerKey = getOrCreateDailyPlayerKey();
+
+        try {
+          await client.from("daily_results").insert({
+            day_key: dayKey,
+            player_key: playerKey,
+            player_name: prof.nickname,
+            avatar_type: prof.avatarType,
+            avatar_data: prof.avatarData,
+            correct_count: correctCount,
+            time_ms: Math.max(100, Math.round(timeMs)),
+            pattern,
+            streak: streakCount
+          });
+        } catch (e) {}
+      }
+
+      function prepareDailyVocabTools(q, correctAnswerText) {
+        if (!q) return;
+        state.currentRoundVocabContext = buildRoundVocabContext(q, correctAnswerText);
+        state.currentRoundVocabLevel = getTierLabel(q.tier).replace("Уровень ", "");
+
+        if (dEl.subprompt.style.display !== "none") {
+          tokenizeSpanishWordsIntoElement(dEl.subprompt);
+        }
+        if (typeof q.audioText === "string" && q.audioText.trim()) {
+          tokenizeSpanishWordsIntoElement(dEl.audioFallbackText);
+        }
+        tokenizeSpanishWordsIntoElement(dEl.prompt);
+        tokenizeSpanishWordsIntoElement(dEl.explanationText);
+
+        if (q.type === "builder") {
+          tokenizeSpanishWordsIntoElement(dEl.builderFeedback);
+        } else {
+          dEl.optionsList.querySelectorAll(".option-left span:last-child").forEach(span => {
+            tokenizeSpanishWordsIntoElement(span);
+          });
+        }
+
+        const wordsMap = new Map();
+        extractSpanishWordsFromText(q.subprompt, wordsMap);
+        extractSpanishWordsFromText(q.audioText, wordsMap);
+        if (q.type === "builder") {
+          (q.answer || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
+          (q.words || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
+        } else {
+          extractSpanishWordsFromText(correctAnswerText, wordsMap);
+          dEl.optionsList.querySelectorAll(".option-left span:last-child").forEach(span => {
+            extractSpanishWordsFromText(span.textContent, wordsMap);
+          });
+        }
+        extractSpanishWordsFromText(q.prompt, wordsMap);
+        extractSpanishWordsFromText(q.explanation, wordsMap);
+
+        dEl.vocabChips.innerHTML = "";
+        if (wordsMap.size > 0) {
+          dEl.vocabStrip.style.display = "flex";
+          wordsMap.forEach((cleanWord, key) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            const saved = isWordInVocab(cleanWord);
+            chip.className = saved ? "vocab-chip saved" : "vocab-chip";
+            chip.dataset.vocabWord = cleanWord;
+            chip.dataset.vocabKey = key;
+            chip.textContent = saved ? `✓ ${cleanWord}` : `+ ${cleanWord}`;
+            chip.addEventListener("click", () => {
+              saveVocabWord(cleanWord, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+            });
+            dEl.vocabChips.appendChild(chip);
+          });
+        } else {
+          dEl.vocabStrip.style.display = "none";
+        }
+      }
+
+      function hasDailyDraft() {
+        const q = dailyState.questions[dailyState.index];
+        if (!q) return false;
+        return q.type === "builder"
+          ? dailyState.builderSelectedIndices.length > 0
+          : dailyState.draftChoice !== null;
+      }
+
+      function updateDailySubmitBtn() {
+        if (dailyState.resolved) {
+          dEl.btnSubmit.style.display = "none";
+          return;
+        }
+        dEl.btnSubmit.style.display = "block";
+        dEl.btnSubmit.disabled = !hasDailyDraft();
+      }
+
+      function renderDailyBuilderUI() {
+        const locked = dailyState.resolved;
+        const usedSet = new Set(dailyState.builderSelectedIndices);
+
+        dEl.builderAnswerZone.innerHTML = "";
+        dEl.builderAnswerZone.classList.toggle("has-words", dailyState.builderSelectedIndices.length > 0 && !locked);
+
+        if (dailyState.builderSelectedIndices.length === 0) {
+          const hint = document.createElement("span");
+          hint.className = "builder-empty-hint";
+          hint.textContent = locked
+            ? "Предложение не было собрано"
+            : "Нажимай на слова ниже, чтобы собрать предложение...";
+          dEl.builderAnswerZone.appendChild(hint);
+        } else {
+          dailyState.builderSelectedIndices.forEach((bankIdx, pos) => {
+            const word = dailyState.builderBankWords[bankIdx];
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "word-chip in-answer";
+            chip.textContent = word;
+            if (!locked) {
+              chip.addEventListener("click", () => {
+                if (dailyState.resolved) return;
+                dailyState.builderSelectedIndices.splice(pos, 1);
+                renderDailyBuilderUI();
+                updateDailySubmitBtn();
+              });
+            } else {
+              chip.title = "Нажми, чтобы сохранить в словарь и озвучить";
+              chip.addEventListener("click", () => {
+                saveVocabWord(word, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+              });
+            }
+            dEl.builderAnswerZone.appendChild(chip);
+          });
+        }
+
+        dEl.builderWordBank.innerHTML = "";
+        dailyState.builderBankWords.forEach((word, bankIdx) => {
+          const isUsed = usedSet.has(bankIdx);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = isUsed ? "word-chip used" : "word-chip";
+          chip.textContent = word;
+          chip.disabled = isUsed;
+          if (isUsed) {
+            chip.setAttribute("aria-hidden", "true");
+            chip.tabIndex = -1;
+          } else if (!locked) {
+            chip.addEventListener("click", () => {
+              if (dailyState.resolved) return;
+              dailyState.builderSelectedIndices.push(bankIdx);
+              renderDailyBuilderUI();
+              updateDailySubmitBtn();
+            });
+          } else {
+            chip.title = "Нажми, чтобы сохранить в словарь и озвучить";
+            chip.addEventListener("click", () => {
+              saveVocabWord(word, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+            });
+          }
+          dEl.builderWordBank.appendChild(chip);
+        });
+      }
+
+      function renderDailyQuestion() {
+        stopSpanishSpeech();
+        const q = dailyState.questions[dailyState.index];
+        if (!q) {
+          finishDailyChallenge();
+          return;
+        }
+
+        const total = dailyState.questions.length;
+        const correctSoFar = dailyState.results.filter(Boolean).length;
+
+        dailyState.resolved = false;
+        dailyState.draftChoice = null;
+        dailyState.builderBankWords = [];
+        dailyState.builderSelectedIndices = [];
+
+        dEl.vocabStrip.style.display = "none";
+        dEl.vocabChips.innerHTML = "";
+
+        dEl.progressPill.textContent = `Вопрос ${dailyState.index + 1} / ${total}`;
+        dEl.scoreText.textContent = `Верно: ${correctSoFar}`;
+        dEl.timerText.textContent = `⏱️ ${(dailyState.totalTimeMs / 1000).toFixed(1)}с`;
+        dEl.progressBar.style.width = `${((dailyState.index + 1) / total) * 100}%`;
+
+        const tierTag = getTierLabel(q.tier).replace("Уровень ", "");
+        dEl.qBadge.textContent = `${tierTag} • ${q.typeLabel || "Вопрос"}`;
+        dEl.qBadge.className = `q-type-badge ${q.type || ""}`;
+
+        if (q.svg) {
+          dEl.visualStage.style.display = "flex";
+          dEl.visualStage.innerHTML = q.svg;
+        } else {
+          dEl.visualStage.style.display = "none";
+          dEl.visualStage.innerHTML = "";
+        }
+
+        dEl.audioSpoiler.classList.remove("visible");
+        dEl.audioSpoiler.open = false;
+        dEl.audioFallbackText.textContent = "";
+
+        if (typeof q.audioText === "string" && q.audioText.trim()) {
+          const phrase = q.audioText.trim();
+          dEl.audioStage.classList.add("visible");
+          dEl.audioFallbackText.textContent = phrase;
+          state.autoSpeakTimeout = setTimeout(() => {
+            state.autoSpeakTimeout = null;
+            if (!dailyState.resolved && screens.daily.classList.contains("active")) {
+              speakSpanish(phrase, 1.0, dailyAudioUi);
+            }
+          }, 260);
+        } else {
+          dEl.audioStage.classList.remove("visible");
+        }
+
+        dEl.prompt.textContent = q.prompt;
+        if (q.subprompt) {
+          dEl.subprompt.style.display = "block";
+          dEl.subprompt.textContent = q.subprompt;
+        } else {
+          dEl.subprompt.style.display = "none";
+        }
+
+        dEl.resultBox.classList.remove("visible");
+        dEl.optionsList.innerHTML = "";
+        dEl.builderAnswerZone.className = "builder-answer-zone";
+        dEl.builderFeedback.classList.remove("visible");
+        dEl.builderFeedback.innerHTML = "";
+
+        if (q.type === "builder") {
+          dEl.optionsList.style.display = "none";
+          dEl.builderStage.classList.add("visible");
+          dailyState.builderBankWords = shuffleArray(Array.isArray(q.words) ? q.words : []);
+          renderDailyBuilderUI();
+        } else {
+          dEl.builderStage.classList.remove("visible");
+          dEl.optionsList.style.display = "flex";
+
+          const indexedOptions = shuffleArray(
+            (q.options || []).map((text, optIdx) => ({
+              text,
+              isCorrect: optIdx === q.correct
+            }))
+          );
+          dailyState.shuffledOptions = indexedOptions;
+          dailyState.correctOptionIndex = indexedOptions.findIndex(o => o.isCorrect);
+
+          const keys = ["A", "B", "C", "D"];
+          indexedOptions.forEach((opt, optIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.innerHTML = `
+              <div class="option-left">
+                <span class="option-key">${keys[optIdx]}</span>
+                <span>${opt.text}</span>
+              </div>
+              <div class="choice-badges"></div>
+            `;
+            btn.addEventListener("click", () => {
+              if (dailyState.resolved) return;
+              dailyState.draftChoice = optIdx;
+              dEl.optionsList.querySelectorAll(".option-btn").forEach((b, bIdx) => {
+                b.classList.toggle("selected-pending", bIdx === optIdx);
+              });
+              updateDailySubmitBtn();
+            });
+            dEl.optionsList.appendChild(btn);
+          });
+        }
+
+        updateDailySubmitBtn();
+        startDailyClock();
+      }
+
+      function submitDailyAnswer() {
+        if (dailyState.resolved || !hasDailyDraft()) return;
+        const q = dailyState.questions[dailyState.index];
+        if (!q) return;
+
+        // Фиксируем чистое время раздумья на этот вопрос (во время чтения пояснения время не идёт)
+        dailyState.totalTimeMs += Math.max(200, performance.now() - dailyState.questionStartAt);
+        stopDailyClock();
+        dEl.timerText.textContent = `⏱️ ${(dailyState.totalTimeMs / 1000).toFixed(1)}с`;
+
+        dailyState.resolved = true;
+        updateDailySubmitBtn();
+
+        const isBuilder = q.type === "builder";
+        const correctAnswerText = isBuilder
+          ? (Array.isArray(q.answer) ? q.answer.join(" ") : "")
+          : (dailyState.shuffledOptions[dailyState.correctOptionIndex]
+              ? dailyState.shuffledOptions[dailyState.correctOptionIndex].text
+              : (q.options ? q.options[q.correct] : ""));
+
+        let isCorrect = false;
+        if (isBuilder) {
+          const assembled = dailyState.builderSelectedIndices.map(idx => dailyState.builderBankWords[idx]);
+          isCorrect = isBuilderAnswerCorrect(assembled, q.answer);
+          renderDailyBuilderUI();
+          dEl.builderAnswerZone.classList.remove("has-words");
+          dEl.builderAnswerZone.classList.add(isCorrect ? "correct" : "wrong");
+
+          dEl.builderFeedback.innerHTML = "";
+          const line = document.createElement("div");
+          line.className = "builder-correct-line";
+          line.textContent = isCorrect
+            ? `✓ Верно собрано: ${correctAnswerText}`
+            : `✓ Правильный порядок: ${correctAnswerText}`;
+          dEl.builderFeedback.appendChild(line);
+          dEl.builderFeedback.classList.add("visible");
+        } else {
+          isCorrect = dailyState.draftChoice === dailyState.correctOptionIndex;
+          dEl.optionsList.querySelectorAll(".option-btn").forEach((btn, idx) => {
+            btn.disabled = false;
+            btn.classList.add("resolved");
+            btn.setAttribute("aria-disabled", "true");
+            btn.classList.remove("selected-pending");
+            if (idx === dailyState.correctOptionIndex) {
+              btn.classList.add("correct");
+            } else if (idx === dailyState.draftChoice) {
+              btn.classList.add("wrong");
+            }
+          });
+        }
+
+        dailyState.results.push(isCorrect);
+        dEl.scoreText.textContent = `Верно: ${dailyState.results.filter(Boolean).length}`;
+
+        if (isCorrect) {
+          soundFX.correct();
+          if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
+            speakSpanish(q.answer.join(" "), 1.0, dailyAudioUi);
+          }
+          dEl.outcomeTitle.className = "outcome-title win";
+          dEl.outcomeTitle.textContent = "✓ Верно!";
+          dEl.outcomePill.textContent = "+1 балл";
+        } else {
+          soundFX.wrong();
+          dEl.outcomeTitle.className = "outcome-title lose";
+          dEl.outcomeTitle.textContent = "✗ Ошибка";
+          dEl.outcomePill.textContent = "0 баллов";
+        }
+
+        dEl.explanationText.innerHTML = `<strong>Пояснение:</strong> ${q.explanation}`;
+        prepareDailyVocabTools(q, correctAnswerText);
+
+        const isLast = dailyState.index >= dailyState.questions.length - 1;
+        dEl.btnNext.textContent = isLast ? "Завершить дейлик 🏆" : "Следующий вопрос →";
+        dEl.resultBox.classList.add("visible");
+        dEl.resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderDailySummaryView(resultObj, streak) {
+        dEl.introCard.style.display = "none";
+        dEl.playArea.style.display = "none";
+        dEl.summaryCard.style.display = "flex";
+        dEl.topCard.style.display = "flex";
+
+        const correct = resultObj.correctCount;
+        const sec = (resultObj.timeMs / 1000).toFixed(1);
+        const squares = resultObj.pattern.split("").map(ch => (ch === "1" ? "🟩" : "🟥")).join("");
+
+        dEl.summaryIcon.textContent = correct >= 8 ? "🏆" : correct >= 5 ? "🔥" : "🌱";
+        dEl.summaryTitle.textContent = correct === 10
+          ? "¡Perfecto! 10 из 10!"
+          : "Дейлик на сегодня пройден!";
+        dEl.summarySub.textContent = `Дата: ${resultObj.dayKey} • Следующий дейлик откроется в 00:00 МСК`;
+
+        dEl.summaryStreak.textContent = `🔥 Серия: ${streak.current} дн.`;
+        dEl.summaryBest.textContent = `🏆 Рекорд: ${streak.best} дн.`;
+        dEl.wordleGrid.textContent = squares;
+        dEl.statScore.textContent = `${correct} / 10`;
+        dEl.statTime.textContent = `${sec} сек`;
+
+        dEl.btnShare.classList.remove("copied");
+        dEl.btnShare.textContent = "📋 Поделиться результатом";
+        dEl.btnShare.onclick = async () => {
+          const shareText = `🔥 LinguaDuel Дейлик (${resultObj.dayKey})\nРезультат: ${correct}/10 за ${sec}с • Серия: ${streak.current} дн.\n${squares}`;
+          try {
+            await navigator.clipboard.writeText(shareText);
+          } catch (e) {}
+          dEl.btnShare.classList.add("copied");
+          dEl.btnShare.textContent = "✓ Скопировано в буфер!";
+          setTimeout(() => {
+            dEl.btnShare.classList.remove("copied");
+            dEl.btnShare.textContent = "📋 Поделиться результатом";
+          }, 2000);
+        };
+      }
+
+      async function finishDailyChallenge() {
+        stopSpanishSpeech();
+        stopDailyClock();
+
+        const dayKey = dailyState.dayKey;
+        const correctCount = dailyState.results.filter(Boolean).length;
+        const timeMs = Math.max(500, Math.round(dailyState.totalTimeMs));
+        const pattern = dailyState.results.map(ok => (ok ? "1" : "0")).join("");
+
+        const resultObj = { dayKey, correctCount, timeMs, pattern };
+        saveTodayDailyResult(dayKey, resultObj);
+        const streak = recordDailyStreakCompletion(dayKey);
+        updateDailyLobbyUI();
+
+        if (correctCount >= 7) {
+          soundFX.victory();
+        }
+
+        renderDailySummaryView(resultObj, streak);
+        await submitDailyToSupabase(dayKey, correctCount, timeMs, pattern, streak.current);
+        loadDailyLeaderboard(dayKey);
+      }
+
+      function openDailyScreen() {
+        stopSpanishSpeech();
+        stopDailyClock();
+
+        if (!QUESTION_BANK.length) {
+          alert("Не найден файл questions.js или база вопросов пуста.");
+          return;
+        }
+
+        const dayKey = getDailyDayKey(0);
+        dailyState.dayKey = dayKey;
+        const existing = loadTodayDailyResult(dayKey);
+        const streak = getEffectiveDailyStreak();
+
+        switchScreen("daily");
+
+        if (existing) {
+          renderDailySummaryView(existing, streak);
+        } else {
+          dEl.playArea.style.display = "none";
+          dEl.summaryCard.style.display = "none";
+          dEl.introCard.style.display = "flex";
+          dEl.topCard.style.display = "flex";
+
+          dEl.introDate.textContent = `Сегодня (${dayKey}) • 10 вопросов, одинаковых для всех`;
+          dEl.introStreak.textContent = `🔥 Твоя серия: ${streak.current} дн.`;
+          dEl.introBest.textContent = `🏆 Рекорд: ${streak.best} дн.`;
+        }
+
+        loadDailyLeaderboard(dayKey);
+      }
+
+      function startDailySession() {
+        const dayKey = getDailyDayKey(0);
+        dailyState.dayKey = dayKey;
+        dailyState.questions = getDailyQuestions(dayKey);
+        dailyState.index = 0;
+        dailyState.results = [];
+        dailyState.totalTimeMs = 0;
+
+        dEl.introCard.style.display = "none";
+        dEl.summaryCard.style.display = "none";
+        dEl.topCard.style.display = "none";
+        dEl.playArea.style.display = "flex";
+
+        renderDailyQuestion();
+      }
+
+      function exitDailyToMenu() {
+        stopSpanishSpeech();
+        stopDailyClock();
+        switchScreen("lobby");
+      }
+
+      dEl.btnOpen.addEventListener("click", openDailyScreen);
+      dEl.btnStart.addEventListener("click", startDailySession);
+      dEl.btnIntroBack.addEventListener("click", exitDailyToMenu);
+      dEl.btnExit.addEventListener("click", exitDailyToMenu);
+      dEl.btnSummaryBack.addEventListener("click", exitDailyToMenu);
+      dEl.btnRefreshTop.addEventListener("click", () => loadDailyLeaderboard(getDailyDayKey(0)));
+
+      dEl.btnSubmit.addEventListener("click", submitDailyAnswer);
+      dEl.btnNext.addEventListener("click", () => {
+        stopSpanishSpeech();
+        if (dailyState.index >= dailyState.questions.length - 1) {
+          finishDailyChallenge();
+        } else {
+          dailyState.index += 1;
+          renderDailyQuestion();
+        }
+      });
+
+      dEl.btnAudioPlay.addEventListener("click", () => {
+        const q = dailyState.questions[dailyState.index];
+        if (q && q.audioText) speakSpanish(q.audioText, 1.0, dailyAudioUi);
+      });
+
+      dEl.btnAudioSlow.addEventListener("click", () => {
+        const q = dailyState.questions[dailyState.index];
+        if (q && q.audioText) speakSpanish(q.audioText, 0.75, dailyAudioUi);
+      });
+
+      updateDailyLobbyUI();
+    })();
     /* ==========================================================================
        10. BOOTSTRAP: CHECK URL FOR ?room=ID&level=LEVEL&hp=...&scale=...&qmode=...
        ========================================================================== */
