@@ -3526,6 +3526,184 @@
       font-size: 13px;
       font-weight: 900;
     }
+    /* ==========================================================================
+       11. COMPACT 2x3 MENU GRID & ACHIEVEMENTS MODAL + TOAST
+       ========================================================================== */
+    .menu-shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .menu-shortcuts-grid .history-trigger-btn {
+      padding: 9px 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .menu-shortcuts-grid .history-trigger-left {
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .menu-shortcuts-grid .history-wl-counter {
+      font-size: 11px;
+      padding: 2px 8px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ach-progress-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ach-card {
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      opacity: 0.72;
+    }
+
+    .ach-card.unlocked {
+      opacity: 1;
+      border-color: var(--success-color);
+      background: var(--success-bg);
+      box-shadow: 0 4px 0 var(--success-shadow);
+    }
+
+    .ach-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      filter: grayscale(1);
+    }
+
+    .ach-card.unlocked .ach-icon-box {
+      filter: none;
+      background: var(--bg-surface);
+      border-color: var(--success-color);
+    }
+
+    .ach-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ach-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ach-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .ach-status-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .ach-card.unlocked .ach-status-pill {
+      background: var(--success-color);
+      border-color: var(--success-shadow);
+      color: #ffffff;
+    }
+
+    .ach-desc {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .ach-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      z-index: 950;
+      width: calc(100% - 28px);
+      max-width: 390px;
+      background: var(--bg-surface);
+      border: 2.5px solid var(--success-color);
+      box-shadow: 0 5px 0 var(--success-shadow), 0 14px 32px rgba(0, 0, 0, 0.42);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .ach-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .ach-toast-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .ach-toast-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ach-toast-kicker {
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--success-text);
+    }
+
+    .ach-toast-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
   </style>
 </head>
 <body>
@@ -3639,6 +3817,36 @@
     </div>
   </div>
 
+  <!-- Achievement Unlock Toast -->
+  <div id="ach-toast" class="ach-toast" aria-live="polite">
+    <div id="ach-toast-icon" class="ach-toast-icon">🏅</div>
+    <div class="ach-toast-body">
+      <span class="ach-toast-kicker">Достижение открыто!</span>
+      <span id="ach-toast-title" class="ach-toast-title">Первая победа</span>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div id="achievements-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <span id="ach-modal-title" class="modal-title">🏅 Достижения</span>
+        <button type="button" id="btn-close-ach-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="ach-progress-wrap">
+        <div class="history-toolbar" style="padding-bottom: 6px;">
+          <span id="ach-modal-stats" class="history-summary-pill">Открыто: 0 из 12</span>
+          <span id="ach-modal-pct" class="history-wl-counter">0%</span>
+        </div>
+        <div class="timer-track">
+          <div id="ach-progress-bar" class="timer-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="ach-list" class="history-list"></div>
+    </div>
+  </div>
   <!-- Auth Modal -->
   <div id="auth-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="modal-card">
@@ -3788,30 +3996,37 @@
           </div>
           <span id="daily-lobby-pill" class="history-wl-counter">Играть →</span>
         </button>
-        <button type="button" id="btn-open-history" class="history-trigger-btn">
-          <span class="history-trigger-left">📜 История игр</span>
-          <span id="history-wl-counter" class="history-wl-counter">В: 0 / П: 0</span>
-        </button>
+        <div class="menu-shortcuts-grid">
+          <button type="button" id="btn-open-history" class="history-trigger-btn">
+            <span class="history-trigger-left">📜 История</span>
+            <span id="history-wl-counter" class="history-wl-counter">В: 0 / П: 0</span>
+          </button>
 
-        <button type="button" id="btn-open-mistakes-review" class="history-trigger-btn">
-          <span class="history-trigger-left">🎯 Работа над ошибками</span>
-          <span id="mistakes-review-counter" class="history-wl-counter">0 ош.</span>
-        </button>
+          <button type="button" id="btn-open-mistakes-review" class="history-trigger-btn">
+            <span class="history-trigger-left">🎯 Ошибки</span>
+            <span id="mistakes-review-counter" class="history-wl-counter">0 ош.</span>
+          </button>
 
-        <button type="button" id="btn-open-vocab" class="history-trigger-btn">
-          <span class="history-trigger-left">📖 Личный словарь</span>
-          <span id="vocab-counter" class="history-wl-counter">0 сл.</span>
-        </button>
+          <button type="button" id="btn-open-vocab" class="history-trigger-btn">
+            <span class="history-trigger-left">📖 Словарь</span>
+            <span id="vocab-counter" class="history-wl-counter">0 сл.</span>
+          </button>
 
-        <button type="button" id="btn-open-leaderboard" class="history-trigger-btn">
-          <span class="history-trigger-left">🏆 Таблица лидеров</span>
-          <span id="leaderboard-pill" class="history-wl-counter">Топ-20</span>
-        </button>
+          <button type="button" id="btn-open-leaderboard" class="history-trigger-btn">
+            <span class="history-trigger-left">🏆 Лидеры</span>
+            <span id="leaderboard-pill" class="history-wl-counter">Топ-20</span>
+          </button>
 
-        <button type="button" id="btn-open-auth" class="history-trigger-btn">
-          <span class="history-trigger-left">🔐 Аккаунт</span>
-          <span id="auth-status-pill" class="history-wl-counter">Гость</span>
-        </button>
+          <button type="button" id="btn-open-achievements" class="history-trigger-btn">
+            <span class="history-trigger-left">🏅 Ачивки</span>
+            <span id="ach-counter" class="history-wl-counter">0 / 12</span>
+          </button>
+
+          <button type="button" id="btn-open-auth" class="history-trigger-btn">
+            <span class="history-trigger-left">🔐 Аккаунт</span>
+            <span id="auth-status-pill" class="history-wl-counter">Гость</span>
+          </button>
+        </div>
       </section>
 
       <section class="hero-card">
@@ -5256,6 +5471,9 @@
       persistMatchHistory(history);
       updateHistorySummaryUI();
       syncCloudProfile();
+      if (typeof window.trackMatchAchievements === "function") {
+        window.trackMatchAchievements(playerWon);
+      }
     }
 
     function formatHistoryDate(ts) {
@@ -5709,6 +5927,9 @@
       updateVocabCounterUI();
       refreshRoundVocabHighlights();
       speakSpanish(clean, 1.0);
+      if (typeof window.checkAllAchievements === "function") {
+        window.checkAllAchievements();
+      }
       return true;
     }
 
@@ -9192,6 +9413,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
        if (isCorrect) {
           reviewState.fixedCount += 1;
           markMistakeFixed(q);
+          if (typeof window.trackReviewFixAchievement === "function") {
+            window.trackReviewFixAchievement();
+          }
           updateHistorySummaryUI();
           soundFX.correct();
           if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
@@ -10290,6 +10514,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         saveTodayDailyResult(dayKey, resultObj);
         const streak = recordDailyStreakCompletion(dayKey);
         updateDailyLobbyUI();
+        if (typeof window.checkAllAchievements === "function") {
+          window.checkAllAchievements({ dailyCorrect: correctCount });
+        }
 
         if (correctCount >= 7) {
           soundFX.victory();
@@ -10383,6 +10610,306 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       });
 
       updateDailyLobbyUI();
+    })();
+    /* ==========================================================================
+       9.8. ACHIEVEMENTS SYSTEM (12 ДОСТИЖЕНИЙ + TOAST + MODAL)
+       ========================================================================== */
+    (function initAchievementsSystem() {
+      const ACH_STORAGE_KEY = "linguaduel_achievements";
+
+      const ACHIEVEMENTS_LIST = [
+        {
+          id: "first_win",
+          icon: "⚔️",
+          title: "Первая победа",
+          desc: "Победи в своей первой дуэли (против бота или друга)."
+        },
+        {
+          id: "win_streak_3",
+          icon: "🔥",
+          title: "Серия из 3 побед",
+          desc: "Одержи 3 победы подряд в дуэлях."
+        },
+        {
+          id: "flawless_win",
+          icon: "🛡️",
+          title: "Неприкасаемый",
+          desc: "Победи в дуэли, не потеряв ни одного HP."
+        },
+        {
+          id: "comeback_win",
+          icon: "⚡",
+          title: "На волоске",
+          desc: "Выиграй дуэль, имея 500 HP или меньше."
+        },
+        {
+          id: "friend_win",
+          icon: "👥",
+          title: "Король дуэлей",
+          desc: "Победи живого друга в дуэли по ссылке."
+        },
+        {
+          id: "b1_win",
+          icon: "🎯",
+          title: "Знаток Испании",
+          desc: "Победи в дуэли уровня Знаток (A2–B1)."
+        },
+        {
+          id: "daily_first",
+          icon: "📅",
+          title: "Первый дейлик",
+          desc: "Пройди ежедневный челлендж на 10 вопросов."
+        },
+        {
+          id: "daily_perfect",
+          icon: "💎",
+          title: "Идеальный день",
+          desc: "Набери 10 из 10 в ежедневном челлендже."
+        },
+        {
+          id: "daily_streak_3",
+          icon: "🕯️",
+          title: "Полезная привычка",
+          desc: "Держи серию дейликов 3 дня подряд."
+        },
+        {
+          id: "daily_streak_7",
+          icon: "👑",
+          title: "Неделя без пропусков",
+          desc: "Держи серию дейликов 7 дней подряд."
+        },
+        {
+          id: "vocab_25",
+          icon: "📖",
+          title: "Коллекционер слов",
+          desc: "Сохрани 25 слов в личный словарь."
+        },
+        {
+          id: "review_10",
+          icon: "🛠️",
+          title: "Работа над собой",
+          desc: "Исправь 10 ошибок в режиме «Работа над ошибками»."
+        }
+      ];
+
+      function loadAchStore() {
+        try {
+          const raw = localStorage.getItem(ACH_STORAGE_KEY);
+          if (!raw) return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0 };
+          const p = JSON.parse(raw);
+          return {
+            unlocked: p && typeof p.unlocked === "object" && p.unlocked ? p.unlocked : {},
+            winStreak: Math.max(0, Number(p.winStreak) || 0),
+            reviewFixedTotal: Math.max(0, Number(p.reviewFixedTotal) || 0)
+          };
+        } catch (e) {
+          return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0 };
+        }
+      }
+
+      function saveAchStore(store) {
+        try {
+          localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      const toastQueue = [];
+      let toastBusy = false;
+
+      function pumpAchToast() {
+        if (toastBusy || toastQueue.length === 0) return;
+        toastBusy = true;
+
+        const ach = toastQueue.shift();
+        const toastEl = document.getElementById("ach-toast");
+        const iconEl = document.getElementById("ach-toast-icon");
+        const titleEl = document.getElementById("ach-toast-title");
+
+        if (toastEl && iconEl && titleEl) {
+          iconEl.textContent = ach.icon;
+          titleEl.textContent = ach.title;
+          toastEl.classList.add("show");
+          soundFX.reaction();
+
+          setTimeout(() => {
+            toastEl.classList.remove("show");
+            setTimeout(() => {
+              toastBusy = false;
+              pumpAchToast();
+            }, 350);
+          }, 2600);
+        } else {
+          toastBusy = false;
+        }
+      }
+
+      function unlockIds(store, ids, silent = false) {
+        let changed = false;
+        ids.forEach(id => {
+          if (!store.unlocked[id]) {
+            store.unlocked[id] = Date.now();
+            changed = true;
+            if (!silent) {
+              const ach = ACHIEVEMENTS_LIST.find(a => a.id === id);
+              if (ach) toastQueue.push(ach);
+            }
+          }
+        });
+        if (changed) {
+          saveAchStore(store);
+          updateAchCounterUI();
+          if (!silent) pumpAchToast();
+        }
+      }
+
+      function updateAchCounterUI() {
+        const store = loadAchStore();
+        const unlockedCount = Object.keys(store.unlocked).filter(id =>
+          ACHIEVEMENTS_LIST.some(a => a.id === id)
+        ).length;
+        const total = ACHIEVEMENTS_LIST.length;
+
+        const counterEl = document.getElementById("ach-counter");
+        if (counterEl) {
+          counterEl.textContent = `${unlockedCount} / ${total}`;
+        }
+      }
+
+      function checkAllAchievements(extra = {}, silent = false) {
+        const store = loadAchStore();
+        const history = loadMatchHistory();
+        const vocab = loadVocabList();
+        const streak = typeof getEffectiveDailyStreak === "function"
+          ? getEffectiveDailyStreak()
+          : { current: 0, best: 0 };
+        const todayDaily = typeof loadTodayDailyResult === "function"
+          ? loadTodayDailyResult()
+          : null;
+
+        const toUnlock = [];
+
+        if (history.some(m => m && m.won)) toUnlock.push("first_win");
+        if (store.winStreak >= 3) toUnlock.push("win_streak_3");
+        if (history.some(m => m && m.won && m.playerHp === m.maxHp)) toUnlock.push("flawless_win");
+        if (history.some(m => m && m.won && m.playerHp > 0 && m.playerHp <= 500)) toUnlock.push("comeback_win");
+        if (history.some(m => m && m.won && m.mode === "friend")) toUnlock.push("friend_win");
+        if (history.some(m => m && m.won && (m.level === "A2–B1" || m.level === "B1"))) toUnlock.push("b1_win");
+
+        if (streak.best >= 1 || todayDaily || typeof extra.dailyCorrect === "number") {
+          toUnlock.push("daily_first");
+        }
+        if ((todayDaily && todayDaily.correctCount === 10) || extra.dailyCorrect === 10) {
+          toUnlock.push("daily_perfect");
+        }
+        if (streak.best >= 3 || streak.current >= 3) toUnlock.push("daily_streak_3");
+        if (streak.best >= 7 || streak.current >= 7) toUnlock.push("daily_streak_7");
+
+        if (vocab.length >= 25) toUnlock.push("vocab_25");
+        if (store.reviewFixedTotal >= 10) toUnlock.push("review_10");
+
+        unlockIds(store, toUnlock, silent);
+      }
+
+      window.checkAllAchievements = function (extra = {}) {
+        checkAllAchievements(extra, false);
+      };
+
+      window.trackMatchAchievements = function (playerWon) {
+        const store = loadAchStore();
+        store.winStreak = playerWon ? store.winStreak + 1 : 0;
+        saveAchStore(store);
+        checkAllAchievements({}, false);
+      };
+
+      window.trackReviewFixAchievement = function () {
+        const store = loadAchStore();
+        store.reviewFixedTotal += 1;
+        saveAchStore(store);
+        checkAllAchievements({}, false);
+      };
+
+      const modal = document.getElementById("achievements-modal");
+      const btnOpen = document.getElementById("btn-open-achievements");
+      const btnClose = document.getElementById("btn-close-ach-modal");
+      const statsEl = document.getElementById("ach-modal-stats");
+      const pctEl = document.getElementById("ach-modal-pct");
+      const barEl = document.getElementById("ach-progress-bar");
+      const listEl = document.getElementById("ach-list");
+
+      function renderAchievementsModal() {
+        const store = loadAchStore();
+        const total = ACHIEVEMENTS_LIST.length;
+        const unlockedCount = ACHIEVEMENTS_LIST.filter(a => Boolean(store.unlocked[a.id])).length;
+        const pct = Math.round((unlockedCount / total) * 100);
+
+        statsEl.textContent = `Открыто: ${unlockedCount} из ${total}`;
+        pctEl.textContent = `${pct}%`;
+        barEl.style.width = `${pct}%`;
+
+        listEl.innerHTML = "";
+        ACHIEVEMENTS_LIST.forEach(ach => {
+          const unlockedAt = store.unlocked[ach.id];
+          const isUnlocked = Boolean(unlockedAt);
+
+          const card = document.createElement("div");
+          card.className = `ach-card${isUnlocked ? " unlocked" : ""}`;
+
+          const iconBox = document.createElement("div");
+          iconBox.className = "ach-icon-box";
+          iconBox.textContent = ach.icon;
+
+          const info = document.createElement("div");
+          info.className = "ach-info";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "ach-title-row";
+
+          const title = document.createElement("span");
+          title.className = "ach-title";
+          title.textContent = ach.title;
+
+          const status = document.createElement("span");
+          status.className = "ach-status-pill";
+          status.textContent = isUnlocked ? "✓ Открыто" : "Закрыто";
+
+          titleRow.appendChild(title);
+          titleRow.appendChild(status);
+
+          const desc = document.createElement("div");
+          desc.className = "ach-desc";
+          desc.textContent = ach.desc;
+
+          info.appendChild(titleRow);
+          info.appendChild(desc);
+
+          card.appendChild(iconBox);
+          card.appendChild(info);
+          listEl.appendChild(card);
+        });
+      }
+
+      if (btnOpen && modal) {
+        btnOpen.addEventListener("click", () => {
+          checkAllAchievements({}, true);
+          renderAchievementsModal();
+          modal.classList.add("open");
+        });
+      }
+      if (btnClose && modal) {
+        btnClose.addEventListener("click", () => modal.classList.remove("open"));
+        modal.addEventListener("click", e => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+          modal.classList.remove("open");
+        }
+      });
+
+      // Тихая проверка при запуске (подтянет ачивки за уже сыгранные раньше матчи/словарь)
+      checkAllAchievements({}, true);
+      updateAchCounterUI();
     })();
     /* ==========================================================================
        10. BOOTSTRAP: CHECK URL FOR ?room=ID&level=LEVEL&hp=...&scale=...&qmode=...
