@@ -6,10 +6,18 @@ P.S. [Донат](https://www.donationalerts.com/r/enjoyer47) (с пожелан
 
 ![Lingua Duel](og-cover.png)
 ГЕЙМПЛЕЙ И ВНЕШНИЙ ВИД САЙТА:
-<img width="1704" height="1267" alt="image" src="https://github.com/user-attachments/assets/67a262d8-ea61-4ce4-b661-393a81e82469" />
-<img width="1374" height="1127" alt="image" src="https://github.com/user-attachments/assets/16b7222f-89cb-4772-87bf-55879cdf0af3" />
-<img width="574" height="1220" alt="image" src="https://github.com/user-attachments/assets/04418619-4da9-4bf4-8747-ce2a68e529e6" />
-<img width="1024" height="1256" alt="image" src="https://github.com/user-attachments/assets/68ad025d-954b-4de4-a8c5-8c6788651acd" />
+<img width="2556" height="1439" alt="image" src="https://github.com/user-attachments/assets/c5ff80bc-450f-4e13-9e33-e497ea415591" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/e45e2edf-26d4-42e5-815b-d33fa17516fc" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/1fb819ad-9df7-45e3-b499-da4eb42111f7" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/321cfed6-05ce-4459-b999-c3ed25a935d3" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/a4f7f671-d781-45ac-8153-bf14fbbb466a" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/6d2a8d5b-c286-44fc-acee-4218f726726a" />
+
+
+
+
+
+
 
 
 
