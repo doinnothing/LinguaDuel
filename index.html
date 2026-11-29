@@ -11777,12 +11777,46 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         dEl.btnShare.classList.remove("copied");
         dEl.btnShare.textContent = "📋 Поделиться результатом";
         dEl.btnShare.onclick = async () => {
-          const shareText = `🔥 LinguaDuel Дейлик (${resultObj.dayKey})\nРезультат: ${correct}/10 за ${sec}с • Серия: ${streak.current} дн.\n${squares}`;
-          try {
-            await navigator.clipboard.writeText(shareText);
-          } catch (e) {}
+          const baseUrl =
+            window.location.origin &&
+            window.location.origin !== "null" &&
+            !window.location.origin.startsWith("file:")
+              ? `${window.location.origin}${window.location.pathname}`
+              : "https://linguaduel.ru/";
+          const shareUrl = `${baseUrl}?daily=1`;
+
+          const shareText =
+            `🔥 LinguaDuel Дейлик (${resultObj.dayKey})\n` +
+            `Я набрал ${correct}/10 за ${sec}с. Серия: ${streak.current} дн.\n` +
+            `${squares}\n\n` +
+            `Превзойди меня! 👉 ${shareUrl}`;
+
+          let copied = false;
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            try {
+              await navigator.clipboard.writeText(shareText);
+              copied = true;
+            } catch (e) {}
+          }
+
+          if (!copied) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = shareText;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (e) {}
+          }
+
           dEl.btnShare.classList.add("copied");
-          dEl.btnShare.textContent = "✓ Скопировано в буфер!";
+          dEl.btnShare.textContent = copied
+            ? "✓ Скопировано в буфер!"
+            : "⚠️ Не удалось скопировать";
           setTimeout(() => {
             dEl.btnShare.classList.remove("copied");
             dEl.btnShare.textContent = "📋 Поделиться результатом";
@@ -11901,6 +11935,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         if (q && q.audioText) speakSpanish(q.audioText, 0.75, dailyAudioUi);
       });
 
+      window.openDailyScreen = openDailyScreen;
       updateDailyLobbyUI();
     })();
     /* ==========================================================================
@@ -12833,6 +12868,8 @@ loadDailyLeaderboard(dayKey, saveErr);
 
       if (playerParam && playerParam.trim() && typeof openPlayerProfileModal === "function") {
         openPlayerProfileModal({ id: playerParam.trim() });
+      } else if (params.get("daily") === "1" && typeof window.openDailyScreen === "function") {
+        window.openDailyScreen();
       }
     })();
   </script>
