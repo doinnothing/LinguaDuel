@@ -3704,6 +3704,361 @@
       font-weight: 900;
       color: var(--text-primary);
     }
+    /* ==========================================================================
+       12. COINS, SHOP MODAL, TITLES & ANIMATED AVATAR FRAMES
+       ========================================================================== */
+    .avatar-circle.frame_bronze {
+      border: 3px solid #cd7f32 !important;
+      box-shadow: 0 0 0 2px #7c4212, 0 0 10px rgba(205, 127, 50, 0.55);
+    }
+
+    .avatar-circle.frame_gold {
+      border: 3px solid #f59e0b !important;
+      box-shadow: 0 0 0 2px #92400e, 0 0 12px rgba(251, 191, 36, 0.75);
+      animation: frameGoldPulse 2.4s ease-in-out infinite;
+    }
+
+    .avatar-circle.frame_winter {
+      border: 3px solid #38bdf8 !important;
+      box-shadow: 0 0 0 2px #e0f2fe, 0 0 14px rgba(56, 189, 248, 0.85);
+      animation: frameWinterGlow 2.8s ease-in-out infinite;
+    }
+
+    .avatar-circle.frame_fire {
+      border: 3px solid #f97316 !important;
+      box-shadow: 0 0 0 2px #dc2626, 0 0 16px rgba(249, 115, 22, 0.9);
+      animation: frameFirePulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes frameGoldPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #92400e, 0 0 10px rgba(251, 191, 36, 0.65); }
+      50% { box-shadow: 0 0 0 2px #fef3c7, 0 0 18px rgba(251, 191, 36, 0.95); }
+    }
+
+    @keyframes frameWinterGlow {
+      0%, 100% { box-shadow: 0 0 0 2px #bae6fd, 0 0 10px rgba(56, 189, 248, 0.7); }
+      50% { box-shadow: 0 0 0 2px #ffffff, 0 0 20px rgba(125, 211, 252, 1); }
+    }
+
+    @keyframes frameFirePulse {
+      0%, 100% { box-shadow: 0 0 0 2px #b91c1c, 0 0 12px rgba(249, 115, 22, 0.85); }
+      50% { box-shadow: 0 0 0 2px #fde047, 0 0 22px rgba(239, 68, 68, 1); }
+    }
+
+    .cosmetic-title-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--stakes-bg);
+      border: 1.5px solid var(--stakes-border);
+      color: var(--stakes-text);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cosmetic-title-tag.rare {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-text);
+    }
+
+    .cosmetic-title-tag.special {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #d97706;
+      color: #78350f;
+    }
+
+    .duel-title-sub {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--stakes-text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-shortcut-btn {
+      grid-column: 1 / -1;
+      flex-direction: row !important;
+      align-items: center !important;
+    }
+
+    .shop-preview-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .shop-preview-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .shop-preview-avatar {
+      width: 46px;
+      height: 46px;
+      font-size: 22px;
+    }
+
+    .shop-preview-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .shop-preview-name {
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shop-preview-reset {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-freeze-banner {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .shop-freeze-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .shop-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .shop-tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .shop-tab-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      box-shadow: 0 3px 0 var(--accent-shadow);
+      color: var(--accent-text);
+    }
+
+    .shop-item-card {
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .shop-item-card.equipped {
+      border-color: var(--success-color);
+      background: var(--success-bg);
+      box-shadow: 0 4px 0 var(--success-shadow);
+    }
+
+    .shop-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .shop-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .shop-item-name {
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    .shop-item-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .shop-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .shop-btn-mini {
+      padding: 6px 9px;
+      border-radius: 9px;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 2px 0 var(--shadow-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .shop-btn-mini.buy {
+      background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
+      border-color: var(--accent-shadow);
+      box-shadow: 0 2px 0 var(--accent-shadow);
+      color: var(--accent-on);
+    }
+
+    .shop-btn-mini.equip {
+      background: var(--success-bg);
+      border-color: var(--success-color);
+      box-shadow: 0 2px 0 var(--success-shadow);
+      color: var(--success-text);
+    }
+
+    .shop-btn-mini:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    /* ==========================================================================
+       13. ANSWER EFFECTS LAYER (SPARKS, CONFETTI, LIGHTNING, FIREWORKS)
+       ========================================================================== */
+    #answer-fx-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 980;
+      overflow: hidden;
+    }
+
+    .fx-particle {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: fxFly var(--dur, 780ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .fx-spark {
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      border-radius: 50%;
+      background: var(--col, #fbbf24);
+      box-shadow: 0 0 10px var(--col, #fbbf24);
+    }
+
+    .fx-confetti {
+      width: var(--w, 9px);
+      height: var(--h, 5px);
+      border-radius: 2px;
+      background: var(--col, #ef4444);
+      animation: fxConfettiFly var(--dur, 1050ms) cubic-bezier(0.2, 0.85, 0.35, 1) forwards;
+    }
+
+    .fx-star {
+      font-size: var(--fs, 18px);
+      line-height: 1;
+      color: var(--col, #fde047);
+      text-shadow: 0 0 10px var(--col, #f97316);
+      user-select: none;
+    }
+
+    .fx-bolt-ring {
+      position: fixed;
+      width: 90px;
+      height: 90px;
+      margin-left: -45px;
+      margin-top: -45px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 24px #38bdf8, inset 0 0 16px #a855f7;
+      pointer-events: none;
+      animation: fxRingExpand 520ms ease-out forwards;
+    }
+
+    @keyframes fxFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0px), var(--dy, -80px)) scale(0.25);
+      }
+    }
+
+    @keyframes fxConfettiFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+      }
+      75% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx, 0px), calc(var(--dy, -60px) + 95px)) rotate(var(--rot, 540deg)) scale(0.75);
+      }
+    }
+
+    @keyframes fxRingExpand {
+      0% { opacity: 0.95; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
   </style>
 </head>
 <body>
@@ -3732,6 +4087,7 @@
 
   <!-- Full-screen Red Preempt Flash Overlay (box-shadow: inset, pointer-events: none) -->
   <div id="preempt-flash-overlay" aria-hidden="true"></div>
+  <div id="answer-fx-layer" aria-hidden="true"></div>
 
   <!-- Avatar Picker Modal -->
   <div id="avatar-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title">
@@ -3845,6 +4201,50 @@
       </div>
 
       <div id="ach-list" class="history-list"></div>
+    </div>
+  </div>
+  <!-- Shop Modal -->
+  <div id="shop-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <span id="shop-modal-title" class="modal-title">🛒 Магазин</span>
+        <span id="shop-balance-pill" class="stake-badge">0 🪙</span>
+        <button type="button" id="btn-close-shop-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="shop-guest-note" class="room-status-banner error" style="display:none;">
+        Войди в аккаунт (почта или Telegram), чтобы копить монеты и покупать предметы.
+      </div>
+
+      <!-- Живая примерочная на аватаре игрока -->
+      <div class="shop-preview-card">
+        <div class="shop-preview-left">
+          <div id="shop-preview-avatar" class="avatar-circle shop-preview-avatar">🦊</div>
+          <div class="shop-preview-meta">
+            <span id="shop-preview-name" class="shop-preview-name">Amigo</span>
+            <span id="shop-preview-title" class="cosmetic-title-tag" style="display:none;"></span>
+          </div>
+        </div>
+        <button type="button" id="btn-shop-reset-preview" class="shop-preview-reset" style="display:none;">Сброс примерки</button>
+      </div>
+
+      <!-- Заморозка серии -->
+      <div class="shop-freeze-banner">
+        <div class="shop-freeze-info">
+          <span>❄️ Заморозка серии (<span id="shop-freeze-count">0</span>/3)</span>
+          <span style="color:var(--text-secondary); font-weight:700;">Спасёт стрик, если пропустишь 1 день</span>
+        </div>
+        <button type="button" id="btn-buy-freeze" class="shop-btn-mini buy">50 🪙</button>
+      </div>
+
+      <!-- 3 вкладки: Титулы / Рамки / Скоро -->
+      <div class="shop-tabs-row" id="shop-tabs-row">
+        <button type="button" class="shop-tab-btn selected" data-shoptab="titles">🏷️ Титулы</button>
+        <button type="button" class="shop-tab-btn" data-shoptab="frames">🖼️ Рамки</button>
+        <button type="button" class="shop-tab-btn" data-shoptab="effects">✨ Эффекты</button>
+      </div>
+
+      <div id="shop-items-list" class="history-list"></div>
     </div>
   </div>
   <!-- Auth Modal -->
@@ -3986,6 +4386,7 @@
               placeholder="Введи никнейм..."
               aria-label="Никнейм игрока"
             />
+            <span id="profile-equipped-title" class="cosmetic-title-tag" style="display:none; align-self:flex-start;"></span>
             <div class="profile-rank-row">
               <span id="profile-rank-badge" class="rank-pill">🌱 Новичок • 0 ELO</span>
               <span id="profile-rank-next" class="rank-next-hint">До «Путник»: 50</span>
@@ -4030,6 +4431,11 @@
           <button type="button" id="btn-open-auth" class="history-trigger-btn">
             <span class="history-trigger-left">🔐 Аккаунт</span>
             <span id="auth-status-pill" class="history-wl-counter">Гость</span>
+          </button>
+
+          <button type="button" id="btn-open-shop" class="history-trigger-btn shop-shortcut-btn">
+            <span class="history-trigger-left">🛒 Магазин</span>
+            <span id="shop-lobby-pill" class="history-wl-counter">0 🪙</span>
           </button>
         </div>
       </section>
@@ -4253,6 +4659,7 @@
               </div>
               <span id="player-hp-text" class="hp-number player">5000</span>
             </div>
+            <div id="player-duel-title" class="duel-title-sub" style="display:none;"></div>
             <div class="hp-track">
               <div id="player-hp-bar" class="hp-fill player"></div>
             </div>
@@ -4266,6 +4673,7 @@
               </div>
               <span id="bot-hp-text" class="hp-number bot">5000</span>
             </div>
+            <div id="bot-duel-title" class="duel-title-sub" style="display:none;"></div>
             <div class="hp-track">
               <div id="bot-hp-bar" class="hp-fill bot"></div>
             </div>
@@ -5378,8 +5786,10 @@
       if (!user) {
         lastLoadedCloudUserId = null;
         state.cloudStats = { wins: 0, losses: 0, loaded: false };
+        loadMyEconomy();
         return;
       }
+      loadMyEconomy();
       if (lastLoadedCloudUserId === user.id && state.cloudStats.loaded) return;
 
       const client = ensureSupabaseClient();
@@ -5478,6 +5888,9 @@
       syncCloudProfile();
       if (typeof window.trackMatchAchievements === "function") {
         window.trackMatchAchievements(playerWon);
+      }
+      if (typeof window.awardServerMatchCoins === "function") {
+        window.awardServerMatchCoins(state.gameMode, state.selectedDiff, playerWon, state.stats.roundsPlayed);
       }
     }
 
@@ -6678,10 +7091,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       return {
         nickname: cleanName.slice(0, 20),
         avatarType: state.profile.avatarType === "image" ? "image" : "emoji",
-        avatarData: state.profile.avatarData
+        avatarData: state.profile.avatarData,
+        equippedTitle: state.economy ? state.economy.equippedTitle : null,
+        equippedFrame: state.economy ? state.economy.equippedFrame : null
       };
     }
-
     function saveProfileToStorage() {
       try {
         localStorage.setItem("linguaduel_profile", JSON.stringify(state.profile));
@@ -6737,8 +7151,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
       renderAvatarInto(el.botHudAvatar, state.opponentProfile.avatarType, state.opponentProfile.avatarData, "🤖");
       el.botNameLabel.textContent = oppName;
-    }
 
+      if (typeof updateDuelCosmeticsUI === "function") {
+        updateDuelCosmeticsUI();
+      }
+    }
     function compressImageTo80x80(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -7564,7 +7981,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           senderId: state.clientId,
           nickname: prof.nickname,
           avatarType: prof.avatarType,
-          avatarData: prof.avatarData
+          avatarData: prof.avatarData,
+          equippedTitle: prof.equippedTitle,
+          equippedFrame: prof.equippedFrame
         }
       });
     }
@@ -7600,7 +8019,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       state.opponentProfile = {
         nickname: cleanName,
         avatarType: validType,
-        avatarData: validData
+        avatarData: validData,
+        equippedTitle: typeof prof.equippedTitle === "string" ? prof.equippedTitle : null,
+        equippedFrame: typeof prof.equippedFrame === "string" ? prof.equippedFrame : null
       };
 
       if (state.matchStarted) {
@@ -8811,6 +9232,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       if (playerCorrect) {
         state.stats.correctAnswers += 1;
         soundFX.correct();
+        if (typeof playEquippedAnswerEffect === "function") playEquippedAnswerEffect(el.questionPrompt);
         if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
           speakSpanish(q.answer.join(" "));
         }
@@ -9435,6 +9857,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           }
           updateHistorySummaryUI();
           soundFX.correct();
+          if (typeof playEquippedAnswerEffect === "function") playEquippedAnswerEffect(el.reviewPrompt);
           if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
             speakSpanish(q.answer.join(" "), 1.0, reviewAudioUi);
           }
@@ -9769,7 +10192,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         try {
           const { data, error } = await client
             .from("profiles")
-            .select("id, nickname, avatar_type, avatar_data, elo, wins, losses")
+            .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame")
             .order("elo", { ascending: false })
             .order("wins", { ascending: false })
             .limit(20);
@@ -9808,25 +10231,35 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             pos.textContent = medal;
 
             const av = document.createElement("div");
-            av.className = "avatar-circle leaderboard-avatar";
-            renderAvatarInto(av, row.avatar_type === "image" ? "image" : "emoji", row.avatar_data || "🦊", "🦊");
+         av.className = "avatar-circle leaderboard-avatar";
+         renderAvatarInto(av, row.avatar_type === "image" ? "image" : "emoji", row.avatar_data || "🦊", "🦊");
+         if (typeof applyFrameClass === "function") applyFrameClass(av, row.equipped_frame);
 
-            const info = document.createElement("div");
-            info.className = "leaderboard-info";
+         const info = document.createElement("div");
+         info.className = "leaderboard-info";
 
-            const name = document.createElement("span");
-            name.className = "leaderboard-name";
-            name.textContent = (row.nickname || "Amigo") + (isMe ? " (Ты)" : "");
+         const name = document.createElement("span");
+         name.className = "leaderboard-name";
+         name.textContent = (row.nickname || "Amigo") + (isMe ? " (Ты)" : "");
+         info.appendChild(name);
 
-            const sub = document.createElement("span");
-            sub.className = "leaderboard-sub";
-            sub.textContent = `${rankInfo.icon} ${rankInfo.name} • В: ${row.wins || 0} / П: ${row.losses || 0}`;
+         const titleMeta = typeof getTitleMeta === "function" ? getTitleMeta(row.equipped_title) : null;
+         if (titleMeta) {
+           const titleEl = document.createElement("span");
+           titleEl.className = `cosmetic-title-tag${titleMeta.rarity === "rare" ? " rare" : titleMeta.rarity === "special" ? " special" : ""}`;
+           titleEl.style.alignSelf = "flex-start";
+           titleEl.textContent = `«${titleMeta.label}»`;
+           info.appendChild(titleEl);
+         }
 
-            info.appendChild(name);
-            info.appendChild(sub);
-            left.appendChild(pos);
-            left.appendChild(av);
-            left.appendChild(info);
+         const sub = document.createElement("span");
+         sub.className = "leaderboard-sub";
+         sub.textContent = `${rankInfo.icon} ${rankInfo.name} • В: ${row.wins || 0} / П: ${row.losses || 0}`;
+
+         info.appendChild(sub);
+         left.appendChild(pos);
+         left.appendChild(av);
+         left.appendChild(info);
 
             const eloBadge = document.createElement("span");
             eloBadge.className = "leaderboard-elo";
@@ -10145,7 +10578,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         try {
           const { data, error } = await client
             .from("daily_results")
-            .select("player_key, player_name, avatar_type, avatar_data, correct_count, time_ms, streak")
+            .select("player_key, player_name, avatar_type, avatar_data, equipped_title, equipped_frame, correct_count, time_ms, streak")
             .eq("day_key", dayKey)
             .order("correct_count", { ascending: false })
             .order("time_ms", { ascending: true })
@@ -10195,25 +10628,35 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             pos.textContent = medal;
 
             const av = document.createElement("div");
-            av.className = "avatar-circle leaderboard-avatar";
-            renderAvatarInto(av, row.avatar_type === "image" ? "image" : "emoji", row.avatar_data || "🦊", "🦊");
+       av.className = "avatar-circle leaderboard-avatar";
+       renderAvatarInto(av, row.avatar_type === "image" ? "image" : "emoji", row.avatar_data || "🦊", "🦊");
+       if (typeof applyFrameClass === "function") applyFrameClass(av, row.equipped_frame);
 
-            const info = document.createElement("div");
-            info.className = "leaderboard-info";
+       const info = document.createElement("div");
+       info.className = "leaderboard-info";
 
-            const name = document.createElement("span");
-            name.className = "leaderboard-name";
-            name.textContent = (row.player_name || "Игрок") + (isMe ? " (Ты)" : "");
+       const name = document.createElement("span");
+       name.className = "leaderboard-name";
+       name.textContent = (row.player_name || "Игрок") + (isMe ? " (Ты)" : "");
+       info.appendChild(name);
 
-            const sub = document.createElement("span");
-            sub.className = "leaderboard-sub";
-            sub.textContent = `⏱️ ${sec}с • 🔥 ${row.streak || 1} дн.`;
+       const titleMeta = typeof getTitleMeta === "function" ? getTitleMeta(row.equipped_title) : null;
+       if (titleMeta) {
+         const titleEl = document.createElement("span");
+         titleEl.className = `cosmetic-title-tag${titleMeta.rarity === "rare" ? " rare" : titleMeta.rarity === "special" ? " special" : ""}`;
+         titleEl.style.alignSelf = "flex-start";
+         titleEl.textContent = `«${titleMeta.label}»`;
+         info.appendChild(titleEl);
+       }
 
-            info.appendChild(name);
-            info.appendChild(sub);
-            left.appendChild(pos);
-            left.appendChild(av);
-            left.appendChild(info);
+       const sub = document.createElement("span");
+       sub.className = "leaderboard-sub";
+       sub.textContent = `⏱️ ${sec}с • 🔥 ${row.streak || 1} дн.`;
+
+       info.appendChild(sub);
+       left.appendChild(pos);
+       left.appendChild(av);
+       left.appendChild(info);
 
             const badge = document.createElement("span");
             badge.className = "leaderboard-elo";
@@ -10239,16 +10682,18 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
         try {
           const { error } = await client.from("daily_results").insert({
-            day_key: dayKey,
-            player_key: playerKey,
-            player_name: prof.nickname,
-            avatar_type: prof.avatarType,
-            avatar_data: prof.avatarData,
-            correct_count: correctCount,
-            time_ms: Math.max(100, Math.round(timeMs)),
-            pattern,
-            streak: streakCount
-          });
+         day_key: dayKey,
+         player_key: playerKey,
+         player_name: prof.nickname,
+         avatar_type: prof.avatarType,
+         avatar_data: prof.avatarData,
+         equipped_title: prof.equippedTitle || null,
+         equipped_frame: prof.equippedFrame || null,
+         correct_count: correctCount,
+         time_ms: Math.max(100, Math.round(timeMs)),
+         pattern,
+         streak: streakCount
+       });
 
           if (error) {
             // 23505 = игрок уже отправлял результат сегодня, это не критическая ошибка
@@ -10576,6 +11021,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
         if (isCorrect) {
           soundFX.correct();
+          if (typeof playEquippedAnswerEffect === "function") playEquippedAnswerEffect(dEl.prompt);
           if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
             speakSpanish(q.answer.join(" "), 1.0, dailyAudioUi);
           }
@@ -10648,6 +11094,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         const resultObj = { dayKey, correctCount, timeMs, pattern };
         saveTodayDailyResult(dayKey, resultObj);
         const streak = recordDailyStreakCompletion(dayKey);
+        if (typeof window.awardServerDailyCoins === "function") {
+       window.awardServerDailyCoins(dayKey, correctCount, streak.current);
+     }
         updateDailyLobbyUI();
         if (typeof window.checkAllAchievements === "function") {
           window.checkAllAchievements({ dailyCorrect: correctCount });
@@ -10885,9 +11334,13 @@ loadDailyLeaderboard(dayKey, saveErr);
             store.unlocked[id] = Date.now();
             changed = true;
             if (!silent) {
-              const ach = ACHIEVEMENTS_LIST.find(a => a.id === id);
-              if (ach) toastQueue.push(ach);
-            }
+           const ach = ACHIEVEMENTS_LIST.find(a => a.id === id);
+           if (ach) toastQueue.push(ach);
+           if (typeof window.awardServerAchievementCoins === "function") {
+             window.awardServerAchievementCoins(id);
+           }
+         }
+              
           }
         });
         if (changed) {
@@ -11045,6 +11498,576 @@ loadDailyLeaderboard(dayKey, saveErr);
       // Тихая проверка при запуске (подтянет ачивки за уже сыгранные раньше матчи/словарь)
       checkAllAchievements({}, true);
       updateAchCounterUI();
+    })();
+    /* ==========================================================================
+       9.9. COINS ECONOMY, SHOP, TITLES, FRAMES & STREAK FREEZE (SERVER-AUTHORED)
+       ========================================================================== */
+    const SHOP_CATALOG = {
+      titles: [
+        { id: "title_amigo", label: "Амиго", price: 50, rarity: "common", desc: "Обычный титул" },
+        { id: "title_juan", label: "Хуан Пробный", price: 75, rarity: "common", desc: "Обычный титул" },
+        { id: "title_profesor", label: "Эль Профессор", price: 100, rarity: "common", desc: "Обычный титул" },
+        { id: "title_conquistador", label: "Конкистадор", price: 200, rarity: "rare", desc: "Редкий титул" },
+        { id: "title_subjuntivo", label: "Мастер сослагательного", price: 300, rarity: "rare", desc: "Редкий титул" },
+        { id: "title_grande", label: "Гранд Испании", price: 400, rarity: "rare", desc: "Редкий титул" },
+        { id: "title_ach_legend", label: "Повелитель ачивок", price: 0, rarity: "special", desc: "Особый • Открой 12/12 ачивок (не продаётся)" }
+      ],
+      frames: [
+        { id: "frame_bronze", label: "Бронзовая рамка", price: 80, desc: "Тёплый бронзовый блеск" },
+        { id: "frame_gold", label: "Золотая рамка", price: 180, desc: "Анимированное золотое сияние" },
+        { id: "frame_winter", label: "Новогодняя рамка", price: 240, desc: "Сезонная • Ледяное свечение" },
+        { id: "frame_fire", label: "Огненная рамка", price: 360, desc: "Редкая • Пылающая анимация" }
+      ],
+      effects: [
+        { id: "effect_sparks", icon: "✨", label: "Золотые искры", price: 90, desc: "Вспышка золотых искр при верном ответе" },
+        { id: "effect_confetti", icon: "🎉", label: "Испанское конфетти", price: 160, desc: "Праздничный салют из лент конфетти" },
+        { id: "effect_lightning", icon: "⚡", label: "Разряд молнии", price: 240, desc: "Энергетический импульс и разряды тока" },
+        { id: "effect_fireworks", icon: "🎆", label: "Салют Фиесты", price: 350, desc: "Двойной фейерверк из звёзд при успехе" }
+      ]
+    };
+
+    const FRAME_CLASSES = ["frame_bronze", "frame_gold", "frame_winter", "frame_fire"];
+
+    function playAnswerEffect(effectId, anchorEl = null) {
+      if (!effectId) return;
+      const layer = document.getElementById("answer-fx-layer");
+      if (!layer) return;
+
+      let cx = window.innerWidth / 2;
+      let cy = window.innerHeight * 0.48;
+      if (anchorEl && typeof anchorEl.getBoundingClientRect === "function") {
+        const rect = anchorEl.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          cx = rect.left + rect.width / 2;
+          cy = rect.top + Math.min(rect.height / 2, 120);
+        }
+      }
+
+      const spawnBurst = (bx, by, count, builderFn) => {
+        for (let i = 0; i < count; i++) {
+          const node = builderFn(i, count);
+          node.style.left = `${bx}px`;
+          node.style.top = `${by}px`;
+          layer.appendChild(node);
+          const dur = parseInt(node.style.getPropertyValue("--dur") || "950", 10);
+          setTimeout(() => {
+            if (node.parentNode) node.parentNode.removeChild(node);
+          }, dur + 80);
+        }
+      };
+
+      if (effectId === "effect_sparks") {
+        const colors = ["#fbbf24", "#fde047", "#f59e0b", "#fffbeb"];
+        spawnBurst(cx, cy, 24, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-spark";
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+          const dist = 55 + Math.random() * 95;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist - 20}px`);
+          p.style.setProperty("--sz", `${5 + Math.random() * 5}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${620 + Math.floor(Math.random() * 260)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_confetti") {
+        const colors = ["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#a855f7", "#fb923c"];
+        spawnBurst(cx, cy, 32, (i) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-confetti";
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+          const dist = 70 + Math.random() * 130;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          p.style.setProperty("--rot", `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 480)}deg`);
+          p.style.setProperty("--w", `${7 + Math.random() * 5}px`);
+          p.style.setProperty("--h", `${4 + Math.random() * 4}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${900 + Math.floor(Math.random() * 350)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_lightning") {
+        const ring = document.createElement("div");
+        ring.className = "fx-bolt-ring";
+        ring.style.left = `${cx}px`;
+        ring.style.top = `${cy}px`;
+        layer.appendChild(ring);
+        setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 560);
+
+        const colors = ["#38bdf8", "#818cf8", "#e879f9", "#f0f9ff"];
+        spawnBurst(cx, cy, 18, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = i % 2 === 0 ? "⚡" : "✦";
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+          const dist = 65 + Math.random() * 110;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          p.style.setProperty("--fs", `${14 + Math.random() * 10}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${580 + Math.floor(Math.random() * 240)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_fireworks") {
+        const colors = ["#fb7185", "#fbbf24", "#34d399", "#60a5fa", "#c084fc"];
+        const doSalvo = (sx, sy) => {
+          spawnBurst(sx, sy, 22, (i, n) => {
+            const p = document.createElement("div");
+            p.className = "fx-particle fx-star";
+            p.textContent = i % 3 === 0 ? "★" : i % 3 === 1 ? "✦" : "•";
+            const angle = (Math.PI * 2 * i) / n;
+            const dist = 65 + Math.random() * 105;
+            p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+            p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+            p.style.setProperty("--fs", `${13 + Math.random() * 9}px`);
+            p.style.setProperty("--col", colors[i % colors.length]);
+            p.style.setProperty("--dur", `${760 + Math.floor(Math.random() * 280)}ms`);
+            return p;
+          });
+        };
+        doSalvo(cx - 48, cy - 25);
+        setTimeout(() => doSalvo(cx + 52, cy - 40), 170);
+      }
+    }
+
+    function playEquippedAnswerEffect(anchorEl = null) {
+      if (state.economy && state.economy.equippedEffect) {
+        playAnswerEffect(state.economy.equippedEffect, anchorEl);
+      }
+    }
+
+    
+
+    state.economy = {
+      loaded: false,
+      coins: 0,
+      ownedItems: [],
+      equippedTitle: null,
+      equippedFrame: null,
+      equippedEffect: null,
+      streakFreezes: 0,
+      botCoinsToday: 0,
+      botDailyLimit: 50,
+      claimedAchievements: []
+    };
+
+    function getTitleMeta(titleId) {
+      if (!titleId) return null;
+      return SHOP_CATALOG.titles.find(t => t.id === titleId) || null;
+    }
+
+    function applyFrameClass(avatarEl, frameId) {
+      if (!avatarEl) return;
+      FRAME_CLASSES.forEach(cls => avatarEl.classList.remove(cls));
+      if (frameId && FRAME_CLASSES.includes(frameId)) {
+        avatarEl.classList.add(frameId);
+      }
+    }
+
+    function applyCosmeticTitleBadge(badgeEl, titleId) {
+      if (!badgeEl) return;
+      const meta = getTitleMeta(titleId);
+      if (!meta) {
+        badgeEl.style.display = "none";
+        badgeEl.textContent = "";
+        return;
+      }
+      badgeEl.style.display = "inline-block";
+      badgeEl.className = `cosmetic-title-tag${meta.rarity === "rare" ? " rare" : meta.rarity === "special" ? " special" : ""}`;
+      badgeEl.textContent = `«${meta.label}»`;
+    }
+
+    function showCoinToast(amount, reasonText = "") {
+      if (!amount || amount <= 0) return;
+      const toastEl = document.getElementById("ach-toast");
+      const iconEl = document.getElementById("ach-toast-icon");
+      const titleEl = document.getElementById("ach-toast-title");
+      const kickerEl = toastEl ? toastEl.querySelector(".ach-toast-kicker") : null;
+      if (!toastEl || !iconEl || !titleEl) return;
+
+      iconEl.textContent = "🪙";
+      if (kickerEl) kickerEl.textContent = reasonText || "Монеты начислены!";
+      titleEl.textContent = `+${amount} 🪙 (Баланс: ${state.economy.coins} 🪙)`;
+      toastEl.classList.add("show");
+      soundFX.reaction();
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+        if (kickerEl) setTimeout(() => { kickerEl.textContent = "Достижение открыто!"; }, 350);
+      }, 2600);
+    }
+
+    function updateEconomyUI() {
+      const lobbyPill = document.getElementById("shop-lobby-pill");
+      if (lobbyPill) {
+        lobbyPill.textContent = state.authUser ? `${state.economy.coins} 🪙` : "Войди";
+      }
+
+      const balPill = document.getElementById("shop-balance-pill");
+      if (balPill) balPill.textContent = `${state.economy.coins} 🪙`;
+
+      const freezeCnt = document.getElementById("shop-freeze-count");
+      if (freezeCnt) freezeCnt.textContent = String(state.economy.streakFreezes || 0);
+
+      const btnFreeze = document.getElementById("btn-buy-freeze");
+      if (btnFreeze) {
+        btnFreeze.disabled = !state.authUser || state.economy.coins < 50 || state.economy.streakFreezes >= 3;
+      }
+
+      applyFrameClass(el.profileAvatarDisplay, state.economy.equippedFrame);
+      applyCosmeticTitleBadge(document.getElementById("profile-equipped-title"), state.economy.equippedTitle);
+
+      if (state.matchStarted) {
+        updateDuelCosmeticsUI();
+      }
+    }
+
+    function updateDuelCosmeticsUI() {
+      applyFrameClass(el.playerHudAvatar, state.economy.equippedFrame);
+      const myTitleEl = document.getElementById("player-duel-title");
+      const myMeta = getTitleMeta(state.economy.equippedTitle);
+      if (myTitleEl) {
+        if (myMeta) {
+          myTitleEl.style.display = "block";
+          myTitleEl.textContent = `«${myMeta.label}»`;
+        } else {
+          myTitleEl.style.display = "none";
+        }
+      }
+
+      applyFrameClass(el.botHudAvatar, state.opponentProfile.equippedFrame || null);
+      const oppTitleEl = document.getElementById("bot-duel-title");
+      const oppMeta = getTitleMeta(state.opponentProfile.equippedTitle || null);
+      if (oppTitleEl) {
+        if (oppMeta) {
+          oppTitleEl.style.display = "block";
+          oppTitleEl.textContent = `«${oppMeta.label}»`;
+        } else {
+          oppTitleEl.style.display = "none";
+        }
+      }
+    }
+
+    async function loadMyEconomy() {
+      if (!state.authUser) {
+        state.economy = {
+       loaded: false, coins: 0, ownedItems: [], equippedTitle: null,
+       equippedFrame: null, equippedEffect: null, streakFreezes: 0, botCoinsToday: 0,
+       botDailyLimit: 50, claimedAchievements: []
+     };
+        updateEconomyUI();
+        return;
+      }
+
+      const client = ensureSupabaseClient();
+      if (!client) return;
+
+      try {
+        const { data, error } = await client.rpc("get_my_economy");
+        if (error || !data) return;
+
+        state.economy.loaded = true;
+        state.economy.coins = Number(data.coins) || 0;
+        state.economy.ownedItems = Array.isArray(data.owned_items) ? data.owned_items : [];
+        state.economy.equippedTitle = data.equipped_title || null;
+        state.economy.equippedFrame = data.equipped_frame || null;
+        state.economy.equippedEffect = data.equipped_effect || null;
+        state.economy.streakFreezes = Number(data.streak_freezes) || 0;
+        state.economy.botCoinsToday = Number(data.bot_coins_today) || 0;
+        state.economy.botDailyLimit = Number(data.bot_daily_limit) || 50;
+        state.economy.claimedAchievements = Array.isArray(data.claimed_achievements) ? data.claimed_achievements : [];
+
+        // Проверяем заморозку серии, если игрок пропустил ровно 1 день (позавчера играл, вчера нет)
+        const rawStreak = typeof loadDailyStreakRaw === "function" ? loadDailyStreakRaw() : null;
+        if (
+          rawStreak &&
+          rawStreak.count > 0 &&
+          rawStreak.lastDayKey === getDailyDayKey(-2) &&
+          state.economy.streakFreezes > 0
+        ) {
+          const freezeRes = await client.rpc("consume_streak_freeze");
+          if (freezeRes.data && freezeRes.data.used) {
+            state.economy.streakFreezes = Number(freezeRes.data.streak_freezes) || 0;
+            try {
+              localStorage.setItem(DAILY_STREAK_KEY, JSON.stringify({
+                count: rawStreak.count,
+                best: rawStreak.best,
+                lastDayKey: getDailyDayKey(-1)
+              }));
+            } catch (e) {}
+            if (typeof updateDailyLobbyUI === "function") updateDailyLobbyUI();
+            showCoinToast(1, `❄️ Сработала заморозка! Серия ${rawStreak.count} дн. спасена`);
+          }
+        }
+
+        updateEconomyUI();
+      } catch (e) {}
+    }
+
+    window.awardServerMatchCoins = async function (mode, diff, won, roundsPlayed) {
+      if (!state.authUser) return;
+      const client = ensureSupabaseClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client.rpc("award_match_coins", {
+          p_mode: mode,
+          p_diff: diff,
+          p_won: Boolean(won),
+          p_rounds: Number(roundsPlayed) || 0
+        });
+        if (!error && data) {
+          if (typeof data.coins === "number") state.economy.coins = data.coins;
+          if (typeof data.bot_coins_today === "number") state.economy.botCoinsToday = data.bot_coins_today;
+          updateEconomyUI();
+          if (data.awarded > 0) {
+            showCoinToast(data.awarded, won ? "Награда за победу!" : "Утешительные монеты");
+          }
+        }
+      } catch (e) {}
+    };
+
+    window.awardServerDailyCoins = async function (dayKey, correctCount, streakCount) {
+      if (!state.authUser) return;
+      const client = ensureSupabaseClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client.rpc("award_daily_coins", {
+          p_day_key: dayKey,
+          p_correct: Number(correctCount) || 0,
+          p_streak: Number(streakCount) || 1
+        });
+        if (!error && data && typeof data.coins === "number") {
+          state.economy.coins = data.coins;
+          updateEconomyUI();
+          if (data.awarded > 0) {
+            showCoinToast(data.awarded, "Награда за Дейлик дня!");
+          }
+        }
+      } catch (e) {}
+    };
+
+    window.awardServerAchievementCoins = async function (achId) {
+      if (!state.authUser || !achId) return;
+      const client = ensureSupabaseClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client.rpc("award_achievement_coins", {
+          p_ach_id: achId
+        });
+        if (!error && data && typeof data.coins === "number") {
+          state.economy.coins = data.coins;
+          if (Array.isArray(data.claimed_achievements)) {
+            state.economy.claimedAchievements = data.claimed_achievements;
+          }
+          updateEconomyUI();
+          if (data.awarded > 0) {
+            showCoinToast(data.awarded, "Монеты за ачивку!");
+          }
+        }
+      } catch (e) {}
+    };
+
+    (function initShopModal() {
+      const modal = document.getElementById("shop-modal");
+      const btnOpen = document.getElementById("btn-open-shop");
+      const btnClose = document.getElementById("btn-close-shop-modal");
+      const guestNote = document.getElementById("shop-guest-note");
+      const previewAv = document.getElementById("shop-preview-avatar");
+      const previewName = document.getElementById("shop-preview-name");
+      const previewTitle = document.getElementById("shop-preview-title");
+      const btnResetPreview = document.getElementById("btn-shop-reset-preview");
+      const btnBuyFreeze = document.getElementById("btn-buy-freeze");
+      const tabsRow = document.getElementById("shop-tabs-row");
+      const itemsList = document.getElementById("shop-items-list");
+
+      let activeTab = "titles";
+      let previewTitleId = null;
+      let previewFrameId = null;
+
+      function renderPreview() {
+        renderAvatarInto(previewAv, state.profile.avatarType, state.profile.avatarData, "🦊");
+        previewName.textContent = (state.profile.nickname || "Amigo").trim();
+        const showFrame = previewFrameId !== null ? previewFrameId : state.economy.equippedFrame;
+        const showTitle = previewTitleId !== null ? previewTitleId : state.economy.equippedTitle;
+        applyFrameClass(previewAv, showFrame);
+        applyCosmeticTitleBadge(previewTitle, showTitle);
+        btnResetPreview.style.display = (previewTitleId !== null || previewFrameId !== null) ? "inline-block" : "none";
+      }
+
+      async function handleBuy(itemId, label, price) {
+        if (!state.authUser) return alert("Сначала войди в аккаунт!");
+        if (!confirm(`Купить «${label}» за ${price} 🪙?`)) return;
+        const client = ensureSupabaseClient();
+        if (!client) return;
+
+        const { data, error } = await client.rpc("buy_shop_item", { p_item_id: itemId });
+        if (error) {
+          alert(error.message || "Не удалось купить предмет");
+          return;
+        }
+        state.economy.coins = Number(data.coins) || 0;
+        state.economy.ownedItems = Array.isArray(data.owned_items) ? data.owned_items : state.economy.ownedItems;
+        state.economy.streakFreezes = Number(data.streak_freezes) || 0;
+        soundFX.correct();
+        updateEconomyUI();
+        renderShopItems();
+      }
+
+      async function handleEquip(itemId, slot) {
+        if (!state.authUser) return;
+        const client = ensureSupabaseClient();
+        if (!client) return;
+        const { data, error } = await client.rpc("equip_shop_item", {
+          p_item_id: itemId || "",
+          p_slot: slot
+        });
+        if (error) {
+          alert(error.message || "Не удалось надеть предмет");
+          return;
+        }
+        state.economy.equippedTitle = data.equipped_title || null;
+        state.economy.equippedFrame = data.equipped_frame || null;
+        state.economy.equippedEffect = data.equipped_effect || null;
+        previewTitleId = null;
+        previewFrameId = null;
+        updateEconomyUI();
+        renderPreview();
+        renderShopItems();
+      }
+
+      function renderShopItems() {
+        updateEconomyUI();
+        renderPreview();
+        guestNote.style.display = state.authUser ? "none" : "block";
+        itemsList.innerHTML = "";
+
+        const list = activeTab === "titles"
+          ? SHOP_CATALOG.titles
+          : activeTab === "frames"
+          ? SHOP_CATALOG.frames
+          : SHOP_CATALOG.effects;
+
+        list.forEach(item => {
+          const isSpecial = item.rarity === "special";
+          const achUnlocked = (state.economy.claimedAchievements || []).length >= 12;
+          const isOwned = isSpecial ? achUnlocked : state.economy.ownedItems.includes(item.id);
+          const isEquipped = activeTab === "titles"
+            ? state.economy.equippedTitle === item.id
+            : activeTab === "frames"
+            ? state.economy.equippedFrame === item.id
+            : state.economy.equippedEffect === item.id;
+
+          const card = document.createElement("div");
+          card.className = `shop-item-card${isEquipped ? " equipped" : ""}`;
+
+          const left = document.createElement("div");
+          left.className = "shop-item-left";
+
+          if (activeTab === "frames") {
+            const miniAv = document.createElement("div");
+            miniAv.className = `avatar-circle ${item.id}`;
+            miniAv.style.width = "38px";
+            miniAv.style.height = "38px";
+            miniAv.style.fontSize = "18px";
+            renderAvatarInto(miniAv, state.profile.avatarType, state.profile.avatarData, "🦊");
+            left.appendChild(miniAv);
+          } else if (activeTab === "effects") {
+            const fxIcon = document.createElement("div");
+            fxIcon.className = "ach-icon-box";
+            fxIcon.style.filter = "none";
+            fxIcon.textContent = item.icon || "✨";
+            left.appendChild(fxIcon);
+          }
+
+          const info = document.createElement("div");
+          info.className = "shop-item-info";
+          const nameEl = document.createElement("span");
+          nameEl.className = "shop-item-name";
+          nameEl.textContent = activeTab === "titles" ? `«${item.label}»` : item.label;
+          const subEl = document.createElement("span");
+          subEl.className = "shop-item-sub";
+          subEl.textContent = item.desc;
+          info.appendChild(nameEl);
+          info.appendChild(subEl);
+          left.appendChild(info);
+
+          const actions = document.createElement("div");
+          actions.className = "shop-item-actions";
+
+          const btnTry = document.createElement("button");
+          btnTry.type = "button";
+          btnTry.className = "shop-btn-mini";
+          btnTry.textContent = "Примерить";
+          btnTry.addEventListener("click", () => {
+            if (activeTab === "titles") {
+              previewTitleId = item.id;
+              renderPreview();
+            } else if (activeTab === "frames") {
+              previewFrameId = item.id;
+              renderPreview();
+            } else {
+              soundFX.correct();
+              playAnswerEffect(item.id, modal.querySelector(".modal-card"));
+            }
+          });
+          actions.appendChild(btnTry);
+
+          const slot = activeTab === "titles" ? "title" : activeTab === "frames" ? "frame" : "effect";
+          if (isEquipped) {
+            const btnUnequip = document.createElement("button");
+            btnUnequip.type = "button";
+            btnUnequip.className = "shop-btn-mini equip";
+            btnUnequip.textContent = "Надето ✓";
+            btnUnequip.addEventListener("click", () => handleEquip("", slot));
+            actions.appendChild(btnUnequip);
+          } else if (isOwned) {
+            const btnEquip = document.createElement("button");
+            btnEquip.type = "button";
+            btnEquip.className = "shop-btn-mini equip";
+            btnEquip.textContent = "Надеть";
+            btnEquip.addEventListener("click", () => handleEquip(item.id, slot));
+            actions.appendChild(btnEquip);
+          } else if (!isSpecial) {
+            const btnBuy = document.createElement("button");
+            btnBuy.type = "button";
+            btnBuy.className = "shop-btn-mini buy";
+            btnBuy.textContent = `${item.price} 🪙`;
+            btnBuy.disabled = !state.authUser || state.economy.coins < item.price;
+            btnBuy.addEventListener("click", () => handleBuy(item.id, item.label, item.price));
+            actions.appendChild(btnBuy);
+          }
+
+          card.appendChild(left);
+          card.appendChild(actions);
+          itemsList.appendChild(card);
+        });
+      }
+      btnOpen.addEventListener("click", async () => {
+        previewTitleId = null;
+        previewFrameId = null;
+        modal.classList.add("open");
+        renderShopItems();
+        await loadMyEconomy();
+        renderShopItems();
+      });
+
+      btnClose.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+      btnResetPreview.addEventListener("click", () => {
+        previewTitleId = null;
+        previewFrameId = null;
+        renderPreview();
+      });
+      btnBuyFreeze.addEventListener("click", () => handleBuy("streak_freeze", "Заморозка серии", 50));
+
+      tabsRow.querySelectorAll(".shop-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.shoptab || "titles";
+          tabsRow.querySelectorAll(".shop-tab-btn").forEach(b => b.classList.toggle("selected", b === btn));
+          renderShopItems();
+        });
+      });
+
+      updateEconomyUI();
     })();
     /* ==========================================================================
        10. BOOTSTRAP: CHECK URL FOR ?room=ID&level=LEVEL&hp=...&scale=...&qmode=...
