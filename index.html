@@ -3863,6 +3863,11 @@
           <button type="button" id="btn-auth-login" class="primary-btn" style="margin-top:0; padding:11px;">Войти</button>
           <button type="button" id="btn-auth-reg" class="secondary-btn" style="padding:11px;">Регистрация</button>
         </div>
+
+        <div style="text-align:center; font-size:11px; font-weight:800; color:var(--text-secondary); margin:2px 0;">
+          — или через мессенджер —
+        </div>
+        <div id="tg-widget-wrap" style="display:flex; justify-content:center; min-height:40px;"></div>
       </div>
 
       <div id="auth-user-box" style="display:none; flex-direction:column; gap:10px;">
@@ -9554,7 +9559,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
     /* ==========================================================================
        9.5. EMAIL + PASSWORD AUTH (SUPABASE)
        ========================================================================== */
-    (function initEmailAuth() {
+   (function initEmailAuth() {
+      const TELEGRAM_BOT_USERNAME = "LinguaDuelAuthBot"; // <-- ВПИШИ СЮДА ЮЗЕРНЕЙМ СВОЕГО БОТА БЕЗ @
+
       const modal = document.getElementById("auth-modal");
       const btnOpen = document.getElementById("btn-open-auth");
       const btnClose = document.getElementById("btn-close-auth-modal");
@@ -9568,19 +9575,32 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       const btnLogin = document.getElementById("btn-auth-login");
       const btnReg = document.getElementById("btn-auth-reg");
       const btnLogout = document.getElementById("btn-auth-logout");
+      const tgWrap = document.getElementById("tg-widget-wrap");
 
       function showMsg(text, ok) {
         msgEl.textContent = text;
         msgEl.className = "auth-msg " + (ok ? "ok" : "err");
       }
 
+      function getAccountLabel(user) {
+        if (!user) return "Гость";
+        const meta = user.user_metadata || {};
+        if (meta.provider === "telegram") {
+          if (meta.telegram_username) return "TG @" + meta.telegram_username;
+          if (meta.display_name) return "TG: " + meta.display_name;
+          return "Telegram";
+        }
+        return user.email || "Аккаунт";
+      }
+
       function renderAuthUser(user) {
         state.authUser = user || null;
         if (user) {
-          pill.textContent = "✓ " + user.email;
+          const label = getAccountLabel(user);
+          pill.textContent = "✓ " + label;
           formBox.style.display = "none";
           userBox.style.display = "flex";
-          userEmailEl.textContent = "Вы вошли как: " + user.email;
+          userEmailEl.textContent = "Вы вошли как: " + label;
           loadCloudProfile(user);
         } else {
           pill.textContent = "Гость";
@@ -9590,8 +9610,58 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
       }
 
+      function mountTelegramWidget() {
+        if (!tgWrap || tgWrap.dataset.mounted === "1") return;
+        if (!TELEGRAM_BOT_USERNAME || TELEGRAM_BOT_USERNAME === "LinguaDuelAuthBot") {
+          // Если ещё не заменён юзернейм, всё равно пробуем вставить, либо покажем подсказку при ошибке домена
+        }
+        tgWrap.dataset.mounted = "1";
+        tgWrap.innerHTML = "";
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://telegram.org/js/telegram-widget.js?22";
+        script.setAttribute("data-telegram-login", TELEGRAM_BOT_USERNAME);
+        script.setAttribute("data-size", "large");
+        script.setAttribute("data-radius", "10");
+        script.setAttribute("data-onauth", "onTelegramAuth(user)");
+        script.setAttribute("data-request-access", "write");
+        tgWrap.appendChild(script);
+      }
+
+      window.onTelegramAuth = async function (tgUser) {
+        const client = ensureSupabaseClient();
+        if (!client) return showMsg("Supabase не подключён", false);
+
+        showMsg("Проверяем вход через Telegram...", true);
+        try {
+          const { data, error } = await client.functions.invoke("telegram-auth", {
+            body: { user: tgUser }
+          });
+
+          if (error || !data || !data.token_hash) {
+            return showMsg((data && data.error) || (error && error.message) || "Ошибка входа через Telegram", false);
+          }
+
+          const { data: otpData, error: otpErr } = await client.auth.verifyOtp({
+            token_hash: data.token_hash,
+            type: "magiclink"
+          });
+
+          if (otpErr || !otpData || !otpData.user) {
+            return showMsg((otpErr && otpErr.message) || "Не удалось открыть сессию", false);
+          }
+
+          renderAuthUser(otpData.user);
+          showMsg("Успешный вход через Telegram!", true);
+          setTimeout(() => modal.classList.remove("open"), 500);
+        } catch (e) {
+          showMsg("Ошибка сети при входе через Telegram", false);
+        }
+      };
+
       btnOpen.addEventListener("click", () => {
         msgEl.className = "auth-msg";
+        mountTelegramWidget();
         modal.classList.add("open");
       });
       btnClose.addEventListener("click", () => modal.classList.remove("open"));
