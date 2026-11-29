@@ -4435,6 +4435,80 @@
       border: 1.5px solid var(--accent-color);
       color: var(--accent-text);
     }
+    /* ==========================================================================
+       17. PLAYER LEVEL BADGE & PROGRESS BAR (NO TEXT INSIDE BAR)
+       ========================================================================== */
+    .rank-pill.lvl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      background: var(--bg-elevated);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .lvl-num {
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+
+    .lvl-bar-track {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .lvl-bar-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pp-lvl-pill {
+      padding: 4px 12px;
+      gap: 8px;
+    }
+
+    .pp-lvl-pill .lvl-num {
+      font-size: 13px;
+    }
+
+    .pp-lvl-track {
+      width: 84px;
+      height: 6px;
+    }
+
+    .gameover-xp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .xp-delta-pos {
+      color: var(--success-text);
+    }
+
+    .xp-lvlup-tag {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--stakes-text);
+      margin-left: 4px;
+    }
   </style>
 </head>
 <body>
@@ -4561,6 +4635,12 @@
         <div id="pp-name" class="player-profile-name">Amigo</div>
         <span id="pp-title-badge" class="cosmetic-title-tag" style="display:none;"></span>
         <span id="pp-rank-pill" class="rank-pill">🌱 Новичок • 0 ELO</span>
+        <div id="pp-level-pill" class="rank-pill lvl-pill pp-lvl-pill" title="0 / 100 XP">
+          <span id="pp-level-num" class="lvl-num">1</span>
+          <span class="lvl-bar-track pp-lvl-track" aria-hidden="true">
+            <span id="pp-level-bar" class="lvl-bar-fill"></span>
+          </span>
+        </div>
       </div>
 
       <div class="stats-grid">
@@ -4823,11 +4903,16 @@
               placeholder="Введи никнейм..."
               aria-label="Никнейм игрока"
             />
-            <span id="profile-equipped-title" class="cosmetic-title-tag" style="display:none; align-self:flex-start;"></span>
             <div class="profile-rank-row">
               <span id="profile-rank-badge" class="rank-pill">🌱 Новичок • 0 ELO</span>
               <span id="profile-rank-next" class="rank-next-hint">До «Путник»: 50</span>
               <span id="profile-streak-badge" class="rank-pill streak-pill">🔥 0 дн.</span>
+              <span id="profile-level-badge" class="rank-pill lvl-pill" title="0 / 100 XP">
+                <span id="profile-level-num" class="lvl-num">1</span>
+                <span class="lvl-bar-track" aria-hidden="true">
+                  <span id="profile-level-bar" class="lvl-bar-fill"></span>
+                </span>
+              </span>
             </div>
           </div>
         </div>
@@ -5290,6 +5375,18 @@
             <span id="stat-rank-change" class="stat-val">🌱 Новичок • 0 ELO</span>
           </div>
           <div class="stat-tile full">
+            <span class="stat-label">Опыт и уровень</span>
+            <div class="gameover-xp-row">
+              <span id="stat-xp-change" class="stat-val xp-delta-pos">+0 XP</span>
+              <span id="stat-level-pill" class="rank-pill lvl-pill" title="0 / 100 XP">
+                <span id="stat-level-num" class="lvl-num">1</span>
+                <span class="lvl-bar-track" aria-hidden="true">
+                  <span id="stat-level-bar" class="lvl-bar-fill"></span>
+                </span>
+              </span>
+            </div>
+          </div>
+          <div class="stat-tile full">
             <span class="stat-label">Режим таймера и правила</span>
             <span id="stat-timer-mode" class="stat-val">30 сек / раунд</span>
           </div>
@@ -5610,6 +5707,58 @@
       novato: { win: 10, loss: -10 },
       conocedor: { win: 20, loss: -20 }
     };
+    const XP_STORAGE_KEY = "linguaduel_xp";
+    const XP_RULES = {
+      principiante: { win: 100, loss: 25 },
+      novato: { win: 200, loss: 50 },
+      conocedor: { win: 300, loss: 75 }
+    };
+
+    function getXpToNextLevel(level) {
+      if (level < 1) return 100;
+      return 100 + (level - 1) * 50 + (level - 1) * (level - 2) * 10;
+    }
+
+    function getLevelInfo(totalXp = 0) {
+      const safeTotal = Math.max(0, Math.floor(Number(totalXp) || 0));
+      let remaining = safeTotal;
+      let level = 1;
+
+      while (true) {
+        const needed = getXpToNextLevel(level);
+        if (remaining < needed) {
+          return {
+            level,
+            currentXp: remaining,
+            neededXp: needed,
+            progress: (remaining / needed) * 100,
+            totalXp: safeTotal
+          };
+        }
+        remaining -= needed;
+        level += 1;
+      }
+    }
+
+    function loadPlayerXp() {
+      try {
+        const raw = localStorage.getItem(XP_STORAGE_KEY);
+        if (!raw) return 0;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.xp === "number" && !Number.isNaN(parsed.xp)) {
+          return Math.max(0, Math.floor(parsed.xp));
+        }
+      } catch (e) {}
+      return 0;
+    }
+
+    function savePlayerXp(xp) {
+      const clean = Math.max(0, Math.floor(Number(xp) || 0));
+      try {
+        localStorage.setItem(XP_STORAGE_KEY, JSON.stringify({ xp: clean }));
+      } catch (e) {}
+      return clean;
+    }
 
     const RANK_TIERS = [
       { minElo: 0,    icon: "🌱", name: "Новичок" },
@@ -5729,9 +5878,11 @@
       theme: "espana",
       customBgUrl: "",
 
-      // Rank & ELO
+      // Rank, ELO & XP Level
       elo: loadPlayerElo(),
       lastMatchElo: null,
+      xp: loadPlayerXp(),
+      lastMatchXp: null,
       authUser: null,
       cloudStats: { wins: 0, losses: 0, loaded: false },
       cloudSyncDebounce: null,
@@ -5867,6 +6018,9 @@
       nicknameInput: document.getElementById("nickname-input"),
       profileRankBadge: document.getElementById("profile-rank-badge"),
       profileRankNext: document.getElementById("profile-rank-next"),
+      profileLevelBadge: document.getElementById("profile-level-badge"),
+      profileLevelNum: document.getElementById("profile-level-num"),
+      profileLevelBar: document.getElementById("profile-level-bar"),
       avatarModal: document.getElementById("avatar-modal"),
       btnCloseAvatarModal: document.getElementById("btn-close-avatar-modal"),
       emojiGrid: document.getElementById("emoji-grid"),
@@ -5979,6 +6133,10 @@
       statAccuracy: document.getElementById("stat-accuracy"),
       statDmgDealt: document.getElementById("stat-dmg-dealt"),
       statRankChange: document.getElementById("stat-rank-change"),
+      statXpChange: document.getElementById("stat-xp-change"),
+      statLevelPill: document.getElementById("stat-level-pill"),
+      statLevelNum: document.getElementById("stat-level-num"),
+      statLevelBar: document.getElementById("stat-level-bar"),
       statTimerMode: document.getElementById("stat-timer-mode"),
       btnPlayAgain: document.getElementById("btn-play-again"),
       btnChangeBot: document.getElementById("btn-change-bot"),
@@ -6226,6 +6384,40 @@
       updateRankUI();
       return state.lastMatchElo;
     }
+    function updateLevelUI() {
+      const info = getLevelInfo(state.xp);
+      if (el.profileLevelNum) {
+        el.profileLevelNum.textContent = String(info.level);
+      }
+      if (el.profileLevelBar) {
+        el.profileLevelBar.style.width = `${info.progress.toFixed(1)}%`;
+      }
+      if (el.profileLevelBadge) {
+        el.profileLevelBadge.title = `${info.currentXp} / ${info.neededXp} XP`;
+      }
+    }
+
+    function applyMatchXp(playerWon) {
+      const rule = XP_RULES[state.selectedDiff] || XP_RULES.principiante;
+      const gained = playerWon ? rule.win : rule.loss;
+      const beforeXp = state.xp;
+      const beforeInfo = getLevelInfo(beforeXp);
+      const afterXp = savePlayerXp(beforeXp + gained);
+      const afterInfo = getLevelInfo(afterXp);
+
+      state.xp = afterXp;
+      state.lastMatchXp = {
+        gained,
+        beforeXp,
+        afterXp,
+        levelBefore: beforeInfo.level,
+        levelAfter: afterInfo.level,
+        leveledUp: afterInfo.level > beforeInfo.level,
+        info: afterInfo
+      };
+      updateLevelUI();
+      return state.lastMatchXp;
+    }
 
     function loadMatchHistory() {
       try {
@@ -6288,6 +6480,7 @@
           avatar_type: prof.avatarType,
           avatar_data: prof.avatarData,
           elo: Math.max(0, Math.floor(Number(state.elo) || 0)),
+          xp: Math.max(0, Math.floor(Number(state.xp) || 0)),
           wins: Math.max(0, Math.floor(Number(wl.wins) || 0)),
           losses: Math.max(0, Math.floor(Number(wl.losses) || 0)),
           updated_at: new Date().toISOString()
@@ -6344,6 +6537,9 @@
           const cloudElo = Math.max(0, Number(data.elo) || 0);
           const mergedElo = cloudElo === 0 && state.elo > 0 ? state.elo : cloudElo;
           state.elo = savePlayerElo(mergedElo);
+          const cloudXp = Math.max(0, Number(data.xp) || 0);
+          const mergedXp = cloudXp === 0 && state.xp > 0 ? state.xp : cloudXp;
+          state.xp = savePlayerXp(mergedXp);
 
           const localWl = getLocalWinsLosses();
           const wins = Number(data.wins) || 0;
@@ -6355,12 +6551,13 @@
           };
 
           updateProfileUI();
-          updateRankUI();
-          updateHistorySummaryUI();
+updateRankUI();
+updateLevelUI();
+updateHistorySummaryUI();
 
-          if (mergedElo !== cloudElo || (wins === 0 && losses === 0 && (localWl.wins > 0 || localWl.losses > 0))) {
-            syncCloudProfile();
-          }
+if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 0 && (localWl.wins > 0 || localWl.losses > 0))) {
+    syncCloudProfile();
+}
         } else {
           // Первый вход после регистрации — создаём запись из локального профиля
           const localWl = getLocalWinsLosses();
@@ -6376,6 +6573,7 @@
       state.historySavedForMatch = true;
 
       const eloResult = applyMatchElo(playerWon);
+      const xpResult = applyMatchXp(playerWon);
       const levelMeta = LEVEL_META[state.selectedDiff] || LEVEL_META.principiante;
       const levelShort = levelMeta.tierLabel.replace("Уровень ", "");
 
@@ -8922,6 +9120,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       state.gameOver = false;
       state.historySavedForMatch = false;
       state.lastMatchElo = null;
+      state.lastMatchXp = null;
       state.oppDisconnected = false;
       state.myRematchReady = false;
       state.oppRematchReady = false;
@@ -9202,6 +9401,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       state.gameOver = false;
       state.historySavedForMatch = false;
       state.lastMatchElo = null;
+      state.lastMatchXp = null;
       state.opponentProfile = {
         nickname: `${randomBotName} (${botMeta.tierLabel.replace("Уровень ", "")})`,
         avatarType: "emoji",
@@ -10014,6 +10214,23 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         el.statRankChange.appendChild(rankMain);
         el.statRankChange.appendChild(deltaSpan);
       }
+      if (el.statXpChange && el.statLevelNum && el.statLevelBar && el.statLevelPill) {
+        const xpInfo = state.lastMatchXp || {
+          gained: 0,
+          leveledUp: false,
+          info: getLevelInfo(state.xp)
+        };
+        el.statXpChange.textContent = `+${xpInfo.gained} XP`;
+        if (xpInfo.leveledUp) {
+          const lvlUpSpan = document.createElement("span");
+          lvlUpSpan.className = "xp-lvlup-tag";
+          lvlUpSpan.textContent = `• Новый уровень: ${xpInfo.info.level}!`;
+          el.statXpChange.appendChild(lvlUpSpan);
+        }
+        el.statLevelNum.textContent = String(xpInfo.info.level);
+        el.statLevelBar.style.width = `${xpInfo.info.progress.toFixed(1)}%`;
+        el.statLevelPill.title = `${xpInfo.info.currentXp} / ${xpInfo.info.neededXp} XP`;
+      }
 
       const timerLabel = state.selectedTimerSec === 0
         ? "∞ (Без лимита)"
@@ -10679,8 +10896,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         const client = ensureSupabaseClient();
         if (client) await client.auth.signOut();
         state.elo = savePlayerElo(0);
+        state.xp = savePlayerXp(0);
         renderAuthUser(null);
         updateRankUI();
+        updateLevelUI();
         updateHistorySummaryUI();
       });
 
@@ -10699,6 +10918,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       const avEl = document.getElementById("pp-avatar");
       const nameEl = document.getElementById("pp-name");
       const titleBadgeEl = document.getElementById("pp-title-badge");
+      const levelPillEl = document.getElementById("pp-level-pill");
+      const levelNumEl = document.getElementById("pp-level-num");
+      const levelBarEl = document.getElementById("pp-level-bar");
       const rankPillEl = document.getElementById("pp-rank-pill");
       const eloEl = document.getElementById("pp-elo");
       const gamesEl = document.getElementById("pp-games");
@@ -10740,6 +10962,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           wlEl.textContent = "—";
           winrateEl.textContent = "—";
           guestNoteEl.style.display = "block";
+          if (levelPillEl) levelPillEl.style.display = "none";
         } else {
           const elo = Math.max(0, Number(data.elo) || 0);
           const wins = Math.max(0, Number(data.wins) || 0);
@@ -10749,6 +10972,13 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           const rankInfo = getRankForElo(elo);
 
           rankPillEl.textContent = `${rankInfo.icon} ${rankInfo.name} • ${elo} ELO`;
+          const lvlInfo = getLevelInfo(Number(data.xp) || 0);
+          if (levelPillEl && levelNumEl && levelBarEl) {
+            levelPillEl.style.display = "inline-flex";
+            levelNumEl.textContent = String(lvlInfo.level);
+            levelBarEl.style.width = `${lvlInfo.progress.toFixed(1)}%`;
+            levelPillEl.title = `${lvlInfo.currentXp} / ${lvlInfo.neededXp} XP`;
+          }
           eloEl.textContent = `${elo} ELO`;
           gamesEl.textContent = String(totalGames);
           wlEl.textContent = `${wins} / ${losses}`;
@@ -10785,21 +11015,21 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       }
 
       async function fetchProfileById(client, userId) {
-        let res = await client
-          .from("profiles")
-          .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame, equipped_effect")
-          .eq("id", userId)
-          .maybeSingle();
+    let res = await client
+        .from("profiles")
+        .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_effect")
+        .eq("id", userId)
+        .maybeSingle();
 
-        if (res.error) {
-          res = await client
+    if (res.error) {
+        res = await client
             .from("profiles")
-            .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame")
+            .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame")
             .eq("id", userId)
             .maybeSingle();
-        }
-        return res.data || null;
-      }
+    }
+    return res.data || null;
+}
 
       if (btnSharePp) {
         btnSharePp.addEventListener("click", async () => {
@@ -10892,7 +11122,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         try {
           const { data, error } = await client
             .from("profiles")
-            .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame")
+            .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame")
             .order("elo", { ascending: false })
             .order("wins", { ascending: false })
             .limit(20);
@@ -12825,7 +13055,8 @@ loadDailyLeaderboard(dayKey, saveErr);
        ========================================================================== */
     (function bootstrapApp() {
       updateRankUI();
-      updateLobbyUI();
+      updateLevelUI();
+      updateLobbyUI(); 
       updateResumeDuelBanner();
       updateHistorySummaryUI();
       updateVocabCounterUI();
