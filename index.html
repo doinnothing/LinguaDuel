@@ -4059,6 +4059,93 @@
       0% { opacity: 0.95; transform: scale(0.35); }
       100% { opacity: 0; transform: scale(2.4); }
     }
+    /* ==========================================================================
+       14. PLAYER PUBLIC PROFILE MODAL (CLICKABLE LEADERBOARD & DAILY TOP)
+       ========================================================================== */
+    .leaderboard-row.clickable {
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .leaderboard-row.clickable:hover {
+      border-color: var(--accent-color);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--shadow-color);
+    }
+
+    .leaderboard-row.clickable:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--shadow-color);
+    }
+
+    #player-profile-modal {
+      z-index: 560;
+    }
+
+    .player-profile-hero {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .player-profile-avatar {
+      width: 72px;
+      height: 72px;
+      font-size: 34px;
+    }
+
+    .player-profile-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .player-profile-cosmetics {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .player-cosmetic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 8px;
+      background: var(--bg-inset);
+      border-radius: var(--radius-sm);
+    }
+
+    .player-cosmetic-label {
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .player-cosmetic-val {
+      font-weight: 900;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .player-cosmetic-val.empty {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -4170,6 +4257,61 @@
       </div>
 
       <div id="leaderboard-list" class="leaderboard-list"></div>
+    </div>
+  </div>
+  <!-- Player Public Profile Modal -->
+  <div id="player-profile-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pp-modal-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <span id="pp-modal-title" class="modal-title">👤 Профиль игрока</span>
+        <button type="button" id="btn-close-pp-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="player-profile-hero">
+        <div id="pp-avatar" class="avatar-circle player-profile-avatar">🦊</div>
+        <div id="pp-name" class="player-profile-name">Amigo</div>
+        <span id="pp-title-badge" class="cosmetic-title-tag" style="display:none;"></span>
+        <span id="pp-rank-pill" class="rank-pill">🌱 Новичок • 0 ELO</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="stat-label">Рейтинг ELO</span>
+          <span id="pp-elo" class="stat-val">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Всего игр</span>
+          <span id="pp-games" class="stat-val">0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Победы / Поражения</span>
+          <span id="pp-wl" class="stat-val">0 / 0</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Винрейт</span>
+          <span id="pp-winrate" class="stat-val">0%</span>
+        </div>
+      </div>
+
+      <div class="player-profile-cosmetics">
+        <span class="setting-sublabel">✨ Надетая косметика</span>
+        <div class="player-cosmetic-row">
+          <span class="player-cosmetic-label">🏷️ Титул</span>
+          <span id="pp-cosmetic-title" class="player-cosmetic-val empty">Не надет</span>
+        </div>
+        <div class="player-cosmetic-row">
+          <span class="player-cosmetic-label">🖼️ Рамка</span>
+          <span id="pp-cosmetic-frame" class="player-cosmetic-val empty">Обычная</span>
+        </div>
+        <div class="player-cosmetic-row">
+          <span class="player-cosmetic-label">✨ Эффект ответа</span>
+          <span id="pp-cosmetic-effect" class="player-cosmetic-val empty">Нет</span>
+        </div>
+      </div>
+
+      <div id="pp-guest-note" class="history-summary-pill" style="text-align:center; display:none;">
+        Гостевой профиль из Дейлика (без привязки к общему рейтингу ELO)
+      </div>
     </div>
   </div>
 
@@ -10169,6 +10311,150 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         client.auth.onAuthStateChange((_ev, session) => renderAuthUser(session?.user));
       }
     })();
+    /* ==========================================================================
+       9.55. PLAYER PUBLIC PROFILE MODAL (FROM LEADERBOARD & DAILY TOP)
+       ========================================================================== */
+    const openPlayerProfileModal = (function initPlayerProfileModal() {
+      const modal = document.getElementById("player-profile-modal");
+      const btnClose = document.getElementById("btn-close-pp-modal");
+      const avEl = document.getElementById("pp-avatar");
+      const nameEl = document.getElementById("pp-name");
+      const titleBadgeEl = document.getElementById("pp-title-badge");
+      const rankPillEl = document.getElementById("pp-rank-pill");
+      const eloEl = document.getElementById("pp-elo");
+      const gamesEl = document.getElementById("pp-games");
+      const wlEl = document.getElementById("pp-wl");
+      const winrateEl = document.getElementById("pp-winrate");
+      const cosTitleEl = document.getElementById("pp-cosmetic-title");
+      const cosFrameEl = document.getElementById("pp-cosmetic-frame");
+      const cosEffectEl = document.getElementById("pp-cosmetic-effect");
+      const guestNoteEl = document.getElementById("pp-guest-note");
+
+      function getFrameMeta(frameId) {
+        if (!frameId || typeof SHOP_CATALOG === "undefined") return null;
+        return SHOP_CATALOG.frames.find(f => f.id === frameId) || null;
+      }
+
+      function getEffectMeta(effectId) {
+        if (!effectId || typeof SHOP_CATALOG === "undefined") return null;
+        return SHOP_CATALOG.effects.find(e => e.id === effectId) || null;
+      }
+
+      function renderProfileData(data, isGuestOnly = false) {
+        const nickname = data.nickname || data.player_name || "Amigo";
+        const avatarType = data.avatar_type === "image" ? "image" : "emoji";
+        const avatarData = data.avatar_data || "🦊";
+
+        renderAvatarInto(avEl, avatarType, avatarData, "🦊");
+        applyFrameClass(avEl, data.equipped_frame || null);
+
+        nameEl.textContent = nickname;
+        applyCosmeticTitleBadge(titleBadgeEl, data.equipped_title || null);
+
+        if (isGuestOnly) {
+          rankPillEl.textContent = `🔥 Серия в дейлике: ${data.streak || 1} дн.`;
+          eloEl.textContent = "—";
+          gamesEl.textContent = "—";
+          wlEl.textContent = "—";
+          winrateEl.textContent = "—";
+          guestNoteEl.style.display = "block";
+        } else {
+          const elo = Math.max(0, Number(data.elo) || 0);
+          const wins = Math.max(0, Number(data.wins) || 0);
+          const losses = Math.max(0, Number(data.losses) || 0);
+          const totalGames = wins + losses;
+          const winrate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
+          const rankInfo = getRankForElo(elo);
+
+          rankPillEl.textContent = `${rankInfo.icon} ${rankInfo.name} • ${elo} ELO`;
+          eloEl.textContent = `${elo} ELO`;
+          gamesEl.textContent = String(totalGames);
+          wlEl.textContent = `${wins} / ${losses}`;
+          winrateEl.textContent = `${winrate}%`;
+          guestNoteEl.style.display = "none";
+        }
+
+        const titleMeta = getTitleMeta(data.equipped_title || null);
+        if (titleMeta) {
+          cosTitleEl.textContent = `«${titleMeta.label}»`;
+          cosTitleEl.classList.remove("empty");
+        } else {
+          cosTitleEl.textContent = "Не надет";
+          cosTitleEl.classList.add("empty");
+        }
+
+        const frameMeta = getFrameMeta(data.equipped_frame || null);
+        if (frameMeta) {
+          cosFrameEl.textContent = frameMeta.label;
+          cosFrameEl.classList.remove("empty");
+        } else {
+          cosFrameEl.textContent = "Обычная";
+          cosFrameEl.classList.add("empty");
+        }
+
+        const effectMeta = getEffectMeta(data.equipped_effect || null);
+        if (effectMeta) {
+          cosEffectEl.textContent = `${effectMeta.icon || "✨"} ${effectMeta.label}`;
+          cosEffectEl.classList.remove("empty");
+        } else {
+          cosEffectEl.textContent = "Нет";
+          cosEffectEl.classList.add("empty");
+        }
+      }
+
+      async function fetchProfileById(client, userId) {
+        let res = await client
+          .from("profiles")
+          .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame, equipped_effect")
+          .eq("id", userId)
+          .maybeSingle();
+
+        if (res.error) {
+          res = await client
+            .from("profiles")
+            .select("id, nickname, avatar_type, avatar_data, elo, wins, losses, equipped_title, equipped_frame")
+            .eq("id", userId)
+            .maybeSingle();
+        }
+        return res.data || null;
+      }
+
+      btnClose.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          e.stopImmediatePropagation();
+          modal.classList.remove("open");
+        }
+      }, true);
+
+      return async function open(initialRow) {
+        if (!initialRow) return;
+
+        const userId = initialRow.id || initialRow.player_key || "";
+        const isGuestKey = !userId || String(userId).startsWith("guest_");
+        const hasFullStats = typeof initialRow.elo === "number";
+
+        renderProfileData(initialRow, !hasFullStats && isGuestKey);
+        modal.classList.add("open");
+
+        // Если открыли из Дейлика (или без equipped_effect), подтягиваем актуальный профиль из Supabase
+        if (!isGuestKey && (!hasFullStats || initialRow.equipped_effect === undefined)) {
+          const client = ensureSupabaseClient();
+          if (!client) return;
+          try {
+            const fullProfile = await fetchProfileById(client, userId);
+            if (fullProfile) {
+              renderProfileData(fullProfile, false);
+            } else if (!hasFullStats) {
+              renderProfileData(initialRow, true);
+            }
+          } catch (e) {}
+        }
+      };
+    })();
 
     /* ==========================================================================
        9.6. CLOUD LEADERBOARD MODAL (TOP 20)
@@ -10224,7 +10510,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `#${index + 1}`;
 
             const card = document.createElement("div");
-            card.className = `leaderboard-row${isMe ? " me" : ""}`;
+            card.className = `leaderboard-row clickable${isMe ? " me" : ""}`;
+            card.title = "Нажми, чтобы открыть профиль игрока";
+            card.addEventListener("click", () => {
+              openPlayerProfileModal(row);
+            });
 
             const left = document.createElement("div");
             left.className = "leaderboard-left";
@@ -10621,7 +10911,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             const sec = (Math.max(1, Number(row.time_ms) || 1000) / 1000).toFixed(1);
 
             const card = document.createElement("div");
-            card.className = `leaderboard-row${isMe ? " me" : ""}`;
+            card.className = `leaderboard-row clickable${isMe ? " me" : ""}`;
+            card.title = "Нажми, чтобы открыть профиль игрока";
+            card.addEventListener("click", () => {
+              openPlayerProfileModal(row);
+            });
 
             const left = document.createElement("div");
             left.className = "leaderboard-left";

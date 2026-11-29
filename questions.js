@@ -14979,7 +14979,902 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
   options: ["la casa", "el puente", "la torre", "el árbol"],
   correct: 0,
   explanation: "На рисунке дом с крышей и дверью — «la casa»."
-}
+},
+/* ========================================================================
+     НОВЫЕ 50 ВОПРОСОВ: УРОВЕНЬ A0 (tier: 0)
+     15 translate + 10 grammar + 7 visual + 12 audio + 6 builder
+     ======================================================================== */
+  {
+    id: "a0_590",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дом и быт",
+    prompt: "Как по-испански называется «Зубная щётка»?",
+    options: ["El cepillo de dientes", "La pasta de dientes", "El jabón", "La toalla"],
+    correct: 0,
+    explanation: "«El cepillo de dientes» — зубная щётка (буквально «щётка для зубов»)."
+  },
+  {
+    id: "a0_591",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дом и быт",
+    prompt: "Что означает слово «La almohada»?",
+    options: ["Подушка", "Одеяло", "Простыня", "Матрас"],
+    correct: 0,
+    explanation: "«La almohada» — подушка."
+  },
+  {
+    id: "a0_592",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Как по-испански будет «Мясо»?",
+    options: ["La carne", "El pescado", "El pollo", "El jamón"],
+    correct: 0,
+    explanation: "«La carne» — мясо."
+  },
+  {
+    id: "a0_593",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Что означает слово «El azúcar»?",
+    options: ["Сахар", "Соль", "Перец", "Мёд"],
+    correct: 0,
+    explanation: "«El azúcar» — сахар."
+  },
+  {
+    id: "a0_594",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Овощи",
+    prompt: "Как по-испански называется «Морковь»?",
+    options: ["La zanahoria", "La cebolla", "El pepino", "El tomate"],
+    correct: 0,
+    explanation: "«La zanahoria» — морковь."
+  },
+  {
+    id: "a0_595",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Напитки",
+    prompt: "Что означает слово «El té»?",
+    options: ["Чай", "Кофе", "Сок", "Вино"],
+    correct: 0,
+    explanation: "«El té» — чай (пишется со знаком ударения, чтобы отличать от местоимения «te»)."
+  },
+  {
+    id: "a0_596",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-испански сказать «Птица»?",
+    options: ["El pájaro", "El pato", "El conejo", "El caballo"],
+    correct: 0,
+    explanation: "«El pájaro» — птица."
+  },
+  {
+    id: "a0_597",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Что означает слово «El oso»?",
+    options: ["Медведь", "Волк", "Тигр", "Лев"],
+    correct: 0,
+    explanation: "«El oso» — медведь."
+  },
+  {
+    id: "a0_598",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Как по-испански будет «Платье»?",
+    options: ["El vestido", "La falda", "La camisa", "La chaqueta"],
+    correct: 0,
+    explanation: "«El vestido» — платье."
+  },
+  {
+    id: "a0_599",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Что означает слово «El sombrero»?",
+    options: ["Шляпа", "Кепка", "Шарф", "Перчатка"],
+    correct: 0,
+    explanation: "«El sombrero» — шляпа."
+  },
+  {
+    id: "a0_600",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Природа",
+    prompt: "Как по-испански называется «Река»?",
+    options: ["El río", "El lago", "El mar", "El bosque"],
+    correct: 0,
+    explanation: "«El río» — река."
+  },
+  {
+    id: "a0_601",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Природа",
+    prompt: "Что означает слово «El árbol»?",
+    options: ["Дерево", "Цветок", "Трава", "Лист"],
+    correct: 0,
+    explanation: "«El árbol» — дерево."
+  },
+  {
+    id: "a0_602",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Как по-испански сказать «Быстрый»?",
+    options: ["Rápido", "Lento", "Fuerte", "Nuevo"],
+    correct: 0,
+    explanation: "«Rápido» — быстрый, «lento» — медленный."
+  },
+  {
+    id: "a0_603",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Что означает слово «Barato»?",
+    options: ["Дешёвый", "Дорогой", "Старый", "Тяжёлый"],
+    correct: 0,
+    explanation: "«Barato» — дешёвый, «caro» — дорогой."
+  },
+  {
+    id: "a0_604",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Глаголы",
+    prompt: "Что означает глагол «Escuchar»?",
+    options: ["Слушать", "Смотреть", "Читать", "Писать"],
+    correct: 0,
+    explanation: "«Escuchar» — слушать (например, «escuchar música» — слушать музыку)."
+  },
+  {
+    id: "a0_605",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Ser",
+    prompt: "Вставь правильную форму глагола «ser» («Она из Аргентины»):",
+    subprompt: "Sofía _____ de Argentina.",
+    options: ["es", "está", "soy", "son"],
+    correct: 0,
+    explanation: "Для 3-го лица ед. числа («él / ella / Sofía») форма глагола «ser» — «es»."
+  },
+  {
+    id: "a0_606",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Estar",
+    prompt: "Вставь правильную форму глагола «estar» («Мы в парке»):",
+    subprompt: "Nosotros _____ en el parque.",
+    options: ["estamos", "somos", "están", "estoy"],
+    correct: 0,
+    explanation: "Для местоимения «nosotros» и местоположения используется «estamos»."
+  },
+  {
+    id: "a0_607",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Артикли",
+    prompt: "Выбери правильный определённый артикль для слова «problema» (исключение):",
+    subprompt: "_____ problema es muy fácil.",
+    options: ["El", "La", "Las", "Unas"],
+    correct: 0,
+    explanation: "Слово «el problema» — мужского рода, несмотря на окончание «-a»."
+  },
+  {
+    id: "a0_608",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Артикли",
+    prompt: "Выбери правильный неопределённый артикль для множественного числа («несколько яблок»):",
+    subprompt: "En la mesa hay _____ manzanas rojas.",
+    options: ["unas", "unos", "una", "las"],
+    correct: 0,
+    explanation: "«Manzanas» — женский род множественного числа, неопределённый артикль — «unas»."
+  },
+  {
+    id: "a0_609",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Род прилагательных",
+    prompt: "Выбери правильную форму прилагательного («новая машина»):",
+    subprompt: "Tengo un coche _____.",
+    options: ["nuevo", "nueva", "nuevos", "nuevas"],
+    correct: 0,
+    explanation: "«El coche» — мужского рода ед. числа, поэтому прилагательное «nuevo»."
+  },
+  {
+    id: "a0_610",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Множественное число",
+    prompt: "Как будет «учителя» во множественном числе от «el profesor»?",
+    options: ["Los profesores", "Los profesors", "Las profesores", "Los profesoras"],
+    correct: 0,
+    explanation: "К существительному на согласную добавляется «-es» и артикль «los»: «los profesores»."
+  },
+  {
+    id: "a0_611",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Притяжательные",
+    prompt: "Как сказать «твои ключи» по-испански?",
+    subprompt: "Aquí están _____ llaves.",
+    options: ["tus", "tu", "mis", "su"],
+    correct: 0,
+    explanation: "«Llaves» во множественном числе, поэтому притяжательное местоимение «твои» — «tus»."
+  },
+  {
+    id: "a0_612",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Leer",
+    prompt: "Вставь правильную форму глагола «leer» («Они читают книги»):",
+    subprompt: "Ellos _____ muchos libros.",
+    options: ["leen", "leemos", "lee", "leo"],
+    correct: 0,
+    explanation: "Для 3-го лица множественного числа («ellos») глаголы на «-er» имеют окончание «-en»: «leen»."
+  },
+  {
+    id: "a0_613",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Tener",
+    prompt: "Вставь правильную форму глагола «tener» («У Марии есть кошка»):",
+    subprompt: "María _____ un gato blanco.",
+    options: ["tiene", "tienes", "tengo", "tienen"],
+    correct: 0,
+    explanation: "Для 3-го лица ед. числа («María / ella») используется форма «tiene»."
+  },
+  {
+    id: "a0_614",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Отрицание",
+    prompt: "Выбери правильный порядок слов («Я не пью кофе»):",
+    subprompt: "Yo _____ café por la noche.",
+    options: ["no bebo", "bebo no", "no bebes", "nada bebo"],
+    correct: 0,
+    explanation: "Частица «no» всегда ставится непосредственно перед глаголом: «no bebo»."
+  },
+  {
+    id: "a0_615",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Овощи",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <path d="M52 24 C56 14 74 14 78 24" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+            <line x1="65" y1="14" x2="65" y2="25" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="50,25 80,25 65,78" fill="#f97316"/>
+          </svg>`,
+    prompt: "Какой овощ изображён на картинке?",
+    options: ["La zanahoria", "El tomate", "La patata", "El pepino"],
+    correct: 0,
+    explanation: "Оранжевая морковь — «la zanahoria»."
+  },
+  {
+    id: "a0_616",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Погода",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <path d="M40 50 a14 14 0 0 1 8 -26 a18 18 0 0 1 34 4 a12 12 0 0 1 6 22 z" fill="#cbd5e1"/>
+            <circle cx="48" cy="64" r="3" fill="#f8fafc"/>
+            <circle cx="65" cy="70" r="3" fill="#f8fafc"/>
+            <circle cx="82" cy="64" r="3" fill="#f8fafc"/>
+            <circle cx="56" cy="76" r="2.5" fill="#bae6fd"/>
+            <circle cx="74" cy="76" r="2.5" fill="#bae6fd"/>
+          </svg>`,
+    prompt: "Что падает из облака на картинке?",
+    options: ["La nieve", "El sol", "El fuego", "La arena"],
+    correct: 0,
+    explanation: "Белые снежинки — «la nieve» (снег)."
+  },
+  {
+    id: "a0_617",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Школа",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="20" y="16" width="90" height="54" rx="4" fill="#14532d" stroke="#92400e" stroke-width="4"/>
+            <text x="65" y="48" fill="#f8fafc" font-size="16" font-weight="bold" text-anchor="middle">HOLA</text>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["La pizarra", "La ventana", "La cama", "La puerta"],
+    correct: 0,
+    explanation: "Зелёная школьная доска — «la pizarra»."
+  },
+  {
+    id: "a0_618",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Посуда",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <ellipse cx="65" cy="30" rx="14" ry="18" fill="#cbd5e1"/>
+            <rect x="62" y="48" width="6" height="30" rx="3" fill="#94a3b8"/>
+          </svg>`,
+    prompt: "Какой столовый прибор нарисован?",
+    options: ["La cuchara", "El cuchillo", "El tenedor", "El vaso"],
+    correct: 0,
+    explanation: "На картинке ложка — «la cuchara»."
+  },
+  {
+    id: "a0_619",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Одежда",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <polygon points="46,20 84,20 96,38 84,45 78,36 78,72 52,72 52,36 46,45 34,38" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Какой предмет одежды изображён?",
+    options: ["La camiseta", "El zapato", "El sombrero", "La falda"],
+    correct: 0,
+    explanation: "Футболка с короткими рукавами — «la camiseta»."
+  },
+  {
+    id: "a0_620",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Часы",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="72" y2="62" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="23" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: ["Son las cuatro", "Son las dos", "Son las ocho", "Son las diez"],
+    correct: 0,
+    explanation: "Часовая стрелка на 4, минутная на 12 — ровно четыре часа: «Son las cuatro»."
+  },
+  {
+    id: "a0_621",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Животные",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <ellipse cx="65" cy="52" rx="22" ry="20" fill="#22c55e"/>
+            <circle cx="54" cy="34" r="7" fill="#4ade80"/>
+            <circle cx="76" cy="34" r="7" fill="#4ade80"/>
+            <circle cx="54" cy="33" r="3" fill="#0f172a"/>
+            <circle cx="76" cy="33" r="3" fill="#0f172a"/>
+            <path d="M55 56 Q65 62 75 56" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Кто изображён на картинке?",
+    options: ["La rana", "El perro", "El gato", "La vaca"],
+    correct: 0,
+    explanation: "Зелёная лягушка — «la rana»."
+  },
+  {
+    id: "a0_audio_109",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Приветствие",
+    prompt: "Послушай и выбери правильный перевод:",
+    audioText: "Buenas tardes, ¿cómo está usted?",
+    options: ["Добрый день, как вы поживаете?", "Доброе утро, как тебя зовут?", "Спокойной ночи, до завтра.", "Привет, откуда ты?"],
+    correct: 0,
+    explanation: "«Buenas tardes, ¿cómo está usted?» — вежливое приветствие днём."
+  },
+  {
+    id: "a0_audio_110",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Цифры",
+    prompt: "Сколько лет её брату?",
+    audioText: "Mi hermano menor tiene nueve años.",
+    options: ["9 лет", "6 лет", "10 лет", "8 лет"],
+    correct: 0,
+    explanation: "«Nueve años» — девять лет."
+  },
+  {
+    id: "a0_audio_111",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Напитки",
+    prompt: "Что просит гость?",
+    audioText: "Quiero una taza de té con limón.",
+    options: ["Чашку чая с лимоном", "Стакан холодного молока", "Кофе с молоком и сахаром", "Бутылку воды без газа"],
+    correct: 0,
+    explanation: "«Una taza de té con limón» — чашка чая с лимоном."
+  },
+  {
+    id: "a0_audio_112",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Семья",
+    prompt: "Где работает его мама?",
+    audioText: "Mi madre trabaja en una tienda.",
+    options: ["В магазине", "В школе", "В банке", "В парке"],
+    correct: 0,
+    explanation: "«En una tienda» — в магазине."
+  },
+  {
+    id: "a0_audio_113",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Что делает кот?",
+    audioText: "El gato gris bebe leche en la cocina.",
+    options: ["Серый кот пьёт молоко на кухне.", "Белая собака спит в спальне.", "Маленькая птица сидит на дереве.", "Чёрный кот играет в саду."],
+    correct: 0,
+    explanation: "«El gato gris bebe leche en la cocina» — Серый кот пьёт молоко на кухне."
+  },
+  {
+    id: "a0_audio_114",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Цвета",
+    prompt: "Какого цвета новое платье?",
+    audioText: "Ella lleva un vestido verde muy bonito.",
+    options: ["Зелёное", "Синее", "Жёлтое", "Розовое"],
+    correct: 0,
+    explanation: "«Un vestido verde» — зелёное платье."
+  },
+  {
+    id: "a0_audio_115",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Предметы",
+    prompt: "Что лежит в рюкзаке?",
+    audioText: "En mi mochila hay dos libros y un lápiz.",
+    options: ["Две книги и один карандаш", "Тетрадь и синяя ручка", "Телефон и ключи от дома", "Яблоко и бутылка воды"],
+    correct: 0,
+    explanation: "«Dos libros y un lápiz» — две книги и один карандаш."
+  },
+  {
+    id: "a0_audio_116",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Погода",
+    prompt: "Какая сегодня погода?",
+    audioText: "Hoy hace sol y no hace frío.",
+    options: ["Сегодня солнечно и не холодно.", "Сегодня идёт дождь и ветрено.", "Сегодня падает снег и морозно.", "Сегодня много облаков на небе."],
+    correct: 0,
+    explanation: "«Hoy hace sol y no hace frío» — Сегодня солнечно и не холодно."
+  },
+  {
+    id: "a0_audio_117",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Дом",
+    prompt: "Где находится стол?",
+    audioText: "La mesa grande está al lado de la ventana.",
+    options: ["Большой стол стоит рядом с окном.", "Маленький стул стоит около двери.", "Новая кровать стоит у стены.", "Старый шкаф стоит на кухне."],
+    correct: 0,
+    explanation: "«Al lado de la ventana» — рядом с окном."
+  },
+  {
+    id: "a0_audio_118",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Вежливость",
+    prompt: "Что говорит собеседник?",
+    audioText: "De nada, hasta el lunes.",
+    options: ["Не за что, до понедельника.", "Спасибо, до вторника.", "Извините, до завтра.", "Пожалуйста, до субботы."],
+    correct: 0,
+    explanation: "«De nada, hasta el lunes» — Не за что, до понедельника."
+  },
+  {
+    id: "a0_audio_119",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Еда",
+    prompt: "Что человек ест на ужин?",
+    audioText: "Ceno pollo con arroz y ensalada.",
+    options: ["Курицу с рисом и салатом", "Рыбу с картофелем и супом", "Хлеб с сыром и помидорами", "Мясо с морковью и луком"],
+    correct: 0,
+    explanation: "«Ceno pollo con arroz y ensalada» — Я ужинаю курицей с рисом и салатом."
+  },
+  {
+    id: "a0_audio_120",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Транспорт",
+    prompt: "Как девочка добирается до школы?",
+    audioText: "La niña va a la escuela en autobús.",
+    options: ["На автобусе", "На поезде", "На велосипеде", "Пешком"],
+    correct: 0,
+    explanation: "«En autobús» — на автобусе."
+  },
+  {
+    id: "a0_build_31",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Напитки",
+    prompt: "Собери на испанском: «Я пью холодное молоко»",
+    words: ["fría", "Yo", "agua", "bebo", "leche", "frío"],
+    answer: ["Yo", "bebo", "leche", "fría"],
+    explanation: "«Yo bebo leche fría» — слово «la leche» женского рода, поэтому «fría»."
+  },
+  {
+    id: "a0_build_32",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Семья",
+    prompt: "Собери на испанском: «Моя сестра спит на диване»",
+    words: ["sofá", "Mi", "en", "hermana", "el", "duerme", "la", "hermano"],
+    answer: ["Mi", "hermana", "duerme", "en", "el", "sofá"],
+    explanation: "«Mi hermana duerme en el sofá» — «el sofá» мужского рода."
+  },
+  {
+    id: "a0_build_33",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Животные",
+    prompt: "Собери на испанском: «Серый слон очень большой»",
+    words: ["grande", "El", "es", "gris", "elefante", "muy", "mucho"],
+    answer: ["El", "elefante", "gris", "es", "muy", "grande"],
+    explanation: "«El elefante gris es muy grande» — перед прилагательным «grande» ставится «muy»."
+  },
+  {
+    id: "a0_build_34",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Дом",
+    prompt: "Собери на испанском: «В комнате есть два окна»",
+    words: ["ventanas", "En", "hay", "habitación", "la", "dos", "el"],
+    answer: ["En", "la", "habitación", "hay", "dos", "ventanas"],
+    explanation: "«En la habitación hay dos ventanas» — наличие обозначается формой «hay»."
+  },
+  {
+    id: "a0_build_35",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Прогулка",
+    prompt: "Собери на испанском: «Мы идём в парк с собакой»",
+    words: ["perro", "Vamos", "con", "al", "parque", "el", "del"],
+    answer: ["Vamos", "al", "parque", "con", "el", "perro"],
+    explanation: "«Vamos al parque con el perro» — «a + el» сливается в «al»."
+  },
+  {
+    id: "a0_build_36",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Возраст",
+    prompt: "Собери вопрос на испанском: «Сколько лет твоей маме?»",
+    words: ["madre?", "años", "¿Cuántos", "tu", "tiene", "tienes"],
+    answer: ["¿Cuántos", "años", "tiene", "tu", "madre?"],
+    explanation: "«¿Cuántos años tiene tu madre?» — возраст выражается через глагол «tener»."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 25 ВОПРОСОВ: УРОВЕНЬ A1 (tier: 1)
+     7 translate + 7 grammar + 3 visual + 5 audio + 3 builder
+     ======================================================================== */
+  {
+    id: "a1_295",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Календарь",
+    prompt: "Как по-испански будет месяц «Июнь»?",
+    options: ["Junio", "Julio", "Enero", "Mayo"],
+    correct: 0,
+    explanation: "«Junio» — июнь, «julio» — июль."
+  },
+  {
+    id: "a1_296",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто такой «El peluquero»?",
+    options: ["Парикмахер", "Повар", "Водитель", "Продавец"],
+    correct: 0,
+    explanation: "«El peluquero / la peluquera» — парикмахер (от «el pelo» — волосы)."
+  },
+  {
+    id: "a1_297",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город",
+    prompt: "Что означает слово «La comisaría»?",
+    options: ["Полицейский участок", "Почтовое отделение", "Городская ратуша", "Автостанция"],
+    correct: 0,
+    explanation: "«La comisaría (de policía)» — отделение полиции."
+  },
+  {
+    id: "a1_298",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Здоровье",
+    prompt: "Как сказать «У меня болит спина»?",
+    options: ["Me duele la espalda", "Me duele la garganta", "Tengo fiebre", "Estoy resfriado"],
+    correct: 0,
+    explanation: "«Me duele la espalda» — у меня болит спина."
+  },
+  {
+    id: "a1_299",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Покупки",
+    prompt: "Что означает вопрос продавца «¿Paga en efectivo o con tarjeta?»?",
+    options: [
+      "Вы платите наличными или картой?",
+      "Вам нужен бумажный пакет?",
+      "У вас есть скидочная карта?",
+      "Какой размер вам подобрать?"
+    ],
+    correct: 0,
+    explanation: "«En efectivo» — наличными, «con tarjeta» — банковской картой."
+  },
+  {
+    id: "a1_300",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Наречия",
+    prompt: "Что означает слово «Todavía» в фразе «Todavía estoy trabajando»?",
+    options: ["Всё ещё / ещё", "Уже", "Никогда", "Всегда"],
+    correct: 0,
+    explanation: "«Todavía» — всё ещё / пока ещё (синоним «aún»)."
+  },
+  {
+    id: "a1_301",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Время",
+    prompt: "Что означает выражение «Hace dos días»?",
+    options: ["Два дня назад", "Через два дня", "Два дня подряд", "Послезавтра"],
+    correct: 0,
+    explanation: "«Hace + отрезок времени» переводится как «... тому назад»."
+  },
+  {
+    id: "a1_302",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Чередование e→ie",
+    prompt: "Выбери правильную форму глагола «empezar» для «мы»:",
+    subprompt: "Nosotros _____ la clase a las diez.",
+    options: ["empezamos", "empiezamos", "empieza", "empiezan"],
+    correct: 0,
+    explanation: "У отклоняющихся глаголов в формах «nosotros» и «vosotros» чередования нет: «empezamos»."
+  },
+  {
+    id: "a1_303",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Salir",
+    prompt: "Выбери правильную форму глагола «salir» (выходить) для «они»:",
+    subprompt: "Mis amigos _____ de casa a las ocho.",
+    options: ["salen", "salgo", "sale", "salimos"],
+    correct: 0,
+    explanation: "Неправильная форма только в 1-м лице ед. числа («salgo»), а для «ellos» форма регулярная: «salen»."
+  },
+  {
+    id: "a1_304",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Возвратные глаголы",
+    prompt: "Выбери правильную форму глагола «despertarse» (просыпаться):",
+    subprompt: "Yo siempre _____ a las siete.",
+    options: ["me despierto", "te despiertas", "se despierta", "me desperto"],
+    correct: 0,
+    explanation: "Для «yo» нужна частица «me» и чередование «e → ie»: «me despierto»."
+  },
+  {
+    id: "a1_305",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Герундий",
+    prompt: "Выбери правильную форму герундия от глагола «leer» («Она сейчас читает»):",
+    subprompt: "Ahora Elena está _____ el periódico.",
+    options: ["leyendo", "leiendo", "leendo", "leído"],
+    correct: 0,
+    explanation: "Когда основа оканчивается на гласную («le-er»), «-iendo» меняется на «-yendo»: «leyendo»."
+  },
+  {
+    id: "a1_306",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Предлоги",
+    prompt: "Какой предлог нужен со словом «аэропорт» при движении («Я еду в аэропорт»)?",
+    subprompt: "Voy _____ aeropuerto en taxi.",
+    options: ["al", "del", "en el", "por el"],
+    correct: 0,
+    explanation: "Направление («куда?») передаётся предлогом «a», а «a + el» сливается в «al»."
+  },
+  {
+    id: "a1_307",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Вопросы",
+    prompt: "Какое вопросительное слово нужно для выбора из группы («Какая твоя любимая еда?»)?",
+    subprompt: "¿_____ es tu comida favorita?",
+    options: ["Cuál", "Qué", "Quién", "Cómo"],
+    correct: 0,
+    explanation: "Перед глаголом «ser» при запросе конкретного названия или предпочтения используется «¿Cuál es...?»."
+  },
+  {
+    id: "a1_308",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Указательные",
+    prompt: "Выбери указательное местоимение («те книги вдалеке»):",
+    subprompt: "_____ libros de allí son muy antiguos.",
+    options: ["Aquellos", "Aquellas", "Estos", "Esos"],
+    correct: 0,
+    explanation: "«Allí» указывает на дальнее расстояние; «libros» мужского рода мн. числа → «Aquellos»."
+  },
+  {
+    id: "a1_309",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="74" y2="50" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="75" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Son las tres y media",
+      "Son las seis y cuarto",
+      "Son las cuatro menos cuarto",
+      "Son las tres en punto"
+    ],
+    correct: 0,
+    explanation: "Часовая стрелка у 3, минутная на 6 — половина четвёртого: «Son las tres y media»."
+  },
+  {
+    id: "a1_310",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Расписание",
+    svg: `<svg width="225" height="92" viewBox="0 0 225 92">
+            <rect x="8" y="6" width="209" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="112" y="27" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">HORARIO DE VERANO</text>
+            <text x="112" y="48" fill="#f1f5f9" font-size="11" text-anchor="middle">Lunes a Viernes: 09:00 - 20:00</text>
+            <text x="112" y="68" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">Sábados y Domingos: CERRADO</text>
+          </svg>`,
+    prompt: "Когда это заведение открыто согласно расписанию?",
+    options: [
+      "С понедельника по пятницу с 9 до 20",
+      "Только по субботам и воскресеньям",
+      "Каждый день без выходных",
+      "С понедельника по субботу до 20:00"
+    ],
+    correct: 0,
+    explanation: "«Lunes a Viernes: 09:00 - 20:00», а по выходным («Sábados y Domingos») закрыто («CERRADO»)."
+  },
+  {
+    id: "a1_311",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Знак",
+    svg: `<svg width="215" height="92" viewBox="0 0 215 92">
+            <rect x="8" y="8" width="199" height="76" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="107" y="41" fill="#6ee7b7" font-size="14" font-weight="bold" text-anchor="middle">ENTRADA LIBRE</text>
+            <text x="107" y="62" fill="#f1f5f9" font-size="11" text-anchor="middle">Museo de Arte • Hoy</text>
+          </svg>`,
+    prompt: "Что означает табличка «ENTRADA LIBRE» у входа в музей?",
+    options: [
+      "Вход свободный (бесплатный)",
+      "Вход только по билетам",
+      "Выход в сторону парка",
+      "Музей закрыт на обед"
+    ],
+    correct: 0,
+    explanation: "«Entrada libre» означает «свободный (бесплатный) вход»."
+  },
+  {
+    id: "a1_audio_71",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Магазин",
+    prompt: "Какого размера свитер ищет покупатель?",
+    audioText: "¿Tiene este jersey en una talla mediana?",
+    options: [
+      "Среднего размера (M)",
+      "Маленького размера (S)",
+      "Большого размера (L)",
+      "Очень большого размера (XL)"
+    ],
+    correct: 0,
+    explanation: "«Talla mediana» — средний размер одежды (M)."
+  },
+  {
+    id: "a1_audio_72",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Транспорт",
+    prompt: "На каком автобусе нужно ехать до центра?",
+    audioText: "Para ir al centro tienes que coger el autobús número doce.",
+    options: ["На автобусе № 12", "На автобусе № 20", "На автобусе № 2", "На автобусе № 10"],
+    correct: 0,
+    explanation: "«El autobús número doce» — автобус номер двенадцать."
+  },
+  {
+    id: "a1_audio_73",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Здоровье",
+    prompt: "Как чувствует себя собеседник?",
+    audioText: "No puedo caminar mucho porque me duele el pie izquierdo.",
+    options: [
+      "У него болит левая ступня/нога.",
+      "У него болит правая рука.",
+      "У него кружится голова с утра.",
+      "Он очень устал после тренировки."
+    ],
+    correct: 0,
+    explanation: "«Me duele el pie izquierdo» — у меня болит левая ступня."
+  },
+  {
+    id: "a1_audio_74",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Планы",
+    prompt: "Когда они собираются убирать квартиру?",
+    audioText: "El sábado por la mañana vamos a limpiar toda la casa.",
+    options: [
+      "В субботу утром",
+      "В воскресенье вечером",
+      "В пятницу днём",
+      "Сегодня вечером"
+    ],
+    correct: 0,
+    explanation: "«El sábado por la mañana» — в субботу утром."
+  },
+  {
+    id: "a1_audio_75",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Город",
+    prompt: "Где находится полицейский участок?",
+    audioText: "La comisaría está detrás del banco principal.",
+    options: [
+      "За главным банком",
+      "Напротив главного банка",
+      "Рядом с вокзалом",
+      "Между аптекой и музеем"
+    ],
+    correct: 0,
+    explanation: "«Detrás del banco principal» — позади (за) главного банка."
+  },
+  {
+    id: "a1_build_45",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Планы",
+    prompt: "Собери на испанском: «Сегодня вечером я собираюсь приготовить паэлью»",
+    words: ["paella", "Esta", "a", "voy", "cocinar", "noche", "vas", "comer"],
+    answer: ["Esta", "noche", "voy", "a", "cocinar", "paella"],
+    explanation: "«Esta noche voy a cocinar paella» — конструкция ближайшего будущего «ir a + инфинитив»."
+  },
+  {
+    id: "a1_build_46",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Расписание",
+    prompt: "Собери на испанском: «Библиотека открывается в девять»",
+    words: ["nueve", "La", "a", "abre", "biblioteca", "las", "los", "cierra"],
+    answer: ["La", "biblioteca", "abre", "a", "las", "nueve"],
+    explanation: "«La biblioteca abre a las nueve» — для указания времени используется предлог «a»."
+  },
+  {
+    id: "a1_build_47",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Вкусы",
+    prompt: "Собери на испанском: «Моему другу очень нравятся испанские фильмы»",
+    words: ["españolas", "A", "gustan", "mi", "las", "amigo", "películas", "le", "gusta"],
+    answer: ["A", "mi", "amigo", "le", "gustan", "las", "películas", "españolas"],
+    explanation: "«A mi amigo le gustan las películas españolas» — с существительным во мн. ч. («películas») используется «gustan»."
+  }
   
   
 
