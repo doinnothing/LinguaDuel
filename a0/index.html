@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="espana">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Испанский с нуля (A0) — Онлайн-дуэль и тренажёр | LinguaDuel</title>
+  <meta name="description" content="Изучай испанский язык с нуля (уровень A0) в игровой PvP-дуэли: приветствия, цифры от 0 до 20, цвета, семья, еда, базовые глаголы и аудирование." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://linguaduel.ru/a0/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LinguaDuel" />
+  <meta property="og:title" content="Испанский с нуля (A0) — Викторина и дуэль | LinguaDuel" />
+  <meta property="og:description" content="Первые слова и фразы на испанском: приветствия, счёт, цвета, еда и семья. Начни дуэль против бота или друга бесплатно!" />
+  <meta property="og:url" content="https://linguaduel.ru/a0/" />
+  <meta property="og:image" content="https://linguaduel.ru/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Испанский с нуля (A0) — LinguaDuel",
+      "description": "Интерактивный тренажёр и PvP-дуэль для уровня A0: базовая лексика, счёт, цвета, артикли и простые фразы.",
+      "provider": { "@type": "Organization", "name": "LinguaDuel", "url": "https://linguaduel.ru/" },
+      "educationalLevel": "A0 (Beginner)",
+      "inLanguage": ["ru", "es"],
+      "isAccessibleForFree": true
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-outer: #2a1c15;
+      --bg-primary: #f6ecdb;
+      --bg-surface: #fff9ef;
+      --bg-elevated: #efe0c4;
+      --border-color: #b79973;
+      --shadow-color: #9b7c56;
+      --text-primary: #2b1c14;
+      --text-secondary: #6e5342;
+      --accent-color: #d1492f;
+      --accent-deep: #b3361e;
+      --accent-shadow: #7d210f;
+      --accent-soft: rgba(209, 73, 47, 0.13);
+      --accent-text: #992914;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: "Nunito", sans-serif;
+      line-height: 1.5;
+      padding: 16px 12px 32px;
+    }
+    .board {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border: 3px solid var(--border-color);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--shadow-color), 0 24px 50px rgba(0,0,0,0.55);
+      padding: 20px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .crumbs { font-size: 12px; font-weight: 800; color: var(--text-secondary); display: flex; gap: 6px; flex-wrap: wrap; }
+    .crumbs a { color: var(--accent-text); text-decoration: none; }
+    .card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; line-height: 1.2; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 19px; }
+    p, li { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); border: 1.5px solid var(--accent-color); color: var(--accent-text);
+    }
+    .cta-btn {
+      display: block; text-align: center; text-decoration: none;
+      padding: 14px 18px; border-radius: 14px;
+      background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
+      border: 2px solid var(--accent-shadow); box-shadow: 0 5px 0 var(--accent-shadow);
+      color: #fffaf2; font-size: 16px; font-weight: 900;
+    }
+    .cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-shadow); }
+    .nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sec-btn {
+      display: block; text-align: center; text-decoration: none; padding: 11px 12px;
+      border-radius: 12px; background: var(--bg-elevated); border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color); color: var(--text-primary); font-size: 13px; font-weight: 800;
+    }
+    .example-box {
+      background: var(--bg-elevated); border-left: 4px solid var(--accent-color);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 800; color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="/">⚔️ LinguaDuel</a> <span>/</span> <span>Уровень A0 (С нуля)</span>
+    </nav>
+
+    <section class="card">
+      <div class="pill-row">
+        <span class="pill">🌱 Старт с нуля</span>
+        <span class="pill">Уровень A0</span>
+        <span class="pill">Бесплатно</span>
+      </div>
+      <h1>Испанский с нуля (уровень A0) в формате дуэли</h1>
+      <p>
+        Уровень A0 создан для тех, кто только знакомится с испанским языком. Никакой скучной зубрёжки —
+        ты учишь базовые слова и выражения в коротких PvP-раундах против бота или друга, слышишь живое
+        произношение и сразу применяешь знания в конструкторе фраз.
+      </p>
+      <a href="/?level=a0" class="cta-btn">⚔️ Начать дуэль на уровне A0</a>
+    </section>
+
+    <section class="card">
+      <h2>Что входит в программу A0</h2>
+      <ul>
+        <li><strong>Приветствия и вежливость:</strong> Hola, Buenos días, Gracias, Por favor, Perdón.</li>
+        <li><strong>Цифры и счёт:</strong> числа от 0 (cero) до 20 (veinte) на слух и в задачах.</li>
+        <li><strong>Повседневная лексика:</strong> цвета, дни недели, семья, еда, напитки, животные, дом и одежда.</li>
+        <li><strong>Базовая грамматика:</strong> артикли <em>el / la / un / una</em>, род существительных, множественное число и глаголы <em>ser, estar, tener</em>.</li>
+        <li><strong>Визуальные карточки и аудирование:</strong> сопоставление картинок с испанскими словами и понимание коротких фраз на слух.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Примеры заданий уровня A0</h2>
+      <div class="example-box">
+        💬 Перевод: «Как по-испански попросить кофе с молоком?» → Un café con leche, por favor.
+      </div>
+      <div class="example-box">
+        🧩 Конструктор: Собери «Я хочу пить воду» → Yo quiero beber agua.
+      </div>
+      <div class="example-box">
+        🔊 Аудирование: Послушай «Mi hermana tiene diez años» → Моей сестре 10 лет.
+      </div>
+    </section>
+
+    <div class="nav-links">
+      <a href="/a1/" class="sec-btn">🧭 Следующий уровень: A1 →</a>
+      <a href="/" class="sec-btn">🏠 На главную LinguaDuel</a>
+    </div>
+  </main>
+</body>
+</html>
