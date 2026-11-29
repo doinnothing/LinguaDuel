@@ -4,3 +4,4 @@ https://linguaduel.ru/
 
 P.S. ДОНАТ (С ПОЖЕЛАНИЯМИ И ПРОСТО ТАК , РАДИ РЕСПЕКТА):
 https://www.donationalerts.com/r/enjoyer47
+![Lingua Duel](og-cover.png)
