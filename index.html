@@ -4212,8 +4212,11 @@
         <button type="button" id="btn-close-shop-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
       </div>
 
-      <div id="shop-guest-note" class="room-status-banner error" style="display:none;">
-        Войди в аккаунт (почта или Telegram), чтобы копить монеты и покупать предметы.
+      <div id="shop-guest-note" class="room-status-banner error" style="display:none; flex-direction:column; gap:8px; align-items:center;">
+        <span>Войди в аккаунт (почта или Telegram), чтобы копить монеты и покупать предметы.</span>
+        <button type="button" id="btn-shop-open-auth" class="primary-btn" style="padding:9px 14px; font-size:13px; margin-top:0;">
+          🔐 Войти / Зарегистрироваться
+        </button>
       </div>
 
       <!-- Живая примерочная на аватаре игрока -->
@@ -11937,7 +11940,7 @@ loadDailyLeaderboard(dayKey, saveErr);
       function renderShopItems() {
         updateEconomyUI();
         renderPreview();
-        guestNote.style.display = state.authUser ? "none" : "block";
+        guestNote.style.display = state.authUser ? "none" : "flex";
         itemsList.innerHTML = "";
 
         const list = activeTab === "titles"
@@ -12051,6 +12054,14 @@ loadDailyLeaderboard(dayKey, saveErr);
       });
 
       btnClose.addEventListener("click", () => modal.classList.remove("open"));
+      const btnShopAuth = document.getElementById("btn-shop-open-auth");
+   if (btnShopAuth) {
+     btnShopAuth.addEventListener("click", () => {
+       modal.classList.remove("open");
+       const openAuthBtn = document.getElementById("btn-open-auth");
+       if (openAuthBtn) openAuthBtn.click();
+     });
+   }
       modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
       btnResetPreview.addEventListener("click", () => {
         previewTitleId = null;
