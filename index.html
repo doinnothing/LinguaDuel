@@ -8468,6 +8468,21 @@ function prepareReviewVocabTools(q, correctAnswerText) {
     /* ==========================================================================
        9. PREEMPTION MECHANIC (КРАСНАЯ ВСПЫШКА + ТАЙМЕР ДО 10 СЕК + ЗВУК)
        ========================================================================== */
+   function capRoundTimerToTenSeconds() {
+      if (state.selectedTimerSec === 0 || !state.timerDeadlineAt) return;
+
+      const remainingMs = state.timerDeadlineAt - Date.now();
+      if (remainingMs > 10000) {
+        state.timerDeadlineAt = Date.now() + 10000;
+        state.timeLeft = 10;
+        el.timerText.textContent = "⏱️ 10.0s";
+        const totalMs = state.selectedTimerSec * 1000;
+        if (totalMs > 0) {
+          el.timerBarFill.style.width = `${(10000 / totalMs) * 100}%`;
+        }
+      }
+    }
+
     function triggerPreemptPenalty() {
       el.preemptOverlay.classList.remove("active");
       void el.preemptOverlay.offsetWidth;
@@ -8483,14 +8498,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         state.flashTimeout = null;
       }, 1000);
 
-      if (state.selectedTimerSec === 0 || !state.timerDeadlineAt) return;
-
-      const remainingMs = state.timerDeadlineAt - Date.now();
-      if (remainingMs > 10000) {
-        state.timerDeadlineAt = Date.now() + 10000;
-        state.timeLeft = 10;
-        el.timerText.textContent = "⏱️ 10.0s";
-      }
+      capRoundTimerToTenSeconds();
     }
 
     function buildBotWrongBuilderWords(question) {
@@ -8726,6 +8734,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       }
 
       updateSubmitAnswerButtonUI();
+
+      if (!fromTimeout && state.oppChoice === null) {
+        capRoundTimerToTenSeconds();
+      }
 
       if (state.gameMode === "friend") {
         if (state.roomChannel) {
