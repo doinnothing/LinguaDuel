@@ -9594,25 +9594,50 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         msgEl.className = "auth-msg " + (ok ? "ok" : "err");
       }
 
-      function getAccountLabel(user) {
-        if (!user) return "Гость";
-        const meta = user.user_metadata || {};
-        if (meta.provider === "telegram") {
-          if (meta.telegram_username) return "TG @" + meta.telegram_username;
-          if (meta.display_name) return "TG: " + meta.display_name;
-          return "Telegram";
+      function getAccountDisplay(user) {
+        if (!user) {
+          return { pill: "Гость", banner: "Гость" };
         }
-        return user.email || "Аккаунт";
+        const meta = user.user_metadata || {};
+        const email = String(user.email || "");
+        const isTelegram = meta.provider === "telegram" || /^tg_\d+@telegram\./i.test(email);
+
+        if (isTelegram) {
+          const uname = String(meta.telegram_username || "").replace(/^@+/, "").trim();
+          const dname = String(meta.display_name || meta.first_name || "").trim();
+
+          if (uname) {
+            return {
+              pill: "@" + uname,
+              banner: "Вы вошли через Telegram: @" + uname
+            };
+          }
+          if (dname) {
+            return {
+              pill: dname,
+              banner: "Вы вошли через Telegram: " + dname
+            };
+          }
+          return {
+            pill: "Telegram ✓",
+            banner: "Вы вошли через Telegram ✓"
+          };
+        }
+
+        return {
+          pill: "✓ " + (email || "Аккаунт"),
+          banner: "Вы вошли как: " + (email || "Аккаунт")
+        };
       }
 
       function renderAuthUser(user) {
         state.authUser = user || null;
         if (user) {
-          const label = getAccountLabel(user);
-          pill.textContent = "✓ " + label;
+          const view = getAccountDisplay(user);
+          pill.textContent = view.pill;
           formBox.style.display = "none";
           userBox.style.display = "flex";
-          userEmailEl.textContent = "Вы вошли как: " + label;
+          userEmailEl.textContent = view.banner;
           loadCloudProfile(user);
         } else {
           pill.textContent = "Гость";
