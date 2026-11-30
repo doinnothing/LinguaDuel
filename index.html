@@ -118,7 +118,8 @@
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "espana");
       }
-    })();
+      
+    })(); 
   </script>
   <style>
     /* ==========================================================================
@@ -3584,6 +3585,45 @@
       font-size: 13px;
       font-weight: 900;
     }
+    .q-type-badge.reading {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-text);
+    }
+
+    .daily-reading-stage {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .daily-reading-stage.visible {
+      display: flex;
+    }
+
+    .daily-reading-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .daily-reading-translation {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-2);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+
+    .daily-reading-translation.visible {
+      display: block;
+    }
     /* ==========================================================================
        11. COMPACT 2x3 MENU GRID & ACHIEVEMENTS MODAL + TOAST
        ========================================================================== */
@@ -4509,6 +4549,285 @@
       color: var(--stakes-text);
       margin-left: 4px;
     }
+    /* ==========================================================================
+       18. MATERIALS & READING TRAINER SCREEN (#screen-materials)
+       ========================================================================== */
+    .materials-tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .materials-tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .materials-tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-color);
+    }
+
+    .materials-tab-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      box-shadow: 0 3px 0 var(--accent-shadow);
+      color: var(--accent-text);
+    }
+
+    .words-filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .words-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 2px 2px 6px;
+    }
+
+    .top100-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .top100-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top100-word-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .top100-rank {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .top100-word {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .top100-pos {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .top100-ru {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .top100-ex {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-inset);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+
+    .reading-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reading-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reading-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .reading-passage {
+      background: var(--bg-inset);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.58;
+      color: var(--text-primary);
+    }
+
+    .reading-tts-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reading-tts-row .audio-play-btn,
+    .reading-tts-row .audio-slow-btn {
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .reading-quiz-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reading-quiz-q {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .reading-quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reading-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .reading-opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-color);
+      color: var(--success-text);
+    }
+
+    .reading-opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-color);
+      color: var(--danger-text);
+    }
+
+    .reading-explain {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .reading-explain.visible {
+      display: block;
+    }
+    .menu-shortcuts-grid #btn-open-materials {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top100-word.in-vocab {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1.5px solid var(--success-color);
+      border-radius: 8px;
+      padding: 1px 7px;
+    }
+
+    .vocab-action-btn.in-vocab,
+    .vocab-action-btn:disabled {
+      background: var(--success-bg);
+      border-color: var(--success-color);
+      color: var(--success-text);
+      opacity: 1;
+    }
+    .reading-spoiler-toggle {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .reading-spoiler-body {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reading-spoiler-body.open {
+      display: flex;
+    }
+
+    .reading-word-chip {
+      display: inline;
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 2px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .reading-word-chip:hover {
+      background: var(--accent-soft);
+    }
+
+    .reading-word-chip.in-vocab {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-bottom: 2px solid var(--success-color);
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -4920,7 +5239,7 @@
         <button type="button" id="btn-open-daily" class="daily-trigger-btn">
           <div>
             <span class="history-trigger-left">🔥 Дейлик дня (10 вопросов)</span>
-            <span id="daily-trigger-sub" class="daily-trigger-sub">2 A0 • 4 A1 • 4 A2–B1 • Топ дня</span>
+            <span id="daily-trigger-sub" class="daily-trigger-sub">2 A0 • 4 A1 • 3 A2–B1 • 1 Чтение • Топ дня</span>
           </div>
           <span id="daily-lobby-pill" class="history-wl-counter">Играть →</span>
         </button>
@@ -4949,10 +5268,15 @@
             <span class="history-trigger-left">🏅 Ачивки</span>
             <span id="ach-counter" class="history-wl-counter">0 / 12</span>
           </button>
-
+          </button>
           <button type="button" id="btn-open-auth" class="history-trigger-btn">
             <span class="history-trigger-left">🔐 Аккаунт</span>
             <span id="auth-status-pill" class="history-wl-counter">Гость</span>
+          </button>
+
+          <button type="button" id="btn-open-materials" class="history-trigger-btn">
+            <span class="history-trigger-left">📚 Материалы</span>
+            <span id="materials-lobby-pill" class="history-wl-counter">100 слов • Тексты</span>
           </button>
 
           <button type="button" id="btn-open-shop" class="history-trigger-btn shop-shortcut-btn">
@@ -5532,7 +5856,7 @@
         </div>
 
         <div class="room-rules-banner">
-          🧩 Состав: 2 A0 • 4 A1 • 4 A2–B1 • ⏱️ На чистое время
+          🧩 Состав: 2 A0 • 4 A1 • 3 A2–B1 • 1 Чтение • ⏱️ На чистое время
         </div>
 
         <button type="button" id="btn-daily-start" class="primary-btn">🚀 Начать дейлик</button>
@@ -5574,6 +5898,18 @@
               <div id="daily-audio-fallback-text" class="audio-fallback-text"></div>
             </details>
           </div>
+          <div id="daily-reading-stage" class="daily-reading-stage">
+            <div id="daily-reading-title" class="daily-reading-title"></div>
+            <div id="daily-reading-passage" class="reading-passage"></div>
+            <div class="reading-tts-row">
+              <button type="button" id="btn-daily-reading-play" class="audio-play-btn">
+                🔊 Послушать текст
+              </button>
+              <button type="button" id="btn-daily-reading-slow" class="audio-slow-btn" title="Прослушать медленно (0.75x)">
+                🐢 Медленно
+              </button>
+            </div>
+          </div>
 
           <div id="daily-prompt" class="question-prompt">Загрузка...</div>
           <div id="daily-subprompt" class="question-subprompt" style="display:none;"></div>
@@ -5596,7 +5932,7 @@
               <span id="daily-outcome-pill" class="outcome-dmg-pill">✓</span>
             </div>
             <p id="daily-explanation-text" class="explanation-text"></p>
-
+            <div id="daily-reading-translation" class="daily-reading-translation"></div>
             <div id="daily-vocab-strip" class="vocab-round-strip" style="display: none;">
               <span class="vocab-round-label">📖 Нажми на слово, чтобы сохранить его в словарь с озвучкой:</span>
               <div id="daily-vocab-chips" class="vocab-chips-row"></div>
@@ -5644,6 +5980,60 @@
           <button type="button" id="btn-refresh-daily-top" class="change-avatar-link">↻ Обновить</button>
         </div>
         <div id="daily-top-list" class="daily-top-list"></div>
+      </div>
+    </section>
+    <!-- ======================================================================
+         SCREEN 6: USEFUL MATERIALS (100 WORDS + READING WITH TTS)
+         ====================================================================== -->
+    <section id="screen-materials" class="screen">
+      <div class="room-card">
+        <div class="room-header-row">
+          <h2 class="room-title">📚 Материалы и тренировка</h2>
+          <button type="button" id="btn-materials-back" class="review-back-pill">← В меню</button>
+        </div>
+
+        <div class="materials-tabs-row" id="materials-tabs-row">
+          <button type="button" class="materials-tab-btn selected" data-mattab="words">
+            🔤 100 частых слов
+          </button>
+          <button type="button" class="materials-tab-btn" data-mattab="reading">
+            📖 Тексты и TTS
+          </button>
+        </div>
+
+        <!-- Вкладка 1: 100 самых частых слов -->
+        <div id="materials-words-panel" style="display: flex; flex-direction: column; gap: 10px;">
+          <input
+            type="search"
+            id="top100-search-input"
+            class="nickname-input"
+            placeholder="Поиск слова по-испански, по-русски или пример..."
+            aria-label="Поиск в топ-100 испанских слов"
+          />
+
+          <div class="words-filter-row" id="top100-level-row">
+            <button type="button" class="vocab-filter-btn selected" data-wlevel="all">Все</button>
+            <button type="button" class="vocab-filter-btn" data-wlevel="A0">A0</button>
+            <button type="button" class="vocab-filter-btn" data-wlevel="A1">A1</button>
+            <button type="button" class="vocab-filter-btn" data-wlevel="A2–B1">A2–B1</button>
+          </div>
+
+          <div id="top100-count-label" class="history-summary-pill">Показано: 0 из 100</div>
+          <div id="top100-list" class="words-list"></div>
+        </div>
+
+        <!-- Вкладка 2: Тексты для чтения и озвучка TTS -->
+        <div id="materials-reading-panel" style="display: none; flex-direction: column; gap: 12px;">
+          <p class="seo-text">
+            Слушай тексты через встроенный испанский TTS (в обычном или медленном темпе), нажимай на слова в тексте, чтобы сохранить их в свой словарь, и проверь понимание по вопросу.
+          </p>
+          <div id="reading-nav-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <button type="button" id="btn-reading-prev" class="vocab-action-btn">← Назад</button>
+            <span id="reading-counter-pill" class="history-summary-pill">1 / 1</span>
+            <button type="button" id="btn-reading-next" class="vocab-action-btn">Вперёд →</button>
+          </div>
+          <div id="reading-texts-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
       </div>
     </section>
     <div class="github-footer-wrap">
@@ -7600,6 +7990,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           target.id === "btn-review-audio-slow" ||
           target.id === "btn-daily-audio-play" ||
           target.id === "btn-daily-audio-slow" ||
+          target.id === "btn-daily-reading-play" ||
+          target.id === "btn-daily-reading-slow" ||
           target.classList.contains("reaction-btn")
         ) {
           return;
@@ -8491,7 +8883,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
     function getTierPoolIndices(tier, questionMode) {
       const tierIndices = [];
       QUESTION_BANK.forEach((q, idx) => {
-        if (q.tier === tier) tierIndices.push(idx);
+        if (q.tier === tier && q.type !== "reading") tierIndices.push(idx);
       });
 
       if (questionMode === "all") {
@@ -8505,7 +8897,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
       const otherTierSameMode = [];
       QUESTION_BANK.forEach((q, idx) => {
-        if (q.tier !== tier && matchesQuestionMode(q, questionMode)) {
+        if (q.tier !== tier && q.type !== "reading" && matchesQuestionMode(QUESTION_BANK[idx], questionMode)) {
           otherTierSameMode.push(idx);
         }
       });
@@ -9437,11 +9829,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         pool = tierPool;
       }
       if (pool.length === 0) {
-        pool = QUESTION_BANK.filter(q => !state.usedQuestionIds.has(q.id));
+        pool = QUESTION_BANK.filter(q => q.type !== "reading" && !state.usedQuestionIds.has(q.id));
       }
       if (pool.length === 0) {
         state.usedQuestionIds.clear();
-        pool = QUESTION_BANK;
+        pool = QUESTION_BANK.filter(q => q.type !== "reading");
       }
 
       const chosen = pool[Math.floor(Math.random() * pool.length)];
@@ -11337,7 +11729,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         } else {
           btnDaily.classList.remove("done");
           pill.textContent = "Играть →";
-          sub.textContent = `2 A0 • 4 A1 • 4 A2–B1 • Серия: ${streak.current} дн.`;
+          sub.textContent = `2 A0 • 4 A1 • 3 A2–B1 • 1 Чтение • Серия: ${streak.current} дн.`;
         }
       }
     }
@@ -11371,31 +11763,45 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         return copy;
       }
 
-      // Подбираем 10 вопросов на день: 2 A0 + 4 A1 + 4 A2–B1
+      // Подбираем 10 вопросов на день: 2 A0 + 4 A1 + 3 A2–B1 + 1 Чтение (reading)
       function getDailyQuestions(dayKey) {
         const rng = mulberry32(hashDailyStr("linguaduel_daily_v1_" + dayKey));
         const byId = (a, b) => String(a.id).localeCompare(String(b.id));
 
-        const pool0 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 0).sort(byId), rng);
-        const pool1 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 1).sort(byId), rng);
-        const pool2 = seededShuffle(QUESTION_BANK.filter(q => q.tier === 2).sort(byId), rng);
+        // Защита от случайных дубликатов id в базе вопросов
+        const uniqueMap = new Map();
+        QUESTION_BANK.forEach(q => {
+          if (q && q.id !== undefined && !uniqueMap.has(String(q.id))) {
+            uniqueMap.set(String(q.id), q);
+          }
+        });
+        const cleanBank = Array.from(uniqueMap.values());
+
+        const pool0 = seededShuffle(cleanBank.filter(q => q.tier === 0 && q.type !== "reading").sort(byId), rng);
+        const pool1 = seededShuffle(cleanBank.filter(q => q.tier === 1 && q.type !== "reading").sort(byId), rng);
+        const pool2 = seededShuffle(cleanBank.filter(q => q.tier === 2 && q.type !== "reading").sort(byId), rng);
+        const poolReading = seededShuffle(cleanBank.filter(q => q.type === "reading").sort(byId), rng);
+
+        const readingPick = poolReading.slice(0, 1);
+        const a2Count = readingPick.length > 0 ? 3 : 4;
 
         const picked = [
           ...pool0.slice(0, 2),
           ...pool1.slice(0, 4),
-          ...pool2.slice(0, 4)
+          ...pool2.slice(0, a2Count),
+          ...readingPick
         ];
 
         // Страховка: если в каком-то уровне мало вопросов, добираем до 10 из остальных
         if (picked.length < 10) {
           const used = new Set(picked.map(q => q.id));
-          const rest = seededShuffle(QUESTION_BANK.filter(q => !used.has(q.id)).sort(byId), rng);
+          const rest = seededShuffle(cleanBank.filter(q => q.type !== "reading" && !used.has(q.id)).sort(byId), rng);
           while (picked.length < 10 && rest.length > 0) {
             picked.push(rest.shift());
           }
         }
 
-        // Идут по нарастающей сложности: A0 -> A1 -> A2-B1
+        // Идут по нарастающей сложности: A0 -> A1 -> A2-B1 -> Чтение
         return picked;
       }
 
@@ -11422,6 +11828,12 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         audioSpoiler: document.getElementById("daily-audio-spoiler"),
         audioSpoilerSummary: document.getElementById("daily-audio-spoiler-summary"),
         audioFallbackText: document.getElementById("daily-audio-fallback-text"),
+        readingStage: document.getElementById("daily-reading-stage"),
+        readingTitle: document.getElementById("daily-reading-title"),
+        readingPassage: document.getElementById("daily-reading-passage"),
+        btnReadingPlay: document.getElementById("btn-daily-reading-play"),
+        btnReadingSlow: document.getElementById("btn-daily-reading-slow"),
+        readingTranslation: document.getElementById("daily-reading-translation"),
         prompt: document.getElementById("daily-prompt"),
         subprompt: document.getElementById("daily-subprompt"),
         optionsList: document.getElementById("daily-options-list"),
@@ -11659,6 +12071,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         if (typeof q.audioText === "string" && q.audioText.trim()) {
           tokenizeSpanishWordsIntoElement(dEl.audioFallbackText);
         }
+        if (q.type === "reading" && typeof q.readingText === "string" && q.readingText.trim()) {
+          tokenizeSpanishWordsIntoElement(dEl.readingPassage);
+        }
         tokenizeSpanishWordsIntoElement(dEl.prompt);
         tokenizeSpanishWordsIntoElement(dEl.explanationText);
 
@@ -11673,6 +12088,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         const wordsMap = new Map();
         extractSpanishWordsFromText(q.subprompt, wordsMap);
         extractSpanishWordsFromText(q.audioText, wordsMap);
+        extractSpanishWordsFromText(q.readingText, wordsMap);
         if (q.type === "builder") {
           (q.answer || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
           (q.words || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
@@ -11813,8 +12229,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         dEl.timerText.textContent = `⏱️ ${(dailyState.totalTimeMs / 1000).toFixed(1)}с`;
         dEl.progressBar.style.width = `${((dailyState.index + 1) / total) * 100}%`;
 
-        const tierTag = getTierLabel(q.tier).replace("Уровень ", "");
-        dEl.qBadge.textContent = `${tierTag} • ${q.typeLabel || "Вопрос"}`;
+       const tierTag = getTierLabel(q.tier).replace("Уровень ", "");
+        dEl.qBadge.textContent = q.type === "reading"
+          ? (q.typeLabel || `Чтение (${tierTag})`)
+          : `${tierTag} • ${q.typeLabel || "Вопрос"}`;
         dEl.qBadge.className = `q-type-badge ${q.type || ""}`;
 
         if (q.svg) {
@@ -11843,6 +12261,19 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           dEl.audioStage.classList.remove("visible");
         }
 
+        if (dEl.btnReadingPlay) dEl.btnReadingPlay.classList.remove("speaking");
+        if (dEl.btnReadingSlow) dEl.btnReadingSlow.classList.remove("speaking");
+        dEl.readingTranslation.classList.remove("visible");
+        dEl.readingTranslation.innerHTML = "";
+        if (q.type === "reading" && typeof q.readingText === "string" && q.readingText.trim()) {
+          dEl.readingStage.classList.add("visible");
+          dEl.readingTitle.textContent = q.readingTitle || "Texto en español";
+          dEl.readingPassage.textContent = q.readingText.trim();
+        } else {
+          dEl.readingStage.classList.remove("visible");
+          dEl.readingTitle.textContent = "";
+          dEl.readingPassage.textContent = "";
+        }
         dEl.prompt.textContent = q.prompt;
         if (q.subprompt) {
           dEl.subprompt.style.display = "block";
@@ -11974,6 +12405,13 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
 
         dEl.explanationText.innerHTML = `<strong>Пояснение:</strong> ${q.explanation}`;
+        if (q.type === "reading" && q.readingTranslation) {
+          dEl.readingTranslation.innerHTML = `<strong>Перевод текста:</strong> ${q.readingTranslation}`;
+          dEl.readingTranslation.classList.add("visible");
+        } else {
+          dEl.readingTranslation.classList.remove("visible");
+          dEl.readingTranslation.innerHTML = "";
+        }
         prepareDailyVocabTools(q, correctAnswerText);
 
         const isLast = dailyState.index >= dailyState.questions.length - 1;
@@ -12163,6 +12601,24 @@ loadDailyLeaderboard(dayKey, saveErr);
       dEl.btnAudioSlow.addEventListener("click", () => {
         const q = dailyState.questions[dailyState.index];
         if (q && q.audioText) speakSpanish(q.audioText, 0.75, dailyAudioUi);
+      });
+      const dailyReadingAudioUi = {
+        stage: dEl.readingStage,
+        playBtn: dEl.btnReadingPlay,
+        slowBtn: dEl.btnReadingSlow,
+        spoiler: dEl.audioSpoiler,
+        summary: dEl.audioSpoilerSummary,
+        text: dEl.audioFallbackText
+      };
+
+      dEl.btnReadingPlay.addEventListener("click", () => {
+        const q = dailyState.questions[dailyState.index];
+        if (q && q.readingText) speakSpanish(q.readingText, 0.96, dailyReadingAudioUi);
+      });
+
+      dEl.btnReadingSlow.addEventListener("click", () => {
+        const q = dailyState.questions[dailyState.index];
+        if (q && q.readingText) speakSpanish(q.readingText, 0.75, dailyReadingAudioUi);
       });
 
       window.openDailyScreen = openDailyScreen;
@@ -13105,4 +13561,535 @@ loadDailyLeaderboard(dayKey, saveErr);
     })();
   </script>
 </body>
+<script>
+/* ==========================================================================
+   MATERIALS & READING TRAINER (TOP 100 WORDS + READING WITH TTS)
+   ========================================================================== */
+(function initMaterialsModule() {
+  var openBtn = document.getElementById("btn-open-materials");
+  var backBtn = document.getElementById("btn-materials-back");
+  var tabButtons = document.querySelectorAll("[data-mattab]");
+  var wordsPanel = document.getElementById("materials-words-panel");
+  var readingPanel = document.getElementById("materials-reading-panel");
+  var searchInput = document.getElementById("top100-search-input");
+  var levelButtons = document.querySelectorAll("[data-wlevel]");
+  var countLabel = document.getElementById("top100-count-label");
+  var wordsListEl = document.getElementById("top100-list");
+  var readingListEl = document.getElementById("reading-texts-list");
+
+  if (!openBtn || !wordsListEl || !readingListEl) return;
+
+  if (typeof screens !== "undefined" && screens) {
+    screens.materials = document.getElementById("screen-materials");
+  }
+
+  var currentMatTab = "words";
+  var currentWordLevel = "all";
+  var currentSearchQuery = "";
+
+  function normalizeWordKey(str) {
+    return (str || "")
+      .toString()
+      .trim()
+      .toLowerCase()
+      .replace(/[¿?¡!.,:;()«»"']/g, "");
+  }
+
+  // Читаем актуальное состояние словаря (включая случай, когда словарь очистили)
+  function isWordInUserVocab(esWord) {
+    var target = normalizeWordKey(esWord);
+    if (!target) return false;
+
+    var candidates = [];
+    if (typeof window.vocabWords !== "undefined" && Array.isArray(window.vocabWords)) {
+      candidates = window.vocabWords;
+    } else if (typeof vocabWords !== "undefined" && Array.isArray(vocabWords)) {
+      candidates = vocabWords;
+    } else if (typeof window.userVocab !== "undefined" && Array.isArray(window.userVocab)) {
+      candidates = window.userVocab;
+    } else if (typeof userVocab !== "undefined" && Array.isArray(userVocab)) {
+      candidates = userVocab;
+    }
+
+    for (var i = 0; i < candidates.length; i++) {
+      var entry = candidates[i];
+      var w = typeof entry === "string" ? entry : (entry && (entry.word || entry.es || entry.term));
+      if (normalizeWordKey(w) === target) return true;
+    }
+
+    // Fallback: проверяем ключи в localStorage, если словарь хранится там
+    try {
+      for (var k = 0; k < localStorage.length; k++) {
+        var key = localStorage.key(k) || "";
+        if (/vocab|dict|словарь|words/i.test(key)) {
+          var raw = localStorage.getItem(key);
+          if (!raw) continue;
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (var j = 0; j < parsed.length; j++) {
+              var item = parsed[j];
+              var itemWord = typeof item === "string" ? item : (item && (item.word || item.es || item.term));
+              if (normalizeWordKey(itemWord) === target) return true;
+            }
+          } else if (parsed && typeof parsed === "object" && parsed[target]) {
+            return true;
+          }
+        }
+      }
+    } catch (e) {}
+
+    return false;
+  }
+
+  function syncWordButtonState(esWord, wordEl, btnEl) {
+    var saved = isWordInUserVocab(esWord);
+    if (wordEl) {
+      wordEl.classList.toggle("in-vocab", saved);
+    }
+    if (btnEl) {
+      btnEl.classList.toggle("in-vocab", saved);
+      btnEl.disabled = saved;
+      btnEl.textContent = saved ? "✓ В словаре" : "+ Словарь";
+    }
+  }
+
+  function playSpanishAudio(text, rate, btnEl) {
+    var cleanText = (text || "").trim();
+    if (!cleanText) return;
+
+    if (typeof speakSpanish === "function") {
+      try {
+        // Пробуем стандартный вызов (text, rate, btnEl)
+        speakSpanish(cleanText, rate, btnEl);
+        return;
+      } catch (e1) {
+        try {
+          speakSpanish(cleanText);
+          return;
+        } catch (e2) {}
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "es-ES";
+      utter.rate = rate || 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function setMaterialsTab(tabName) {
+    currentMatTab = tabName;
+    tabButtons.forEach(function (btn) {
+      btn.classList.toggle("selected", btn.getAttribute("data-mattab") === tabName);
+    });
+    if (wordsPanel) wordsPanel.style.display = tabName === "words" ? "flex" : "none";
+    if (readingPanel) readingPanel.style.display = tabName === "reading" ? "flex" : "none";
+
+    if (tabName === "words") {
+      renderTop100Words();
+    } else {
+      renderReadingTexts();
+    }
+  }
+
+  function addWordToUserDict(esWord, ruMeaning, wordEl, btnEl) {
+    if (typeof saveVocabWord === "function") {
+      saveVocabWord(esWord, ruMeaning || "Из топ-100 слов");
+    }
+    syncWordButtonState(esWord, wordEl, btnEl);
+    // Перерендерим список, чтобы все карточки синхронизировались с текущим состоянием словаря
+    renderTop100Words();
+  }
+
+  function renderTop100Words() {
+    var sourceList = Array.isArray(window.TOP_100_SPANISH_WORDS)
+      ? window.TOP_100_SPANISH_WORDS
+      : (typeof TOP_100_SPANISH_WORDS !== "undefined" ? TOP_100_SPANISH_WORDS : []);
+
+    var q = (currentSearchQuery || "").trim().toLowerCase();
+    var filtered = [];
+
+    for (var i = 0; i < sourceList.length; i++) {
+      var item = sourceList[i];
+      var rank = i + 1;
+      var matchesLevel = currentWordLevel === "all" || item.tier === currentWordLevel;
+      var matchesQuery =
+        !q ||
+        (item.word && item.word.toLowerCase().indexOf(q) !== -1) ||
+        (item.ru && item.ru.toLowerCase().indexOf(q) !== -1) ||
+        (item.ex && item.ex.toLowerCase().indexOf(q) !== -1) ||
+        (item.pos && item.pos.toLowerCase().indexOf(q) !== -1);
+
+      if (matchesLevel && matchesQuery) {
+        filtered.push({ item: item, rank: rank });
+      }
+    }
+
+    if (countLabel) {
+      countLabel.textContent = "Показано: " + filtered.length + " из " + sourceList.length;
+    }
+
+    wordsListEl.innerHTML = "";
+
+    if (filtered.length === 0) {
+      var emptyDiv = document.createElement("div");
+      emptyDiv.className = "seo-text";
+      emptyDiv.textContent = "Ничего не найдено. Попробуй изменить фильтр или поисковый запрос.";
+      wordsListEl.appendChild(emptyDiv);
+      return;
+    }
+
+    filtered.forEach(function (entry) {
+      var w = entry.item;
+      var card = document.createElement("div");
+      card.className = "top100-card";
+
+      var topRow = document.createElement("div");
+      topRow.className = "top100-top";
+
+      var wordWrap = document.createElement("div");
+      wordWrap.className = "top100-word-wrap";
+
+      var rankEl = document.createElement("span");
+      rankEl.className = "top100-rank";
+      rankEl.textContent = "#" + entry.rank;
+
+      var wordEl = document.createElement("span");
+      wordEl.className = "top100-word";
+      wordEl.textContent = w.word;
+
+      var posEl = document.createElement("span");
+      posEl.className = "top100-pos";
+      posEl.textContent = w.pos + " • " + w.tier;
+
+      wordWrap.appendChild(rankEl);
+      wordWrap.appendChild(wordEl);
+      wordWrap.appendChild(posEl);
+
+      var actionsWrap = document.createElement("div");
+      actionsWrap.style.display = "flex";
+      actionsWrap.style.gap = "6px";
+      actionsWrap.style.flexShrink = "0";
+
+      var speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "audio-play-btn";
+      speakBtn.style.padding = "6px 9px";
+      speakBtn.style.fontSize = "12px";
+      speakBtn.textContent = "🔊";
+      speakBtn.title = "Озвучить слово и пример";
+      speakBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playSpanishAudio(w.word + ". " + (w.ex || ""), 0.92, speakBtn);
+      });
+
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "vocab-action-btn";
+      saveBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        addWordToUserDict(w.word, w.ru, wordEl, saveBtn);
+      });
+
+      syncWordButtonState(w.word, wordEl, saveBtn);
+
+      actionsWrap.appendChild(speakBtn);
+      actionsWrap.appendChild(saveBtn);
+
+      topRow.appendChild(wordWrap);
+      topRow.appendChild(actionsWrap);
+
+      var ruEl = document.createElement("div");
+      ruEl.className = "top100-ru";
+      ruEl.textContent = w.ru;
+
+      var exEl = document.createElement("div");
+      exEl.className = "top100-ex";
+      exEl.textContent = w.ex;
+
+      card.appendChild(topRow);
+      card.appendChild(ruEl);
+      card.appendChild(exEl);
+      wordsListEl.appendChild(card);
+    });
+  }
+
+function renderReadingTexts() {
+    var qDb = Array.isArray(window.QUESTIONS_DB)
+      ? window.QUESTIONS_DB
+      : (typeof QUESTIONS_DB !== "undefined" ? QUESTIONS_DB : []);
+
+    var readingItems = qDb.filter(function (q) {
+      return q && q.type === "reading";
+    });
+
+    readingListEl.innerHTML = "";
+    updateReadingNav(readingItems.length);
+
+    if (readingItems.length === 0) {
+      var emptyMsg = document.createElement("div");
+      emptyMsg.className = "seo-text";
+      emptyMsg.textContent = "Тексты для чтения пока не добавлены в QUESTIONS_DB.";
+      readingListEl.appendChild(emptyMsg);
+      return;
+    }
+
+    var item = readingItems[currentReadingIndex];
+
+    var card = document.createElement("div");
+    card.className = "reading-card";
+
+    var head = document.createElement("div");
+    head.className = "reading-card-head";
+
+    var title = document.createElement("div");
+    title.className = "reading-card-title";
+    title.textContent = item.readingTitle || "Texto en español";
+
+    var badge = document.createElement("span");
+    badge.className = "vocab-level-badge";
+    badge.textContent = item.typeLabel || "Чтение";
+
+    head.appendChild(title);
+    head.appendChild(badge);
+
+    var spoilerBtn = document.createElement("button");
+    spoilerBtn.type = "button";
+    spoilerBtn.className = "reading-spoiler-toggle";
+    spoilerBtn.textContent = "👁 Показать текст";
+
+    var spoilerBody = document.createElement("div");
+    spoilerBody.className = "reading-spoiler-body";
+
+    spoilerBtn.addEventListener("click", function () {
+      var isOpen = spoilerBody.classList.toggle("open");
+      spoilerBtn.textContent = isOpen ? "🙈 Скрыть текст" : "👁 Показать текст";
+    });
+
+    var passage = document.createElement("div");
+    passage.className = "reading-passage";
+    var fullText = item.readingText || "";
+
+    var tokens = fullText.split(/(\s+)/);
+    var wordChips = [];
+
+    tokens.forEach(function (tok) {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) {
+        passage.appendChild(document.createTextNode(tok));
+        return;
+      }
+
+      var cleanWord = normalizeWordKey(tok);
+      if (!cleanWord) {
+        passage.appendChild(document.createTextNode(tok));
+        return;
+      }
+
+      var chip = document.createElement("span");
+      chip.className = "reading-word-chip";
+      chip.textContent = tok;
+      chip.title = "Нажми, чтобы озвучить и добавить «" + cleanWord + "» в словарь";
+
+      function refreshChip() {
+        chip.classList.toggle("in-vocab", isWordInUserVocab(cleanWord));
+      }
+      refreshChip();
+      wordChips.push(refreshChip);
+
+      chip.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        playSpanishAudio(cleanWord, 0.9, chip);
+        if (typeof saveVocabWord === "function") {
+          saveVocabWord(cleanWord, "Из текста: " + (item.readingTitle || "Чтение"));
+        }
+        wordChips.forEach(function (fn) {
+          fn();
+        });
+        renderTop100Words();
+      });
+
+      passage.appendChild(chip);
+    });
+
+    var ttsRow = document.createElement("div");
+    ttsRow.className = "reading-tts-row";
+
+    var playNormalBtn = document.createElement("button");
+    playNormalBtn.type = "button";
+    playNormalBtn.className = "audio-play-btn";
+    playNormalBtn.textContent = "🔊 Слушать текст";
+    playNormalBtn.addEventListener("click", function () {
+      playSpanishAudio(fullText, 0.96, playNormalBtn);
+    });
+
+    var playSlowBtn = document.createElement("button");
+    playSlowBtn.type = "button";
+    playSlowBtn.className = "audio-slow-btn";
+    playSlowBtn.textContent = "🐢 Медленно (0.75x)";
+    playSlowBtn.addEventListener("click", function () {
+      playSpanishAudio(fullText, 0.75, playSlowBtn);
+    });
+
+    ttsRow.appendChild(playNormalBtn);
+    ttsRow.appendChild(playSlowBtn);
+
+    spoilerBody.appendChild(passage);
+    spoilerBody.appendChild(ttsRow);
+
+    card.appendChild(head);
+    card.appendChild(spoilerBtn);
+    card.appendChild(spoilerBody);
+
+    if (item.prompt && Array.isArray(item.options)) {
+      var quizBox = document.createElement("div");
+      quizBox.className = "reading-quiz-box";
+
+      var qText = document.createElement("div");
+      qText.className = "reading-quiz-q";
+      qText.textContent = "❓ " + item.prompt;
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "reading-quiz-opts";
+
+      var translationEl = document.createElement("div");
+  translationEl.className = "reading-explain";
+  if (item.readingTranslation) {
+    translationEl.innerHTML = "<strong>Перевод текста:</strong><br>" + item.readingTranslation;
+    if (typeof tokenizeSpanishWordsIntoElement === "function") {
+      tokenizeSpanishWordsIntoElement(translationEl);
+    }
+  }
+
+  var explainEl = document.createElement("div");
+  explainEl.className = "reading-explain";
+  explainEl.textContent = item.explanation || "";
+
+ var shuffledReadingOpts = item.options.map(function (optLabel, origIdx) {
+    return { text: optLabel, isCorrect: origIdx === item.correct };
+  });
+  for (var sIdx = shuffledReadingOpts.length - 1; sIdx > 0; sIdx--) {
+    var rIdx = Math.floor(Math.random() * (sIdx + 1));
+    var tmpOpt = shuffledReadingOpts[sIdx];
+    shuffledReadingOpts[sIdx] = shuffledReadingOpts[rIdx];
+    shuffledReadingOpts[rIdx] = tmpOpt;
+  }
+
+  var optButtons = [];
+  shuffledReadingOpts.forEach(function (optObj, idx) {
+    var optBtn = document.createElement("button");
+    optBtn.type = "button";
+    optBtn.className = "reading-opt-btn";
+    optBtn.textContent = optObj.text;
+    optBtn.addEventListener("click", function () {
+      optButtons.forEach(function (b, bIdx) {
+        b.disabled = true;
+        if (shuffledReadingOpts[bIdx].isCorrect) {
+          b.classList.add("correct");
+        } else if (bIdx === idx && !optObj.isCorrect) {
+          b.classList.add("wrong");
+        }
+      });
+      explainEl.classList.add("visible");
+      if (item.readingTranslation) {
+        translationEl.classList.add("visible");
+      }
+    });
+    optButtons.push(optBtn);
+    optsWrap.appendChild(optBtn);
+  });
+
+  quizBox.appendChild(qText);
+  quizBox.appendChild(optsWrap);
+  quizBox.appendChild(explainEl);
+  if (item.readingTranslation) {
+    quizBox.appendChild(translationEl);
+  }
+  card.appendChild(quizBox);
+    }
+
+    readingListEl.appendChild(card);
+  }
+  var currentReadingIndex = 0;
+
+  function updateReadingNav(total) {
+    var prevBtn = document.getElementById("btn-reading-prev");
+    var nextBtn = document.getElementById("btn-reading-next");
+    var counterEl = document.getElementById("reading-counter-pill");
+
+    if (total <= 0) {
+      if (counterEl) counterEl.textContent = "0 / 0";
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+
+    if (currentReadingIndex < 0) currentReadingIndex = 0;
+    if (currentReadingIndex >= total) currentReadingIndex = total - 1;
+
+    if (counterEl) {
+      counterEl.textContent = (currentReadingIndex + 1) + " / " + total;
+    }
+    if (prevBtn) prevBtn.disabled = currentReadingIndex <= 0;
+    if (nextBtn) nextBtn.disabled = currentReadingIndex >= total - 1;
+  }
+
+  var prevReadingBtn = document.getElementById("btn-reading-prev");
+  var nextReadingBtn = document.getElementById("btn-reading-next");
+
+  if (prevReadingBtn) {
+    prevReadingBtn.addEventListener("click", function () {
+      currentReadingIndex -= 1;
+      renderReadingTexts();
+    });
+  }
+
+  if (nextReadingBtn) {
+    nextReadingBtn.addEventListener("click", function () {
+      currentReadingIndex += 1;
+      renderReadingTexts();
+    });
+  }
+
+  openBtn.addEventListener("click", function () {
+    if (typeof switchScreen === "function") {
+      switchScreen("materials");
+    }
+    setMaterialsTab(currentMatTab);
+  });
+
+  if (backBtn) {
+    backBtn.addEventListener("click", function () {
+      if (typeof switchScreen === "function") {
+        switchScreen("lobby");
+      }
+    });
+  }
+
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setMaterialsTab(btn.getAttribute("data-mattab"));
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      currentSearchQuery = searchInput.value || "";
+      renderTop100Words();
+    });
+  }
+
+  levelButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentWordLevel = btn.getAttribute("data-wlevel") || "all";
+      levelButtons.forEach(function (b) {
+        b.classList.toggle("selected", b === btn);
+      });
+      renderTop100Words();
+    });
+  });
+})();
+</script>
 </html>

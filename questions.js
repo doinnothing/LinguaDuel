@@ -15874,7 +15874,1053 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     words: ["españolas", "A", "gustan", "mi", "las", "amigo", "películas", "le", "gusta"],
     answer: ["A", "mi", "amigo", "le", "gustan", "las", "películas", "españolas"],
     explanation: "«A mi amigo le gustan las películas españolas» — с существительным во мн. ч. («películas») используется «gustan»."
+  },
+/* ==========================================================================
+     НОВЫЙ ТИП: READING (ТЕКСТЫ ДЛЯ ЧТЕНИЯ И АУДИРОВАНИЯ С TTS)
+     Вставь эти объекты внутрь массива QUESTIONS_DB (перед закрывающей "];")
+     ========================================================================== */
+  {
+    id: "read_a0_1",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Знакомство",
+    readingTitle: "Hola, soy Lucía",
+    readingText: "Hola, me llamo Lucía. Vivo en Madrid y tengo veinte años. Me gusta mucho el café con leche por la mañana. Tengo un gato pequeño que se llama Sol.",
+    readingTranslation: "Привет, меня зовут Лусия. Я живу в Мадриде, и мне двадцать лет. Мне очень нравится кофе с молоком по утрам. У меня есть маленький кот, которого зовут Соль.",
+    prompt: "Где живёт Lucía и как зовут её кота?",
+    options: [
+      "В Мадриде, кота зовут Sol",
+      "В Барселоне, кота зовут Luna",
+      "В Мадриде, кота зовут Leo",
+      "В Севилье, кота зовут Pan"
+    ],
+    correct: 0,
+    explanation: "В тексте сказано: «Vivo en Madrid» (Я живу в Мадриде) и «un gato pequeño que se llama Sol» (маленький кот по имени Соль)."
+  },
+  {
+    id: "read_a1_1",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • В городе",
+    readingTitle: "Un día en el centro",
+    readingText: "Hoy hace buen tiempo y hay sol. Camino por el centro con mi amigo Pablo. Queremos comprar pan fresco y después ir a un café cerca de la estación. La cuenta no es cara.",
+    readingTranslation: "Сегодня хорошая погода и светит солнце. Я гуляю по центру с моим другом Пабло. Мы хотим купить свежий хлеб, а потом зайти в кафе рядом со станцией. Счёт недорогой.",
+    prompt: "Что хотят купить друзья сначала?",
+    options: [
+      "Свежий хлеб (pan fresco)",
+      "Книгу и тетрадь",
+      "Билет на поезд",
+      "Холодное молоко"
+    ],
+    correct: 0,
+    explanation: "«Queremos comprar pan fresco» означает «Мы хотим купить свежий хлеб»."
+  },
+  {
+    id: "read_b1_1",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Планы",
+    readingTitle: "Cambios de planes",
+    readingText: "Ayer teníamos pensado salir al campo, pero empezó a llover por la tarde. Por eso decidimos quedarnos en casa, preparar una cena sencilla y ver una película española. Al final fue un plan estupendo.",
+    readingTranslation: "Вчера мы планировали поехать за город, но во второй половине дня пошёл дождь. Поэтому мы решили остаться дома, приготовить простой ужин и посмотреть испанский фильм. В итоге получился отличный план.",
+    prompt: "Почему герои остались дома?",
+    options: [
+      "Днём пошёл дождь",
+      "Сломалась машина",
+      "Отменили фильм в кино",
+      "Было слишком жарко"
+    ],
+    correct: 0,
+    explanation: "«Empezó a llover por la tarde» — «Днём начал идти дождь», поэтому планы изменились («decidimos quedarnos en casa»)."
+  },
+  {
+    id: "read_yucatan_a1",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Мексика, Юкатан",
+    readingTitle: "Chichén Itzá y los cenotes de Yucatán",
+    readingText: "En la península de Yucatán, en México, visitamos Chichén Itzá muy temprano para evitar el calor fuerte. La pirámide de Kukulcán es enorme y impresiona desde el primer momento. Después caminamos por senderos verdes y nos bañamos en un cenote de agua clara y fresca. Al final comimos tacos de cochinita pibil en un restaurante pequeño cerca de la carretera.",
+    readingTranslation: "На полуострове Юкатан в Мексике мы посетили Чичен-Ицу очень рано, чтобы избежать сильной жары. Пирамида Кукулькана огромная и впечатляет с первой секунды. Затем мы прошлись по зелёным тропинкам и искупались в сеноте с чистой и прохладной водой. Под конец мы поели такос с кочинитой пибиль в небольшом ресторанчике у дороги.",
+    prompt: "Что сделали путешественники после посещения Chichén Itzá?",
+    options: [
+      "Искупались в сеноте с прохладной водой и поели кочиниту пибиль",
+      "Поехали на поезде в горы Анд",
+      "Купили билеты на ночной концерт на площади",
+      "Остались в отеле из-за сильного дождя"
+    ],
+    correct: 0,
+    explanation: "В тексте говорится: «nos bañamos en un cenote de agua clara y fresca» и «comimos tacos de cochinita pibil»."
+  },
+  {
+    id: "read_cdmx_a1",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Мексика",
+    readingTitle: "Un paseo por el Bosque de Chapultepec",
+    readingText: "El domingo por la mañana fuimos al Bosque de Chapultepec en Ciudad de México. Mucha gente corre por los caminos o descansa bajo los árboles grandes. Entramos al castillo que está en lo alto de la colina y vimos una vista increíble de la ciudad. Antes de volver a casa tomamos un jugo de naranja natural en un puesto del parque.",
+    readingTranslation: "В воскресенье утром мы отправились в парк Чапультепек в Мехико. Многие люди бегают по дорожкам или отдыхают под большими деревьями. Мы зашли в замок на вершине холма и увидели потрясающий вид на город. Перед возвращением домой мы выпили натуральный апельсиновый сок в киоске в парке.",
+    prompt: "Откуда открывался отличный вид на город?",
+    options: [
+      "С холма у замка в парке Чапультепек",
+      "Из окна скоростного поезда",
+      "С берега океана",
+      "Из подземного метро"
+    ],
+    correct: 0,
+    explanation: "«Entramos al castillo que está en lo alto de la colina y vimos una vista increíble de la ciudad»."
+  },
+  {
+    id: "read_peru_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Перу",
+    readingTitle: "Camino hacia Machu Picchu",
+    readingText: "Salimos de Cusco antes del amanecer porque el viaje hasta Aguas Calientes toma varias horas entre montañas y valles. Cuando llegamos a Machu Picchu, la neblina todavía cubría las terrazas de piedra, pero poco a poco salió el sol. El guía nos explicó cómo construían los muros sin usar cemento y por qué este lugar es tan especial para la historia del Perú.",
+    readingTranslation: "Мы выехали из Куско до рассвета, потому что дорога до Агуас-Кальентес занимает несколько часов среди гор и долин. Когда мы добрались до Мачу-Пикчу, туман всё ещё закрывал каменные террасы, но постепенно вышло солнце. Гид объяснил нам, как строили стены без использования цемента и почему это место так важно для истории Перу.",
+    prompt: "Что произошло, когда путешественники пришли в Мачу-Пикчу?",
+    options: [
+      "Сначала был туман над террасами, а затем выглянуло солнце",
+      "Начался сильный снегопад и закрыли вход",
+      "Уже стемнело и все музеи закрылись",
+      "Они сразу уехали обратно в Куско"
+    ],
+    correct: 0,
+    explanation: "«La neblina todavía cubría las terrazas de piedra, pero poco a poco salió el sol»."
+  },
+  {
+    id: "read_spain_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания",
+    readingTitle: "La Alhambra de Granada al atardecer",
+    readingText: "Pasamos dos días en Granada y reservamos la entrada a la Alhambra con antelación. Pasear por los patios con fuentes y ver los detalles de la arquitectura nos pareció inolvidable. Cuando empezó el atardecer, la luz dorada iluminó las torres y las montañas de Sierra Nevada al fondo. Bajamos caminando hacia el barrio del Albaicín para cenar tranquilos.",
+    readingTranslation: "Мы провели два дня в Гранаде и заранее забронировали билеты в Альгамбру. Прогулка по дворикам с фонтанами и осмотр архитектурных деталей показались нам незабываемыми. Когда начался закат, золотистый свет озарил башни и горы Сьерра-Невада на заднем плане. Мы спустились пешком в район Альбайсин, чтобы спокойно поужинать.",
+    prompt: "Куда герои отправились после заката у Альгамбры?",
+    options: [
+      "Пешком в район Альбайсин поужинать",
+      "В аэропорт на утренний рейс",
+      "На пляж купаться ночью",
+      "В торговый центр за одеждой"
+    ],
+    correct: 0,
+    explanation: "«Bajamos caminando hacia el barrio del Albaicín para cenar tranquilos»."
+  },
+  {
+    id: "read_argentina_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Аргентина",
+    readingTitle: "El ruido del agua en las cataratas del Iguazú",
+    readingText: "En las cataratas del Iguazú, entre Argentina y Brasil, el sonido del agua se escucha desde lejos. Caminamos por las pasarelas sobre el río hasta llegar cerca de la Garganta del Diablo, donde cae una cantidad inmensa de agua. Llevábamos impermeables ligeros porque la bruma mojaba toda la ropa en segundos. Fue una de las excursiones más emocionantes de todo el viaje.",
+    readingTranslation: "На водопадах Игуасу, между Аргентиной и Бразилией, шум воды слышен издалека. Мы шли по мосткам над рекой, пока не подошли к «Глотке Дьявола», где обрушивается огромное количество воды. Мы взяли с собой лёгкие дождевики, потому что водяная пыль за секунды намочила бы всю одежду. Это была одна из самых захватывающих экскурсий за всю поездку.",
+    prompt: "Зачем путешественникам пригодились лёгкие дождевики?",
+    options: [
+      "Водяная пыль мгновенно намочила бы одежду",
+      "Начался долгий тропический ливень",
+      "В лесу было очень холодно",
+      "Они хотели поплавать под водопадом"
+    ],
+    correct: 0,
+    explanation: "«Llevábamos impermeables ligeros porque la bruma mojaba toda la ropa en segundos»."
+  },
+  {
+    id: "read_chile_ladas_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Чили, факты",
+    readingTitle: "Ladas y arquitectura con aire soviético en Chile",
+    readingText: "En varias calles de Chile todavía se ven autos Lada antiguos circulando junto a coches modernos, y los mecánicos locales conocen bien cómo repararlos. Además, algunos barrios y edificios residenciales recuerdan a la arquitectura soviética por sus bloques de hormigón y plazas amplias. Para muchos viajeros, ver este cruce inesperado de culturas en el extremo sur del mundo resulta fascinante.",
+    readingTranslation: "На некоторых улицах Чили до сих пор встречаются старые автомобили «Лада» рядом с современными машинами, и местные механики отлично знают, как их чинить. Кроме того, отдельные районы и жилые дома напоминают советскую архитектуру своими бетонными блоками и просторными площадями. Для многих путешественников увидеть это неожиданное пересечение культур на самом юге мира кажется увлекательным.",
+    prompt: "Что удивляет путешественников в уличном облике некоторых районов Чили?",
+    options: [
+      "Старые «лады» и здания с бетонными блоками, напоминающие советскую архитектуру",
+      "Отсутствие любых автомобилей и только конные повозки",
+      "Сплошные небоскрёбы из стекла в каждом маленьком посёлке",
+      "Тропические пальмы прямо на заснеженных вершинах"
+    ],
+    correct: 0,
+    explanation: "В тексте упоминаются старые машины Lada («autos Lada antiguos») и здания из бетонных блоков («bloques de hormigón»), напоминающие советскую архитектуру."
+  },
+  {
+    id: "read_chile_contrast_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Чили, природа",
+    readingTitle: "Del desierto seco al sur verde y nevado",
+    readingText: "Chile es un país largo y estrecho con contrastes enormes de norte a sur. En el norte se extiende el desierto de Atacama, donde el aire es muy seco y el cielo suele estar despejado. En cambio, al avanzar hacia el sur aparecen bosques verdes, lagos fríos y montañas con cumbres nevadas. Pasar de un paisaje casi lunar a un entorno húmedo y boscoso en un mismo viaje deja sin palabras.",
+    readingTranslation: "Чили — это длинная и узкая страна с огромными контрастами с севера на юг. На севере раскинулась пустыня Атакама, где воздух очень сухой, а небо обычно ясное. Зато при движении на юг появляются зелёные леса, холодные озёра и горы со снежными вершинами. Переход от почти лунного пейзажа к влажной лесной природе в рамках одной поездки поражает.",
+    prompt: "В чём главный природный контраст Чили, описанный в тексте?",
+    options: [
+      "Сухой север с пустыней Атакама и зелёный юг с лесами, озёрами и снежными вершинами",
+      "Вечная зима на севере и жаркие джунгли на самом юге",
+      "Вся страна состоит только из песчаных пляжей без гор",
+      "На севере много дождей, а на юге нет ни одного дерева"
+    ],
+    correct: 0,
+    explanation: "Текст противопоставляет сухой север с пустыней Атакама («desierto de Atacama», «aire es muy seco») и зелёный юг с лесами и снежными вершинами («bosques verdes», «cumbres nevadas»)."
+  },
+  {
+    id: "read_colombia_cartagena_a1",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Колумбия",
+    readingTitle: "Colores y balcones en Cartagena de Indias",
+    readingText: "Cartagena de Indias está en la costa caribeña de Colombia y es famosa por su centro histórico amurallado. Las casas tienen fachadas amarillas, rojas y azules con balcones llenos de flores. Por la tarde sopla una brisa suave del mar y la música suena cerca de las plazas. Caminar sin prisa por sus calles empedradas es la mejor forma de conocer la ciudad.",
+    readingTranslation: "Картахена-де-Индиас находится на карибском побережье Колумбии и славится своим историческим центром за крепостными стенами. У домов жёлтые, красные и синие фасады с балконами, полными цветов. Днём и к вечеру дует мягкий морской бриз, а рядом с площадями звучит музыка. Неспешная прогулка по мощёным улочкам — лучший способ узнать город.",
+    prompt: "Чем знаменит исторический центр Картахены-де-Индиас?",
+    options: [
+      "Крепостными стенами, разноцветными фасадами и балконами в цветах",
+      "Горнолыжными трассами и ледяными пещерами",
+      "Подземным метро и пустынными дюнами",
+      "Старинными замками посреди снежных степей"
+    ],
+    correct: 0,
+    explanation: "«Centro histórico amurallado» и «fachadas amarillas, rojas y azules con balcones llenos de flores»."
+  },
+  {
+    id: "read_bolivia_uyuni_a2",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Боливия",
+    readingTitle: "El espejo blanco del salar de Uyuni",
+    readingText: "En el altiplano de Bolivia se encuentra el salar de Uyuni, el desierto de sal más grande del mundo. Durante la época seca el suelo forma figuras geométricas blancas bajo un sol brillante. Cuando cae un poco de lluvia, una capa fina de agua convierte la superficie en un espejo gigante. Allí el cielo y la tierra parecen unirse en el horizonte.",
+    readingTranslation: "На высокогорном плато Боливии находится солончак Уюни — крупнейшая соляная пустыня в мире. В сухой сезон земля образует белые геометрические узоры под ярким солнцем. Когда выпадает немного дождя, тонкий слой воды превращает поверхность в гигантское зеркало. Там небо и земля словно сливаются на горизонте.",
+    prompt: "Когда поверхность солончака Уюни превращается в гигантское зеркало?",
+    options: [
+      "Когда после небольшого дождя на соли остаётся тонкий слой воды",
+      "Только глубокой ночью при полном отсутствии света",
+      "Когда поверхность покрывают густые тропические леса",
+      "Во время сильного ветра, который сдувает всю соль"
+    ],
+    correct: 0,
+    explanation: "«Cuando cae un poco de lluvia, una capa fina de agua convierte la superficie en un espejo gigante»."
+  },
+  {
+    id: "read_spain_basque_b1",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания, язык и кухня",
+    readingTitle: "El euskera y los pintxos en el norte de España",
+    readingText: "En el País Vasco, al norte de España, se habla euskera, un idioma distinto del español cuyo origen intriga a muchos lingüistas. Además, la cultura gastronómica es muy importante en la vida diaria: en las barras se sirven pintxos, pequeñas porciones de comida sobre pan. Compartir un par de pintxos con amigos mientras se charla es una costumbre muy arraigada.",
+    readingTranslation: "В Стране Басков, на севере Испании, говорят на эускера — языке, отличном от испанского, происхождение которого интригует многих лингвистов. Кроме того, гастрономическая культура играет важную роль в повседневной жизни: за барными стойками подают пинчос — небольшие порции еды на кусочке хлеба. Поделиться парой пинчос с друзьями за беседой — очень укоренившаяся традиция.",
+    prompt: "Что говорится в тексте про язык euskera и традицию pintxos?",
+    options: [
+      "Euskera отличается от испанского, а pintxos — небольшие закуски в барах",
+      "Euskera — это диалект французского, а pintxos — только сладкие напитки",
+      "В Стране Басков не говорят по-испански и не ходят в бары",
+      "Pintxos едят только на больших официальных банкетах"
+    ],
+    correct: 0,
+    explanation: "В тексте сказано, что «euskera» — язык, отличный от испанского («un idioma distinto del español»), а «pintxos» — небольшие порции еды на хлебе в барах."
+  },
+  /* ==========================================================================
+     ЕЩЁ 10 ТЕКСТОВ: 5 ПРОСТЫХ (A0–A1) И 5 ОСНОВНЫХ (A2–B1)
+     Вставь внутрь массива QUESTIONS_DB (перед закрывающей "];")
+     ========================================================================== */
+
+  /* --- БЛОК 1: 5 ПРОСТЫХ ТЕКСТОВ (A0–A1) — ЖИВОТНЫЕ, ГЕОГРАФИЯ, ФАКТЫ --- */
+  {
+    id: "read_a0_llama_1",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • Животные Анд",
+    readingTitle: "La llama en los Andes",
+    readingText: "La llama vive en los Andes. Es un animal tranquilo y fuerte. Tiene cuello largo y lana suave. Camina bien por las montañas.",
+    readingTranslation: "Лама живёт в Андах. Это спокойное и сильное животное. У неё длинная шея и мягкая шерсть. Она хорошо ходит по горам.",
+    prompt: "Какая лама по тексту?",
+    options: [
+      "Спокойная и сильная, с длинной шеей",
+      "Маленькая и живёт только в море",
+      "Очень быстрая и живёт в пустыне без гор",
+      "Спит весь день на деревьях"
+    ],
+    correct: 0,
+    explanation: "В тексте сказано: «Es un animal tranquilo y fuerte. Tiene cuello largo»."
+  },
+  {
+    id: "read_a0_pinguino_2",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • Животные и юг",
+    readingTitle: "Pingüinos en el sur",
+    readingText: "El pingüino tiene alas, pero no vuela. Nada muy rápido en el agua fría. En el sur de Chile y Argentina viven pingüinos.",
+    readingTranslation: "У пингвина есть крылья, но он не летает. Он очень быстро плавает в холодной воде. На юге Чили и Аргентины живут пингвины.",
+    prompt: "Что умеет делать пингвин по тексту?",
+    options: [
+      "Быстро плавать в холодной воде",
+      "Высоко летать над облаками",
+      "Жить в жаркой пустыне",
+      "Лазать по высоким деревьям"
+    ],
+    correct: 0,
+    explanation: "Фраза «Nada muy rápido en el agua fría» означает «Он очень быстро плавает в холодной воде»."
+  },
+  {
+    id: "read_a0_ecuador_3",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • География",
+    readingTitle: "La línea del ecuador",
+    readingText: "Ecuador es un país pequeño en América del Sur. El nombre viene de la línea del ecuador. Allí el sol brilla casi todo el año.",
+    readingTranslation: "Эквадор — небольшая страна в Южной Америке. Название происходит от экваториальной линии. Там солнце светит почти круглый год.",
+    prompt: "Откуда происходит название страны Ecuador?",
+    options: [
+      "От линии экватора",
+      "От названия большого озера",
+      "От слова «снег»",
+      "От имени короля"
+    ],
+    correct: 0,
+    explanation: "В тексте написано: «El nombre viene de la línea del ecuador»."
+  },
+  {
+    id: "read_a1_tortuga_4",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • Животные",
+    readingTitle: "Tortugas grandes y lentas",
+    readingText: "En las islas Galápagos hay tortugas gigantes. Son muy lentas, pero viven muchos años. Comen plantas y descansan al sol.",
+    readingTranslation: "На Галапагосских островах есть гигантские черепахи. Они очень медленные, но живут много лет. Они едят растения и отдыхают на солнце.",
+    prompt: "Чем питаются эти черепахи и какие они?",
+    options: [
+      "Едят растения, очень медленные и живут много лет",
+      "Едят только рыбу и плавают очень быстро",
+      "Живут в городе и спят зимой под снегом",
+      "Живут только один год и летают"
+    ],
+    correct: 0,
+    explanation: "В тексте сказано: «Son muy lentas, pero viven muchos años. Comen plantas»."
+  },
+  {
+    id: "read_a1_cuba_5",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • Факты и транспорт",
+    readingTitle: "Coches clásicos en La Habana",
+    readingText: "Cuba es una isla en el mar Caribe. En las calles de La Habana hay muchos coches antiguos de colores. La gente los cuida mucho.",
+    readingTranslation: "Куба — это остров в Карибском море. На улицах Гаваны много разноцветных старинных машин. Люди очень бережно за ними следят.",
+    prompt: "Что можно часто увидеть на улицах Гаваны?",
+    options: [
+      "Много разноцветных старинных машин",
+      "Только трамваи и поезда",
+      "Огромные снежные сугробы",
+      "Пустые улицы без домов"
+    ],
+    correct: 0,
+    explanation: "Фраза «hay muchos coches antiguos de colores» — «много разноцветных старинных машин»."
+  },
+
+  /* --- БЛОК 2: 5 ОСНОВНЫХ ТЕКСТОВ (A2–B1) — ФАКТЫ И ГЕОГРАФИЯ --- */
+  {
+    id: "read_b1_patagonia_6",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Южная Америка",
+    readingTitle: "El viento y los glaciares de la Patagonia",
+    readingText: "La Patagonia ocupa el sur de Chile y Argentina y es famosa por sus paisajes extremos. Allí sopla un viento fuerte que a veces dificulta caminar en línea recta. Sin embargo, los glaciares azulados y las lagunas rodeadas de picos nevados atraen a montañeros de todo el mundo.",
+    readingTranslation: "Патагония занимает юг Чили и Аргентины и славится своими суровыми пейзажами. Там дует сильный ветер, который порой мешает идти прямо. Тем не менее ледники с голубоватым оттенком и лагуны в окружении снежных пиков привлекают альпинистов со всего мира.",
+    prompt: "Какая особенность погоды в Патагонии упомянута в тексте?",
+    options: [
+      "Сильный ветер, который иногда мешает идти прямо",
+      "Постоянная тропическая жара без ветра",
+      "Полное отсутствие снега круглый год",
+      "Короткие дожди только по ночам"
+    ],
+    correct: 0,
+    explanation: "В тексте говорится: «sopla un viento fuerte que a veces dificulta caminar en línea recta»."
+  },
+  {
+    id: "read_b1_canary_7",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания, вулканы",
+    readingTitle: "Volcanes y microclimas en las Islas Canarias",
+    readingText: "Las Islas Canarias tienen origen volcánico y están frente a la costa noroeste de África, aunque pertenecen a España. En una misma isla puede haber niebla en la montaña, playas soleadas en la costa y campos de lava oscura. Por eso muchos visitantes dicen que parecen varios destinos en uno.",
+    readingTranslation: "Канарские острова имеют вулканическое происхождение и находятся у северо-западного побережья Африки, хотя относятся к Испании. На одном и том же острове могут быть туман в горах, солнечные пляжи на побережье и поля тёмной лавы. Поэтому многие путешественники говорят, что они словно объединяют сразу несколько разных мест.",
+    prompt: "Почему путешественникам кажется, что на одном острове сочетаются разные места?",
+    options: [
+      "На небольшом расстоянии встречаются туман в горах, солнечные пляжи и лавовые поля",
+      "Острова каждый месяц меняют своё положение в океане",
+      "Там нет ни гор, ни пляжей, только пустыня",
+      "На всех островах круглый год идёт снег"
+    ],
+    correct: 0,
+    explanation: "«En una misma isla puede haber niebla en la montaña, playas soleadas en la costa y campos de lava oscura»."
+  },
+  {
+    id: "read_b1_condor_8",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Фауна Анд",
+    readingTitle: "El vuelo del cóndor andino",
+    readingText: "El cóndor de los Andes es una de las aves voladoras más grandes del planeta y un símbolo en varios países andinos. En lugar de batir las alas sin parar, aprovecha las corrientes de aire cálido que suben por las laderas. Así logra planear durante horas sin apenas gastar energía.",
+    readingTranslation: "Андский кондор — одна из крупнейших летающих птиц на планете и символ нескольких андских стран. Вместо того чтобы непрерывно махать крыльями, он использует потоки тёплого воздуха, поднимающиеся по склонам. Так ему удаётся парить часами, почти не тратя сил.",
+    prompt: "Как кондору удаётся долго держаться в воздухе, почти не тратя энергию?",
+    options: [
+      "Он парит, используя восходящие потоки тёплого воздуха",
+      "Он очень быстро машет крыльями каждую секунду",
+      "Он летает только над поверхностью моря",
+      "Он отдыхает на ветках каждые пять минут"
+    ],
+    correct: 0,
+    explanation: "«Aprovecha las corrientes de aire cálido que suben por las laderas» и «logra planear durante horas sin apenas gastar energía»."
+  },
+  {
+    id: "read_b1_siesta_9",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Культура и ритм дня",
+    readingTitle: "Horarios y vida en la calle en España",
+    readingText: "En España los horarios de comida y de actividad social suelen ser más tardíos que en otros países europeos. A mediodía hace mucho calor en verano, por lo que mucha gente prefiere salir a pasear o reunirse al caer la tarde. Las plazas y terrazas se llenan entonces de familias y amigos conversando.",
+    readingTranslation: "В Испании время приёмов пищи и вечерней активности обычно сдвинуто на более поздние часы, чем в других европейских странах. В полдень летом бывает очень жарко, поэтому многие предпочитают выходить на прогулку или встречаться ближе к вечеру. Площади и уличные столики тогда наполняются семьями и друзьями за беседой.",
+    prompt: "Когда обычно оживляются улицы, площади и террасы по тексту?",
+    options: [
+      "Ближе к вечеру, когда спадает дневная жара",
+      "Ранним утром до восхода солнца",
+      "Только в дождливые дни зимой",
+      "В самый пик полуденной жары"
+    ],
+    correct: 0,
+    explanation: "«Mucha gente prefiere salir a pasear o reunirse al caer la tarde. Las plazas y terrazas se llenan entonces...»."
+  },
+  {
+    id: "read_b1_amazon_10",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Реки и тропики",
+    readingTitle: "Los ríos de la cuenca amazónica",
+    readingText: "La cuenca del Amazonas abarca partes de varios países sudamericanos, entre ellos Perú, Colombia y Bolivia. En muchas zonas donde no hay carreteras, los barcos fluviales funcionan como el transporte principal para personas y mercancías. La selva que rodea los ríos alberga una enorme variedad de plantas, aves e insectos.",
+    readingTranslation: "Бассейн Амазонки охватывает части нескольких южноамериканских стран, в том числе Перу, Колумбию и Боливию. Во многих районах, где нет дорог, речные суда служат главным транспортом для людей и грузов. Сельва вокруг рек служит домом для огромного разнообразия растений, птиц и насекомых.",
+    prompt: "Какую роль играют речные суда во многих районах бассейна Амазонки?",
+    options: [
+      "Служат основным транспортом для людей и грузов там, где нет дорог",
+      "Используются только для ночных гонок",
+      "Заменяют самолёты на дальних перелётах между континентами",
+      "Ходят только один раз в год зимой"
+    ],
+    correct: 0,
+    explanation: "В тексте указано: «donde no hay carreteras, los barcos fluviales funcionan como el transporte principal para personas y mercancías»."
+  },
+  /* ==========================================================================
+     НОВЫЕ МИНИ-ТЕКСТЫ (3 A0 + 3 A1 + 4 A2–B1)
+     ========================================================================== */
+  {
+    id: "read_a0_desayuno_11",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Завтрак",
+    readingTitle: "El desayuno en la cocina",
+    readingText: "Son las ocho de la mañana. Desayuno en la cocina con mi hermana. Tomo un vaso de leche fría y como pan con queso. El desayuno está muy rico.",
+    readingTranslation: "Сейчас восемь утра. Я завтракаю на кухне с моей сестрой. Я пью стакан холодного молока и ем хлеб с сыром. Завтрак очень вкусный.",
+    prompt: "Что герой ест и пьёт на завтрак?",
+    options: [
+      "Горячий чай и яблочный пирог",
+      "Холодное молоко и хлеб с сыром",
+      "Апельсиновый сок и рис с рыбой",
+      "Кофе с сахаром и сладкое печенье"
+    ],
+    correct: 1,
+    explanation: "В тексте сказано: «Tomo un vaso de leche fría y como pan con queso» — холодное молоко и хлеб с сыром."
+  },
+  {
+    id: "read_a0_familia_12",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Семья",
+    readingTitle: "Mi casa y mi perro Toby",
+    readingText: "Vivo en una casa blanca con mi familia. Mi madre trabaja en una escuela y mi padre es médico. Tenemos un perro negro que se llama Toby. Toby duerme mucho en el jardín.",
+    readingTranslation: "Я живу в белом доме со своей семьёй. Моя мама работает в школе, а мой папа — врач. У нас есть чёрная собака, которую зовут Тоби. Тоби много спит в саду.",
+    prompt: "Кем работает папа и где спит собака Toby?",
+    options: [
+      "Папа работает в школе, собака спит на кухне",
+      "Папа повар, собака спит в машине",
+      "Папа врач, собака спит в саду",
+      "Папа учитель, собака гуляет в парке"
+    ],
+    correct: 2,
+    explanation: "«Mi padre es médico» (мой папа — врач) и «Toby duerme mucho en el jardín» (Тоби много спит в саду)."
+  },
+  {
+    id: "read_a0_mercado_13",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Покупки",
+    readingTitle: "Fruta fresca en el mercado",
+    readingText: "Hoy voy al mercado con cinco euros. Quiero comprar cuatro manzanas rojas y dos plátanos amarillos. La fruta está fresca y barata. Pago tres euros y vuelvo a casa feliz.",
+    readingTranslation: "Сегодня я иду на рынок с пятью евро. Я хочу купить четыре красных яблока и два жёлтых банана. Фрукты свежие и недорогие. Я плачу три евро и счастливый возвращаюсь домой.",
+    prompt: "Сколько евро заплатил герой за фрукты?",
+    options: [
+      "Три евро",
+      "Пять евро",
+      "Четыре евро",
+      "Два евро"
+    ],
+    correct: 0,
+    explanation: "Фраза «Pago tres euros» означает «Я плачу три евро» (с собой у него было пять евро)."
+  },
+  {
+    id: "read_a1_metro_14",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Транспорт",
+    readingTitle: "En metro por Madrid",
+    readingText: "En Madrid uso el metro casi todos los días para ir a la universidad. Compro una tarjeta recargable porque es más cómoda que un billete sencillo. El viaje dura unos veinte minutos y casi siempre leo un libro durante el trayecto.",
+    readingTranslation: "В Мадриде я пользуюсь метро почти каждый день, чтобы ездить в университет. Я покупаю пополняемую карту, потому что она удобнее, чем разовый билет. Поездка длится около двадцати минут, и в пути я почти всегда читаю книгу.",
+    prompt: "Почему герой покупает пополняемую карту?",
+    options: [
+      "Потому что разовые билеты не продаются утром",
+      "Потому что по карте можно ездить бесплатно",
+      "Потому что с ней поездка длится пять минут",
+      "Потому что она удобнее, чем разовый билет"
+    ],
+    correct: 3,
+    explanation: "В тексте написано: «porque es más cómoda que un billete sencillo» — «потому что она удобнее разового билета»."
+  },
+  {
+    id: "read_a1_playa_15",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Выходные",
+    readingText: "El sábado fuimos en autobús a una playa tranquila cerca de Valencia. El agua del mar estaba bastante cálida y nadamos durante una hora. Al mediodía comimos paella de mariscos en un chiringuito frente al mar.",
+    readingTranslation: "В субботу мы поехали на автобусе на спокойный пляж недалеко от Валенсии. Морская вода была довольно тёплой, и мы плавали целый час. В полдень мы поели паэлью с морепродуктами в пляжном кафе прямо у моря.",
+    prompt: "На чём герои поехали на пляж и что ели в полдень?",
+    options: [
+      "На поезде, ели тапас с сыром",
+      "На автобусе, ели паэлью с морепродуктами",
+      "На машине, ели фруктовый салат",
+      "На велосипедах, ели холодный суп"
+    ],
+    correct: 1,
+    explanation: "«Fuimos en autobús» (поехали на автобусе) и «comimos paella de mariscos» (ели паэлью с морепродуктами)."
+  },
+  {
+    id: "read_a1_biblioteca_16",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Учёба",
+    readingText: "Cuando necesito concentrarme para estudiar, voy a la biblioteca del barrio. Allí hay mucho silencio y mesas grandes con buena luz. Normalmente llevo mi cuaderno y me quedo hasta las siete de la tarde.",
+    readingTranslation: "Когда мне нужно сосредоточиться на учёбе, я иду в районную библиотеку. Там очень тихо и есть большие столы с хорошим освещением. Обычно я беру с собой тетрадь и остаюсь до семи вечера.",
+    prompt: "До которого часа герой обычно остаётся в библиотеке?",
+    options: [
+      "До пяти часов дня",
+      "До девяти часов утра",
+      "До семи часов вечера",
+      "До полуночи"
+    ],
+    correct: 2,
+    explanation: "«Me quedo hasta las siete de la tarde» переводится как «остаюсь до семи вечера»."
+  },
+  {
+    id: "read_b1_sevilla_17",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания, города",
+    readingTitle: "Bicicletas y azahar en Sevilla",
+    readingText: "En Sevilla es muy común desplazarse en bicicleta gracias a su terreno plano y a la amplia red de carriles bici. En primavera las calles huelen a azahar, la flor blanca de los naranjos que adornan las plazas. Aunque en verano el calor resulta intenso, por las noches la ciudad vuelve a llenarse de vida.",
+    readingTranslation: "В Севилье очень удобно передвигаться на велосипеде благодаря ровному рельефу и широкой сети велодорожек. Весной улицы пахнут асааром — белыми цветками апельсиновых деревьев, которые украшают площади. Хотя летом жара бывает сильной, по вечерам город снова наполняется жизнью.",
+    prompt: "Почему в Севилье удобно ездить на велосипеде?",
+    options: [
+      "Из-за ровного рельефа и развитой сети велодорожек",
+      "Потому что в центре полностью запретили общественный транспорт",
+      "Потому что там круглый год прохладная и дождливая погода",
+      "Из-за бесплатной аренды велосипедов в каждом доме"
+    ],
+    correct: 0,
+    explanation: "В тексте отмечено: «gracias a su terreno plano y a la amplia red de carriles bici»."
+  },
+  {
+    id: "read_b1_mate_18",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Культура",
+    readingTitle: "El ritual de tomar mate",
+    readingText: "Tomar mate es una costumbre diaria muy importante en Argentina y Uruguay. Más que una simple bebida, funciona como un gesto social para compartir tiempo con amigos, familiares o compañeros de trabajo. Se prepara con yerba seca y agua caliente en un recipiente especial y se bebe a través de una bombilla metálica.",
+    readingTranslation: "Пить мате — очень важная повседневная традиция в Аргентине и Уругвае. Это не просто напиток, а социальный ритуал, чтобы провести время с друзьями, семьёй или коллегами. Его заваривают из сухих листьев йербы и горячей воды в специальном сосуде и пьют через металлическую трубочку — бомбилью.",
+    prompt: "Какую роль играет традиция пить мате согласно тексту?",
+    options: [
+      "Это редкий праздничный напиток, который пьют только по воскресеньям",
+      "Его готовят исключительно со льдом и фруктовым сиропом",
+      "Его принято пить строго в одиночестве утром перед работой",
+      "Это повод пообщаться и разделить время с близкими или коллегами"
+    ],
+    correct: 3,
+    explanation: "«Funciona como un gesto social para compartir tiempo con amigos, familiares o compañeros de trabajo»."
+  },
+  {
+    id: "read_b1_galicia_19",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания, регионы",
+    readingTitle: "El clima verde de Galicia",
+    readingText: "A diferencia del sur seco de España, Galicia destaca por sus paisajes verdes, sus rías profundas y un clima mucho más húmedo. Muchas personas caminan durante semanas por distintas rutas hasta llegar a la plaza del Obradoiro, en Santiago de Compostela. La gastronomía local también es famosa, sobre todo por sus pescados y mariscos frescos.",
+    readingTranslation: "В отличие от засушливого юга Испании, Галисия выделяется зелёными пейзажами, глубокими морскими заливами-риас и гораздо более влажным климатом. Многие люди неделями идут по разным маршрутам, чтобы добраться до площади Обрадойро в Сантьяго-де-Компостела. Местная кухня также славится прежде всего свежей рыбой и морепродуктами.",
+    prompt: "Чем Галисия отличается от юга Испании?",
+    options: [
+      "Жаркими пустынями и почти полным отсутствием дождей",
+      "Более влажным климатом, зелёными пейзажами и глубокими заливами",
+      "Тем, что там нет выхода к морю и совсем не едят рыбу",
+      "Отсутствием пеших маршрутов для путешественников"
+    ],
+    correct: 1,
+    explanation: "В тексте говорится: «A diferencia del sur seco... Galicia destaca por sus paisajes verdes, sus rías profundas y un clima mucho más húmedo»."
+  },
+  {
+    id: "read_b1_teatro_20",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • История из жизни",
+    readingTitle: "El paraguas olvidado en el teatro",
+    readingText: "El viernes pasado fui al teatro con Marta y, como había pronóstico de lluvia, llevé mi paraguas nuevo. La obra nos gustó tanto que al salir seguimos comentando las escenas y no me di cuenta de que lo había dejado debajo de la butaca. Por suerte, cuando llamé al día siguiente, el personal del teatro ya lo había guardado en objetos perdidos.",
+    readingTranslation: "В прошлую пятницу я пошёл в театр с Мартой и, поскольку обещали дождь, взял свой новый зонт. Спектакль нам так понравился, что на выходе мы продолжили обсуждать сцены, и я не заметил, что оставил его под креслом. К счастью, когда я позвонил на следующий день, сотрудники театра уже убрали его в бюро находок.",
+    prompt: "Почему герой забыл свой зонт в театре?",
+    options: [
+      "Он подарил его Марте до начала спектакля",
+      "В зале выключили свет и он не нашёл своё место",
+      "Он увлёкся обсуждением спектакля на выходе",
+      "Зонт сломался ещё по дороге в театр"
+    ],
+    correct: 2,
+    explanation: "«Al salir seguimos comentando las escenas y no me di cuenta de que lo había dejado debajo de la butaca»."
+  },
+  /* ==========================================================================
+     ЕЩЁ 15 МИНИ-ТЕКСТОВ ДЛЯ READING (5 A0 + 5 A1 + 5 A2–B1)
+     ========================================================================== */
+  {
+    id: "read_a0_colegio_21",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Школа и цвета",
+    readingTitle: "Mi mochila escolar",
+    readingText: "Tengo una mochila azul para la escuela. Dentro hay un libro rojo, un cuaderno verde y dos lápices amarillos. También llevo una botella de agua pequeña.",
+    readingTranslation: "У меня есть синий рюкзак для школы. Внутри лежат красная книга, зелёная тетрадь и два жёлтых карандаша. Ещё я беру с собой маленькую бутылку воды.",
+    prompt: "Какого цвета рюкзак и тетрадь?",
+    options: [
+      "Красный рюкзак и синяя тетрадь",
+      "Жёлтый рюкзак и красная тетрадь",
+      "Синий рюкзак и зелёная тетрадь",
+      "Зелёный рюкзак и жёлтая тетрадь"
+    ],
+    correct: 2,
+    explanation: "В тексте указано: «una mochila azul» (синий рюкзак) и «un cuaderno verde» (зелёная тетрадь)."
+  },
+  {
+    id: "read_a0_clima_22",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Погода и одежда",
+    readingTitle: "Un domingo frío de enero",
+    readingText: "Hoy es domingo y hace mucho frío en enero. Llevo un abrigo negro y una bufanda caliente. En casa bebemos té con limón y miramos por la ventana.",
+    readingTranslation: "Сегодня воскресенье, и в январе очень холодно. На мне чёрное пальто и тёплый шарф. Дома мы пьём чай с лимоном и смотрим в окно.",
+    prompt: "Что герой надел из-за холодной погоды?",
+    options: [
+      "Белую футболку и солнечные очки",
+      "Чёрное пальто и тёплый шарф",
+      "Синие шорты и летнюю шляпу",
+      "Красную рубашку и лёгкую куртку"
+    ],
+    correct: 1,
+    explanation: "«Llevo un abrigo negro y una bufanda caliente» переводится как «На мне чёрное пальто и тёплый шарф»."
+  },
+  {
+    id: "read_a0_cumple_23",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Праздник",
+    readingTitle: "El cumpleaños de Diego",
+    readingText: "Hoy es el cumpleaños de mi amigo Diego. Cumple quince años. Compramos un pastel de chocolate grande y tres globos de colores. Cantamos todos juntos en la sala.",
+    readingTranslation: "Сегодня день рождения моего друга Диего. Ему исполняется пятнадцать лет. Мы купили большой шоколадный торт и три разноцветных шарика. Мы все вместе поём в гостиной.",
+    prompt: "Сколько лет исполнилось Diego и какой торт купили друзья?",
+    options: [
+      "Двенадцать лет, клубничный торт",
+      "Двадцать лет, ванильный торт",
+      "Десять лет, яблочный пирог",
+      "Пятнадцать лет, шоколадный торт"
+    ],
+    correct: 3,
+    explanation: "«Cumple quince años» (ему исполняется 15 лет) и «un pastel de chocolate grande» (большой шоколадный торт)."
+  },
+  {
+    id: "read_a0_tucan_24",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Животные",
+    readingTitle: "El tucán de la selva",
+    readingText: "El tucán vive en bosques cálidos de América Latina. Es un ave negra con un pico enorme de color naranja. Come frutas dulces y salta entre las ramas altas.",
+    readingTranslation: "Тукан живёт в тёплых лесах Латинской Америки. Это чёрная птица с огромным оранжевым клювом. Он ест сладкие фрукты и прыгает по высоким веткам.",
+    prompt: "Чем отличается внешний вид тукана?",
+    options: [
+      "Чёрным оперением и огромным оранжевым клювом",
+      "Белыми крыльями и очень длинной шеей",
+      "Зелёным хвостом и коротким белым клювом",
+      "Серым цветом и умением плавать под водой"
+    ],
+    correct: 0,
+    explanation: "В тексте сказано: «Es un ave negra con un pico enorme de color naranja»."
+  },
+  {
+    id: "read_a0_rutina_25",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Вечер дома",
+    readingTitle: "Antes de dormir",
+    readingText: "Por la noche ceno sopa caliente a las nueve. Después leo un poco o escucho música tranquila en mi habitación. Me acuesto a las diez y media.",
+    readingTranslation: "Вечером в девять часов я ужинаю горячим супом. Потом немного читаю или слушаю спокойную музыку в своей комнате. Я ложусь спать в половине одиннадцатого.",
+    prompt: "Во сколько герой ложится спать?",
+    options: [
+      "В девять часов вечера",
+      "В половине одиннадцатого",
+      "В восемь часов утра",
+      "Ровно в полночь"
+    ],
+    correct: 1,
+    explanation: "«Me acuesto a las diez y media» означает «Я ложусь спать в половине одиннадцатого (10:30)»."
+  },
+  {
+    id: "read_a1_restaurante_26",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • В кафе",
+    readingTitle: "Tapas cerca de la plaza",
+    readingText: "Entramos en un bar pequeño cerca de la plaza Mayor. El camarero es muy amable y nos recomienda probar las croquetas caseras y la tortilla de patatas. De beber pedimos agua con gas y dos limonadas.",
+    readingTranslation: "Мы зашли в небольшой бар рядом с Пласа-Майор. Официант очень любезный и советует нам попробовать домашние крокеты и картофельную тортилью. Из напитков мы заказали газированную воду и два лимонада.",
+    prompt: "Что посоветовал официант?",
+    options: [
+      "Рыбный суп и зелёный салат",
+      "Пиццу с сыром и горячий шоколад",
+      "Домашние крокеты и картофельную тортилью",
+      "Холодный гаспачо и фруктовый десерт"
+    ],
+    correct: 2,
+    explanation: "«Nos recomienda probar las croquetas caseras y la tortilla de patatas» — рекомендует домашние крокеты и картофельную тортилью."
+  },
+  {
+    id: "read_a1_tren_27",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Путешествия",
+    readingTitle: "Viajar en tren rápido",
+    readingText: "Para viajar de Madrid a Barcelona, mucha gente elige el tren rápido AVE. El trayecto dura menos de tres horas y no hace falta ir al aeropuerto. Los asientos son cómodos y desde la ventanilla se ven campos y pueblos.",
+    readingTranslation: "Для поездки из Мадрида в Барселону многие выбирают скоростной поезд AVE. Дорога занимает меньше трёх часов, и не нужно ехать в аэропорт. Сиденья удобные, а из окна видны поля и деревни.",
+    prompt: "Сколько длится поездка на поезде AVE из Мадрида в Барселону?",
+    options: [
+      "Меньше трёх часов",
+      "Около шести часов",
+      "Ровно пять часов",
+      "Целую ночь"
+    ],
+    correct: 0,
+    explanation: "В тексте написано: «El trayecto dura menos de tres horas» — «Поездка длится меньше трёх часов»."
+  },
+  {
+    id: "read_a1_tienda_28",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Магазин",
+    readingTitle: "Una chaqueta para el otoño",
+    readingText: "Necesito una chaqueta nueva para el otoño. En la tienda encuentro una chaqueta gris muy bonita, pero la talla pequeña me queda un poco estrecha. Le pido a la dependienta una talla mediana y me queda perfecta.",
+    readingTranslation: "Мне нужна новая куртка на осень. В магазине я нахожу очень красивую серую куртку, но маленький размер мне немного тесен. Я прошу у продавщицы средний размер, и он подходит мне идеально.",
+    prompt: "Какая проблема возникла сначала с серой курткой?",
+    options: [
+      "Она стоила слишком дорого",
+      "В магазине не было серого цвета",
+      "Большой размер оказался слишком длинным",
+      "Маленький размер оказался немного тесным"
+    ],
+    correct: 3,
+    explanation: "«La talla pequeña me queda un poco estrecha» означает «Маленький размер сидит на мне немного тесно»."
+  },
+  {
+    id: "read_a1_uruguay_29",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Уругвай",
+    readingTitle: "La Rambla de Montevideo",
+    readingText: "Montevideo es la capital de Uruguay y tiene un paseo muy largo junto al agua llamado la Rambla. Cada tarde cientos de personas caminan por allí, montan en bicicleta o miran la puesta de sol. Es un lugar tranquilo y muy popular entre los vecinos.",
+    readingTranslation: "Монтевидео — столица Уругвая, и там есть очень длинная набережная у воды под названием Рамбла. Каждый вечер сотни людей гуляют там, катаются на велосипедах или смотрят на закат. Это спокойное и очень популярное среди местных жителей место.",
+    prompt: "Что такое La Rambla в Монтевидео?",
+    options: [
+      "Крупный железнодорожный вокзал в центре",
+      "Длинная набережная у воды для прогулок и отдыха",
+      "Старинный университет в горах",
+      "Большой рынок фруктов и специй"
+    ],
+    correct: 1,
+    explanation: "«Tiene un paseo muy largo junto al agua llamado la Rambla» — длинная прогулочная набережная у воды."
+  },
+  {
+    id: "read_a1_salud_30",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • В аптеке",
+    readingTitle: "Una visita a la farmacia",
+    readingText: "Ayer por la tarde empecé a tener dolor de garganta por el aire frío. Esta mañana fui a la farmacia que está enfrente de mi edificio. El farmacéutico me dio unas pastillas suaves y me aconsejó beber mucho líquido caliente.",
+    readingTranslation: "Вчера вечером у меня заболело горло из-за холодного воздуха. Сегодня утром я пошёл в аптеку, которая находится напротив моего дома. Аптекарь дал мне мягкие пастилки и посоветовал пить много горячей жидкости.",
+    prompt: "Что посоветовал аптекарь?",
+    options: [
+      "Заняться бегом на свежем воздухе",
+      "Есть больше холодного мороженого",
+      "Пить много горячей жидкости",
+      "Не выходить из дома целую неделю"
+    ],
+    correct: 2,
+    explanation: "«Me aconsejó beber mucho líquido caliente» — «Он посоветовал мне пить много горячей жидкости»."
+  },
+  {
+    id: "read_b1_costarica_31",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Коста-Рика",
+    readingTitle: "El significado de «pura vida»",
+    readingText: "En Costa Rica la expresión «pura vida» se escucha en todas partes: sirve tanto para saludar como para agradecer o decir que todo marcha bien. El país protege una gran parte de su territorio en parques nacionales y reservas naturales. Por eso recibe a viajeros interesados en observar monos, perezosos y bosques nubosos sin dañar el entorno.",
+    readingTranslation: "В Коста-Рике выражение «pura vida» слышно повсюду: оно используется и как приветствие, и как благодарность, и чтобы сказать, что всё идёт хорошо. Страна охраняет значительную часть своей территории в национальных парках и природных заповедниках. Поэтому она принимает путешественников, которым интересно наблюдать за обезьянами, ленивцами и облачными лесами, не вредя природе.",
+    prompt: "Как используется выражение «pura vida» в Коста-Рике?",
+    options: [
+      "Только как официальное прощание в письмах",
+      "И для приветствия, и для благодарности, и в значении «всё отлично»",
+      "Исключительно как название национального парка",
+      "Только среди гидов в высокогорье"
+    ],
+    correct: 1,
+    explanation: "«Sirve tanto para saludar como para agradecer o decir que todo marcha bien»."
+  },
+  {
+    id: "read_b1_metro_cdmx_32",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Мексика, факты",
+    readingTitle: "Los iconos del metro de Ciudad de México",
+    readingText: "Quienes visitan Ciudad de México suelen fijarse en un detalle curioso del metro: cada estación tiene, además de su nombre, un símbolo gráfico único. Cuando se inauguró la red en 1969, este sistema ayudó a que personas que no sabían leer o que venían de otras regiones pudieran orientarse fácilmente. Hoy en día esos iconos forman parte de la identidad visual de la capital.",
+    readingTranslation: "Те, кто приезжает в Мехико, часто замечают любопытную деталь метро: у каждой станции, помимо названия, есть уникальный графический символ. Когда сеть открыли в 1969 году, эта система помогла легко ориентироваться людям, которые не умели читать или приезжали из других регионов. Сегодня эти иконки стали частью визуальной идентичности столицы.",
+    prompt: "Зачем станциям метро в Мехико изначально добавили уникальные символы?",
+    options: [
+      "Чтобы продавать сувениры туристам на выходе",
+      "Чтобы отличать платные линии от бесплатных",
+      "Потому что на табличках не хватало места для длинных слов",
+      "Чтобы помочь ориентироваться людям, не умеющим читать или приехавшим из других регионов"
+    ],
+    correct: 3,
+    explanation: "«Ayudó a que personas que no sabían leer o que venían de otras regiones pudieran orientarse fácilmente»."
+  },
+  {
+    id: "read_b1_trabajo_33",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Работа и привычки",
+    readingTitle: "Concentración en el coworking",
+    readingText: "Desde que trabajo a distancia, he aprendido que cambiar de ambiente mejora mucho mi concentración. Dos veces por semana llevo mi portátil a un espacio de coworking tranquilo, donde no tengo las distracciones de casa. Allí suelo aprovechar las primeras horas de la mañana para terminar las tareas más complejas antes de almorzar.",
+    readingTranslation: "С тех пор как я работаю удалённо, я понял, что смена обстановки сильно улучшает мою концентрацию. Два раза в неделю я беру ноутбук в тихий коворкинг, где нет домашних отвлекающих факторов. Там я обычно использую ранние утренние часы, чтобы закончить самые сложные задачи до обеда.",
+    prompt: "Когда автор обычно выполняет самые сложные задачи в коворкинге?",
+    options: [
+      "В первые утренние часы до обеда",
+      "Поздно вечером перед закрытием",
+      "Сразу после возвращения домой",
+      "Только по выходным дням"
+    ],
+    correct: 0,
+    explanation: "«Suelo aprovechar las primeras horas de la mañana para terminar las tareas más complejas antes de almorzar»."
+  },
+  {
+    id: "read_b1_quijote_34",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Испания и литература",
+    readingTitle: "Los molinos de Castilla-La Mancha",
+    readingText: "En la región española de Castilla-La Mancha aún se conservan antiguos molinos de viento blancos sobre suaves colinas. Son famosos en todo el mundo porque inspiraron uno de los episodios más conocidos de la novela «Don Quijote de la Mancha», escrita por Miguel de Cervantes. En la historia, el protagonista confunde los molinos con gigantes y decide enfrentarse a ellos.",
+    readingTranslation: "В испанском регионе Кастилия-Ла-Манча до сих пор сохранились старинные белые ветряные мельницы на пологих холмах. Они известны во всём мире тем, что вдохновили один из самых знаменитых эпизодов романа «Дон Кихот Ламанчский», написанного Мигелем де Сервантесом. По сюжету главный герой принимает мельницы за великанов и решает сразиться с ними.",
+    prompt: "Кем Дон Кихот посчитал ветряные мельницы в романе Сервантеса?",
+    options: [
+      "Замками старинных королей",
+      "Огромными морскими кораблями",
+      "Великанами, с которыми нужно сразиться",
+      "Драконами, охраняющими сокровища"
+    ],
+    correct: 2,
+    explanation: "«El protagonista confunde los molinos con gigantes y decide enfrentarse a ellos»."
+  },
+  {
+    id: "read_b1_cafe_colombia_35",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Колумбия",
+    readingTitle: "El Eje Cafetero de Colombia",
+    readingText: "El Eje Cafetero de Colombia está situado en zonas montañosas donde la altitud y las lluvias regulares favorecen el cultivo del café. En muchas fincas familiares la cosecha sigue haciéndose a mano para escoger únicamente los granos maduros de color rojo intenso. Quienes visitan estas haciendas pueden recorrer las plantaciones y aprender cómo el tostado influye en el aroma final.",
+    readingTranslation: "Кофейный регион Колумбии расположен в горной местности, где высота над уровнем моря и регулярные дожди благоприятствуют выращиванию кофе. На многих семейных фермах урожай до сих пор собирают вручную, чтобы отбирать только спелые ягоды насыщенного красного цвета. Гости этих хозяйств могут пройтись по плантациям и узнать, как обжарка влияет на итоговый аромат.",
+    prompt: "Почему на многих фермах Кофейного региона урожай собирают вручную?",
+    options: [
+      "Чтобы быстрее высушить листья на солнце",
+      "Чтобы отбирать исключительно спелые красные зёрна",
+      "Потому что в горах запрещено пользоваться электричеством",
+      "Чтобы сразу обжаривать кофе прямо на ветках"
+    ],
+    correct: 1,
+    explanation: "«La cosecha sigue haciéndose a mano para escoger únicamente los granos maduros de color rojo intenso»."
+  },
+  {
+    id: "read_a0_lluvia_36",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0–A1 • Природа и прогулка",
+    readingTitle: "Paseo bajo la lluvia",
+    readingText: "Hoy llueve un poco en el pueblo. Salgo a caminar con mi chaqueta impermeable. El aire huele a tierra mojada y las hojas brillan en los árboles.",
+    readingTranslation: "Сегодня в городке немного идёт дождь. Я выхожу погулять в непромокаемой куртке. Воздух пахнет влажной землёй, а на деревьях блестят листья.",
+    prompt: "Чем пахнет воздух на улице по тексту?",
+    options: [
+      "Влажной землёй",
+      "Свежим хлебом",
+      "Морской солью",
+      "Горячим кофе"
+    ],
+    correct: 0,
+    explanation: "Фраза «El aire huele a tierra mojada» переводится как «Воздух пахнет влажной землёй»."
+  },
+  {
+    id: "read_b1_valparaiso_37",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Чили, побережье",
+    readingTitle: "Cerros y escaleras en Valparaíso",
+    readingText: "Valparaíso, en la costa de Chile, crece sobre decenas de cerros inclinados frente al Pacífico. Para subir y bajar entre las casas pintadas de muchos colores, los vecinos usan escaleras largas y antiguos ascensores funiculares. Desde los miradores se contempla el puerto y el océano abierto a lo lejos.",
+    readingTranslation: "Вальпараисо на побережье Чили раскинулся на десятках крутых холмов напротив Тихого океана. Чтобы подниматься и спускаться между разноцветными домами, местные жители пользуются длинными лестницами и старинными фуникулёрами. Со смотровых площадок открывается вид на порт и открытый океан вдали.",
+    prompt: "Как жители Valparaíso перемещаются между домами на склонах холмов?",
+    options: [
+      "Пользуются длинными лестницами и старинными фуникулёрами",
+      "Ездят только на скоростном метро под горами",
+      "Передвигаются исключительно на лодках по каналам",
+      "Ходят только по плоским дорогам без подъёмов"
+    ],
+    correct: 0,
+    explanation: "В тексте указано: «usan escaleras largas y antiguos ascensores funiculares»."
+  },{
+    id: "read_b1_falklands_38",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Южная Атлантика",
+    readingTitle: "Viento, pingüinos y cabinas rojas en las islas Malvinas",
+    readingText: "En el Atlántico Sur, lejos de la costa de Argentina, se encuentran las islas Malvinas, también conocidas en inglés como Falkland Islands. Aunque tienen un clima frío y muy ventoso casi sin árboles, sus costas rocosas albergan enormes colonias de pingüinos y aves marinas. En Stanley, su pequeña capital, llaman la atención los tejados de colores y las clásicas cabinas telefónicas rojas frente al mar.",
+    readingTranslation: "В Южной Атлантике, вдали от побережья Аргентины, находятся Мальвинские острова, также известные по-английски как Фолклендские острова. Хотя там холодный и очень ветреный климат почти без деревьев, на их скалистых берегах обитают огромные колонии пингвинов и морских птиц. В Стэнли, их небольшой столице, привлекают внимание разноцветные крыши и классические красные телефонные будки прямо у моря.",
+    prompt: "Что можно увидеть в столице островов Стэнли согласно тексту?",
+    options: [
+      "Густые тропические леса и песчаные пляжи без ветра",
+      "Разноцветные крыши домов и классические красные телефонные будки у моря",
+      "Высокие небоскрёбы и скоростные поезда",
+      "Древние каменные пирамиды на вершинах гор"
+    ],
+    correct: 1,
+    explanation: "В тексте говорится: «En Stanley, su pequeña capital, llaman la atención los tejados de colores y las clásicas cabinas telefónicas rojas frente al mar»."
   }
+];
+
+/* ==========================================================================
+   100 САМЫХ ЧАСТЫХ ИСПАНСКИХ СЛОВ (TOP_100_SPANISH_WORDS)
+   Вставь этот блок в самый конец файла questions.js (после "];" у QUESTIONS_DB)
+   ========================================================================== */
+var TOP_100_SPANISH_WORDS = [
+  { word: "ser", pos: "глагол", tier: "A0", ru: "быть, являться", ex: "Yo soy de aquí." },
+  { word: "estar", pos: "глагол", tier: "A0", ru: "находиться, быть (состояние)", ex: "Estoy muy bien." },
+  { word: "tener", pos: "глагол", tier: "A0", ru: "иметь", ex: "Tengo dos hermanos." },
+  { word: "hacer", pos: "глагол", tier: "A0", ru: "делать", ex: "¿Qué haces hoy?" },
+  { word: "poder", pos: "глагол", tier: "A0", ru: "мочь", ex: "¿Puedes ayudarme?" },
+  { word: "decir", pos: "глагол", tier: "A1", ru: "говорить, сказать", ex: "Dime la verdad." },
+  { word: "ir", pos: "глагол", tier: "A0", ru: "идти, ехать", ex: "Vamos al parque." },
+  { word: "ver", pos: "глагол", tier: "A0", ru: "видеть, смотреть", ex: "Veo una casa." },
+  { word: "dar", pos: "глагол", tier: "A1", ru: "давать", ex: "Me das el libro?" },
+  { word: "saber", pos: "глагол", tier: "A1", ru: "знать (факт/уметь)", ex: "No sé la respuesta." },
+  { word: "querer", pos: "глагол", tier: "A0", ru: "хотеть, любить", ex: "Quiero un café." },
+  { word: "llegar", pos: "глагол", tier: "A1", ru: "прибывать, приходить", ex: "Llego a las ocho." },
+  { word: "pasar", pos: "глагол", tier: "A1", ru: "проходить, случаться", ex: "¿Qué pasa?" },
+  { word: "deber", pos: "глагол", tier: "A1", ru: "долженствовать", ex: "Debo estudiar hoy." },
+  { word: "poner", pos: "глагол", tier: "A1", ru: "класть, ставить", ex: "Pon la mesa aquí." },
+  { word: "parecer", pos: "глагол", tier: "A1", ru: "казаться", ex: "Me parece bien." },
+  { word: "creer", pos: "глагол", tier: "A1", ru: "верить, думать", ex: "Creo que sí." },
+  { word: "hablar", pos: "глагол", tier: "A0", ru: "говорить, разговаривать", ex: "Hablo un poco de español." },
+  { word: "llevar", pos: "глагол", tier: "A1", ru: "носить, вести", ex: "Llevo una mochila." },
+  { word: "dejar", pos: "глагол", tier: "A1", ru: "оставлять, позволять", ex: "Déjame en paz." },
+
+  { word: "el / la", pos: "артикль", tier: "A0", ru: "определённый артикль", ex: "El sol y la luna." },
+  { word: "un / una", pos: "артикль", tier: "A0", ru: "неопределённый артикль", ex: "Tengo una pregunta." },
+  { word: "de", pos: "предлог", tier: "A0", ru: "из, от, принадлежность", ex: "Un vaso de agua." },
+  { word: "en", pos: "предлог", tier: "A0", ru: "в, на", ex: "Vivo en la ciudad." },
+  { word: "a", pos: "предлог", tier: "A0", ru: "к, в, на (направление)", ex: "Voy a casa." },
+  { word: "por", pos: "предлог", tier: "A1", ru: "по, через, из-за, ради", ex: "Gracias por todo." },
+  { word: "para", pos: "предлог", tier: "A1", ru: "для, чтобы, к (сроку)", ex: "Esto es para ti." },
+  { word: "con", pos: "предлог", tier: "A0", ru: "с", ex: "Café con leche." },
+  { word: "sin", pos: "предлог", tier: "A1", ru: "без", ex: "Té sin azúcar." },
+  { word: "sobre", pos: "предлог", tier: "A1", ru: "о, над, на поверхности", ex: "Hablamos sobre el viaje." },
+  { word: "entre", pos: "предлог", tier: "A1", ru: "между, среди", ex: "Entre amigos." },
+  { word: "hasta", pos: "предлог", tier: "A0", ru: "до", ex: "Hasta mañana." },
+  { word: "desde", pos: "предлог", tier: "A1", ru: "с, от (времени/места)", ex: "Desde las nueve." },
+  { word: "hacia", pos: "предлог", tier: "A2–B1", ru: "к, по направлению к", ex: "Caminamos hacia el norte." },
+  { word: "y", pos: "союз", tier: "A0", ru: "и", ex: "Tú y yo." },
+  { word: "o", pos: "союз", tier: "A0", ru: "или", ex: "¿Hoy o mañana?" },
+  { word: "pero", pos: "союз", tier: "A0", ru: "но", ex: "Es pequeño, pero rápido." },
+  { word: "porque", pos: "союз", tier: "A1", ru: "потому что", ex: "Porque tengo prisa." },
+  { word: "si", pos: "союз", tier: "A1", ru: "если", ex: "Si llueve, nos quedamos." },
+  { word: "que", pos: "союз/мест.", tier: "A0", ru: "что, который", ex: "El libro que leo." },
+
+  { word: "yo", pos: "местоимение", tier: "A0", ru: "я", ex: "Yo soy estudiante." },
+  { word: "tú", pos: "местоимение", tier: "A0", ru: "ты", ex: "¿Tú hablas español?" },
+  { word: "él / ella", pos: "местоимение", tier: "A0", ru: "он / она", ex: "Ella es mi amiga." },
+  { word: "nosotros", pos: "местоимение", tier: "A0", ru: "мы", ex: "Nosotros estamos listos." },
+  { word: "ellos / ellas", pos: "местоимение", tier: "A0", ru: "они", ex: "Ellos vienen hoy." },
+  { word: "usted", pos: "местоимение", tier: "A1", ru: "Вы (вежливое)", ex: "¿Cómo está usted?" },
+  { word: "me", pos: "местоимение", tier: "A0", ru: "мне, меня", ex: "Me gusta mucho." },
+  { word: "te", pos: "местоимение", tier: "A0", ru: "тебе, тебя", ex: "¿Te ayudo?" },
+  { word: "le", pos: "местоимение", tier: "A1", ru: "ему, ей, Вам", ex: "Le digo la hora." },
+  { word: "nos", pos: "местоимение", tier: "A1", ru: "нам, нас", ex: "Nos vemos pronto." },
+  { word: "este / esta", pos: "местоимение", tier: "A0", ru: "этот / эта", ex: "Este café está bueno." },
+  { word: "ese / esa", pos: "местоимение", tier: "A1", ru: "тот / та", ex: "¿Qué es eso?" },
+  { word: "mi / mis", pos: "местоимение", tier: "A0", ru: "мой / мои", ex: "Mi casa es pequeña." },
+  { word: "tu / tus", pos: "местоимение", tier: "A0", ru: "твой / твои", ex: "Tu nombre es bonito." },
+  { word: "su / sus", pos: "местоимение", tier: "A1", ru: "его, её, их, Ваш", ex: "Su perro es grande." },
+  { word: "todo", pos: "местоимение", tier: "A0", ru: "весь, всё, каждый", ex: "Todo está listo." },
+  { word: "algo", pos: "местоимение", tier: "A1", ru: "что-то, немного", ex: "¿Quieres algo de beber?" },
+  { word: "nada", pos: "местоимение", tier: "A0", ru: "ничего", ex: "No pasa nada." },
+  { word: "alguien", pos: "местоимение", tier: "A1", ru: "кто-то", ex: "¿Hay alguien aquí?" },
+  { word: "nadie", pos: "местоимение", tier: "A1", ru: "никто", ex: "Nadie lo sabe." },
+
+  { word: "no", pos: "наречие", tier: "A0", ru: "не, нет", ex: "No entiendo." },
+  { word: "sí", pos: "наречие", tier: "A0", ru: "да", ex: "Sí, claro." },
+  { word: "muy", pos: "наречие", tier: "A0", ru: "очень", ex: "Hace muy buen tiempo." },
+  { word: "mucho", pos: "наречие/прил.", tier: "A0", ru: "много, сильно", ex: "Muchas gracias." },
+  { word: "poco", pos: "наречие/прил.", tier: "A0", ru: "мало, немного", ex: "Un poco de agua." },
+  { word: "más", pos: "наречие", tier: "A0", ru: "больше, ещё", ex: "Un poco más, por favor." },
+  { word: "menos", pos: "наречие", tier: "A1", ru: "меньше, без", ex: "Cinco menos dos son tres." },
+  { word: "ya", pos: "наречие", tier: "A1", ru: "уже, сейчас", ex: "Ya voy." },
+  { word: "todavía", pos: "наречие", tier: "A1", ru: "ещё, до сих пор", ex: "Todavía no ha llegado." },
+  { word: "siempre", pos: "наречие", tier: "A0", ru: "всегда", ex: "Siempre llego a tiempo." },
+  { word: "nunca", pos: "наречие", tier: "A1", ru: "никогда", ex: "Nunca digo mentiras." },
+  { word: "hoy", pos: "наречие", tier: "A0", ru: "сегодня", ex: "Hoy es lunes." },
+  { word: "ayer", pos: "наречие", tier: "A1", ru: "вчера", ex: "Ayer estuve en casa." },
+  { word: "mañana", pos: "наречие/сущ.", tier: "A0", ru: "завтра / утро", ex: "Nos vemos mañana." },
+  { word: "ahora", pos: "наречие", tier: "A0", ru: "сейчас", ex: "Trabajo ahora." },
+  { word: "aquí", pos: "наречие", tier: "A0", ru: "здесь, тут", ex: "Ven aquí." },
+  { word: "allí", pos: "наречие", tier: "A1", ru: "там", ex: "La estación está allí." },
+  { word: "bien", pos: "наречие", tier: "A0", ru: "хорошо", ex: "Todo está bien." },
+  { word: "mal", pos: "наречие", tier: "A0", ru: "плохо", ex: "No está mal." },
+  { word: "también", pos: "наречие", tier: "A0", ru: "тоже, также", ex: "Yo también." },
+
+  { word: "tiempo", pos: "существительное", tier: "A1", ru: "время, погода", ex: "No tengo tiempo." },
+  { word: "día", pos: "существительное", tier: "A0", ru: "день", ex: "¡Buen día!" },
+  { word: "año", pos: "существительное", tier: "A0", ru: "год", ex: "Este año." },
+  { word: "vez", pos: "существительное", tier: "A1", ru: "раз", ex: "Una vez más." },
+  { word: "cosa", pos: "существительное", tier: "A0", ru: "вещь, дело", ex: "Una cosa importante." },
+  { word: "vida", pos: "существительное", tier: "A2–B1", ru: "жизнь", ex: "¡Qué bonita es la vida!" },
+  { word: "mundo", pos: "существительное", tier: "A1", ru: "мир", ex: "Todo el mundo." },
+  { word: "persona", pos: "существительное", tier: "A0", ru: "человек", ex: "Es una buena persona." },
+  { word: "hombre", pos: "существительное", tier: "A0", ru: "мужчина", ex: "El hombre lee el libro." },
+  { word: "mujer", pos: "существительное", tier: "A0", ru: "женщина", ex: "La mujer trabaja aquí." },
+  { word: "amigo", pos: "существительное", tier: "A0", ru: "друг", ex: "Es mi mejor amigo." },
+  { word: "casa", pos: "существительное", tier: "A0", ru: "дом", ex: "Vamos a casa." },
+  { word: "país", pos: "существительное", tier: "A1", ru: "страна", ex: "España es un país." },
+  { word: "ciudad", pos: "существительное", tier: "A1", ru: "город", ex: "Una ciudad grande." },
+  { word: "agua", pos: "существительное", tier: "A0", ru: "вода", ex: "Un vaso de agua." },
+  { word: "gran", pos: "прилагательное", tier: "A1", ru: "большой, великий", ex: "Una gran idea." },
+  { word: "bueno", pos: "прилагательное", tier: "A0", ru: "хороший", ex: "¡Qué buen café!" },
+  { word: "nuevo", pos: "прилагательное", tier: "A0", ru: "новый", ex: "Tengo un libro nuevo." },
+  { word: "mismo", pos: "местоимение/прил.", tier: "A1", ru: "тот же самый, сам", ex: "Lo mismo, por favor." },
+  { word: "otro", pos: "местоимение/прил.", tier: "A0", ru: "другой, ещё один", ex: "Otro día, por favor." },
+  
+
   
   
 
