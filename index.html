@@ -4828,6 +4828,139 @@
       border-bottom: 2px solid var(--success-color);
       font-weight: 800;
     }
+    /* Выпадающее меню уровней на кнопке "Тексты" */
+    .materials-tab-wrap {
+      position: relative;
+      display: flex;
+    }
+
+    .materials-tab-wrap .materials-tab-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .reading-level-chip {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-color);
+      color: var(--accent-text);
+    }
+
+    .reading-filter-popover {
+      top: calc(100% + 8px);
+      right: 0;
+      width: 210px;
+      z-index: 150;
+    }
+
+    /* Вопросы Verdadero o Falso */
+    .vf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vf-row {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .vf-row.correct {
+      border-color: var(--success-color);
+      background: var(--success-bg);
+    }
+
+    .vf-row.wrong {
+      border-color: var(--danger-color);
+      background: var(--danger-bg);
+    }
+
+    .vf-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .vf-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .vf-btn {
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 2px 0 var(--shadow-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .vf-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--shadow-color);
+    }
+
+    .vf-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      box-shadow: 0 2px 0 var(--accent-shadow);
+      color: var(--accent-text);
+    }
+
+    .vf-btn.correct {
+      background: var(--success-color);
+      border-color: var(--success-shadow);
+      box-shadow: 0 2px 0 var(--success-shadow);
+      color: #ffffff;
+    }
+
+    .vf-btn.wrong {
+      background: var(--danger-color);
+      border-color: var(--danger-shadow);
+      box-shadow: 0 2px 0 var(--danger-shadow);
+      color: #ffffff;
+    }
+
+    .vf-summary-pill {
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .vf-summary-pill.win {
+      display: inline-block;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-color);
+      color: var(--success-text);
+    }
+
+    .vf-summary-pill.lose {
+      display: inline-block;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-color);
+      color: var(--danger-text);
+    }
   </style>
 </head>
 <body>
@@ -5927,6 +6060,7 @@
           <div id="daily-subprompt" class="question-subprompt" style="display:none;"></div>
 
           <div id="daily-options-list" class="options-list"></div>
+          <div id="daily-vf-list" class="vf-list" style="display:none;"></div>
 
           <div id="daily-builder-stage" class="builder-stage">
             <div id="daily-builder-answer-zone" class="builder-answer-zone"></div>
@@ -6008,9 +6142,30 @@
           <button type="button" class="materials-tab-btn selected" data-mattab="words">
             🔤 100 частых слов
           </button>
-          <button type="button" class="materials-tab-btn" data-mattab="reading">
-            📖 Тексты и TTS
-          </button>
+          <div class="materials-tab-wrap">
+            <button type="button" class="materials-tab-btn" id="btn-reading-tab" data-mattab="reading" aria-haspopup="true" aria-expanded="false">
+              📖 Тексты <span id="reading-level-chip" class="reading-level-chip">Все</span> ▾
+            </button>
+            <div id="reading-filter-popover" class="theme-popover reading-filter-popover" role="menu" aria-label="Фильтр текстов по уровню">
+              <div class="theme-popover-title">Фильтр по уровню</div>
+              <button type="button" class="theme-option-btn selected" data-rlevel="all">
+                <span>📚 Все уровни</span>
+                <span class="theme-check">✓</span>
+              </button>
+              <button type="button" class="theme-option-btn" data-rlevel="0">
+                <span>🌱 A0 (С нуля)</span>
+                <span class="theme-check">✓</span>
+              </button>
+              <button type="button" class="theme-option-btn" data-rlevel="1">
+                <span>🧭 A1 (Новичок)</span>
+                <span class="theme-check">✓</span>
+              </button>
+              <button type="button" class="theme-option-btn" data-rlevel="2">
+                <span>🎯 A2–B1 (Знаток)</span>
+                <span class="theme-check">✓</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Вкладка 1: 100 самых частых слов -->
@@ -6398,7 +6553,7 @@
       brandSub: document.getElementById("brand-sub"),
       btnThemeToggle: document.getElementById("btn-theme-toggle"),
       themePopover: document.getElementById("theme-popover"),
-      themeOptionBtns: document.querySelectorAll(".theme-option-btn"),
+      themeOptionBtns: document.querySelectorAll("#theme-popover .theme-option-btn"),
       btnSoundToggle: document.getElementById("btn-sound-toggle"),
       resumeDuelBanner: document.getElementById("resume-duel-banner"),
       resumeDuelHp: document.getElementById("resume-duel-hp"),
@@ -11902,6 +12057,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         prompt: document.getElementById("daily-prompt"),
         subprompt: document.getElementById("daily-subprompt"),
         optionsList: document.getElementById("daily-options-list"),
+        vfList: document.getElementById("daily-vf-list"),
         builderStage: document.getElementById("daily-builder-stage"),
         builderAnswerZone: document.getElementById("daily-builder-answer-zone"),
         builderFeedback: document.getElementById("daily-builder-feedback"),
@@ -11953,6 +12109,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         shuffledOptions: [],
         correctOptionIndex: 0,
         draftChoice: null,
+        tfChoices: [],
         builderBankWords: [],
         builderSelectedIndices: [],
         resolved: false
@@ -12187,21 +12344,20 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
       }
 
+      function isDailyVf(q) {
+        return Boolean(q && Array.isArray(q.statements) && q.statements.length > 0);
+      }
+
       function hasDailyDraft() {
         const q = dailyState.questions[dailyState.index];
         if (!q) return false;
+        if (isDailyVf(q)) {
+          return dailyState.tfChoices.length === q.statements.length &&
+            dailyState.tfChoices.every(v => typeof v === "boolean");
+        }
         return q.type === "builder"
           ? dailyState.builderSelectedIndices.length > 0
           : dailyState.draftChoice !== null;
-      }
-
-      function updateDailySubmitBtn() {
-        if (dailyState.resolved) {
-          dEl.btnSubmit.style.display = "none";
-          return;
-        }
-        dEl.btnSubmit.style.display = "block";
-        dEl.btnSubmit.disabled = !hasDailyDraft();
       }
 
       function renderDailyBuilderUI() {
@@ -12281,10 +12437,15 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         const total = dailyState.questions.length;
         const correctSoFar = dailyState.results.filter(Boolean).length;
 
-        dailyState.resolved = false;
+       dailyState.resolved = false;
         dailyState.draftChoice = null;
+        dailyState.tfChoices = [];
         dailyState.builderBankWords = [];
         dailyState.builderSelectedIndices = [];
+        if (dEl.vfList) {
+          dEl.vfList.style.display = "none";
+          dEl.vfList.innerHTML = "";
+        }
 
         dEl.vocabStrip.style.display = "none";
         dEl.vocabChips.innerHTML = "";
@@ -12353,7 +12514,56 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         dEl.builderFeedback.classList.remove("visible");
         dEl.builderFeedback.innerHTML = "";
 
-        if (q.type === "builder") {
+       if (isDailyVf(q)) {
+          dEl.optionsList.style.display = "none";
+          dEl.builderStage.classList.remove("visible");
+          dEl.vfList.style.display = "flex";
+          dailyState.tfChoices = new Array(q.statements.length).fill(null);
+
+          q.statements.forEach((st, sIdx) => {
+            const row = document.createElement("div");
+            row.className = "vf-row";
+
+            const txt = document.createElement("div");
+            txt.className = "vf-text";
+            txt.textContent = `${sIdx + 1}. ${st.text}`;
+
+            const btns = document.createElement("div");
+            btns.className = "vf-btns";
+
+            const btnV = document.createElement("button");
+            btnV.type = "button";
+            btnV.className = "vf-btn";
+            btnV.textContent = "Verdadero (Правда)";
+
+            const btnF = document.createElement("button");
+            btnF.type = "button";
+            btnF.className = "vf-btn";
+            btnF.textContent = "Falso (Ложь)";
+
+            btnV.addEventListener("click", () => {
+              if (dailyState.resolved) return;
+              dailyState.tfChoices[sIdx] = true;
+              btnV.classList.add("selected");
+              btnF.classList.remove("selected");
+              updateDailySubmitBtn();
+            });
+
+            btnF.addEventListener("click", () => {
+              if (dailyState.resolved) return;
+              dailyState.tfChoices[sIdx] = false;
+              btnF.classList.add("selected");
+              btnV.classList.remove("selected");
+              updateDailySubmitBtn();
+            });
+
+            btns.appendChild(btnV);
+            btns.appendChild(btnF);
+            row.appendChild(txt);
+            row.appendChild(btns);
+            dEl.vfList.appendChild(row);
+          });
+        } else if (q.type === "builder") {
           dEl.optionsList.style.display = "none";
           dEl.builderStage.classList.add("visible");
           dailyState.builderBankWords = shuffleArray(Array.isArray(q.words) ? q.words : []);
@@ -12418,9 +12628,35 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           : (dailyState.shuffledOptions[dailyState.correctOptionIndex]
               ? dailyState.shuffledOptions[dailyState.correctOptionIndex].text
               : (q.options ? q.options[q.correct] : ""));
-
         let isCorrect = false;
-        if (isBuilder) {
+        if (isDailyVf(q)) {
+          let okCnt = 0;
+          const rows = dEl.vfList.querySelectorAll(".vf-row");
+          q.statements.forEach((st, sIdx) => {
+            const expected = Boolean(st.isTrue);
+            const picked = dailyState.tfChoices[sIdx];
+            const rowOk = picked === expected;
+            if (rowOk) okCnt += 1;
+
+            const row = rows[sIdx];
+            if (row) {
+              row.classList.add(rowOk ? "correct" : "wrong");
+              const [btnV, btnF] = row.querySelectorAll(".vf-btn");
+              [btnV, btnF].forEach(b => {
+                b.disabled = true;
+                b.classList.remove("selected");
+              });
+              if (expected) btnV.classList.add("correct");
+              else btnF.classList.add("correct");
+
+              if (!rowOk) {
+                if (picked === true) btnV.classList.add("wrong");
+                else if (picked === false) btnF.classList.add("wrong");
+              }
+            }
+          });
+          isCorrect = okCnt === q.statements.length;
+        } else if (isBuilder) {
           const assembled = dailyState.builderSelectedIndices.map(idx => dailyState.builderBankWords[idx]);
           isCorrect = isBuilderAnswerCorrect(assembled, q.answer);
           renderDailyBuilderUI();
@@ -13627,13 +13863,15 @@ loadDailyLeaderboard(dayKey, saveErr);
   </script>
 </body>
 <script>
-/* ==========================================================================
-   MATERIALS & READING TRAINER (TOP 100 WORDS + READING WITH TTS)
-   ========================================================================== */
+//* ========================================================================== MATERIALS & READING TRAINER (TOP 100 WORDS + READING WITH LEVEL FILTER & V/F)   ========================================================================== */
 (function initMaterialsModule() {
   var openBtn = document.getElementById("btn-open-materials");
   var backBtn = document.getElementById("btn-materials-back");
   var tabButtons = document.querySelectorAll("[data-mattab]");
+  var readingTabBtn = document.getElementById("btn-reading-tab");
+  var readingLevelChip = document.getElementById("reading-level-chip");
+  var readingPopover = document.getElementById("reading-filter-popover");
+  var readingLevelBtns = document.querySelectorAll("[data-rlevel]");
   var wordsPanel = document.getElementById("materials-words-panel");
   var readingPanel = document.getElementById("materials-reading-panel");
   var searchInput = document.getElementById("top100-search-input");
@@ -13650,7 +13888,31 @@ loadDailyLeaderboard(dayKey, saveErr);
 
   var currentMatTab = "words";
   var currentWordLevel = "all";
+  var currentReadingLevel = "all";
   var currentSearchQuery = "";
+  var currentReadingIndex = 0;
+
+  var READING_LEVEL_LABELS = {
+    all: "Все",
+    "0": "A0",
+    "1": "A1",
+    "2": "A2–B1"
+  };
+
+  function closeReadingPopover() {
+    if (!readingPopover || !readingTabBtn) return;
+    readingPopover.classList.remove("open");
+    readingTabBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function updateReadingFilterUI() {
+    if (readingLevelChip) {
+      readingLevelChip.textContent = READING_LEVEL_LABELS[currentReadingLevel] || "Все";
+    }
+    readingLevelBtns.forEach(function (btn) {
+      btn.classList.toggle("selected", btn.getAttribute("data-rlevel") === currentReadingLevel);
+    });
+  }
 
   function normalizeWordKey(str) {
     return (str || "")
@@ -13660,7 +13922,6 @@ loadDailyLeaderboard(dayKey, saveErr);
       .replace(/[¿?¡!.,:;()«»"']/g, "");
   }
 
-  // Читаем актуальное состояние словаря (включая случай, когда словарь очистили)
   function isWordInUserVocab(esWord) {
     var target = normalizeWordKey(esWord);
     if (!target) return false;
@@ -13682,7 +13943,6 @@ loadDailyLeaderboard(dayKey, saveErr);
       if (normalizeWordKey(w) === target) return true;
     }
 
-    // Fallback: проверяем ключи в localStorage, если словарь хранится там
     try {
       for (var k = 0; k < localStorage.length; k++) {
         var key = localStorage.key(k) || "";
@@ -13724,7 +13984,6 @@ loadDailyLeaderboard(dayKey, saveErr);
 
     if (typeof speakSpanish === "function") {
       try {
-        // Пробуем стандартный вызов (text, rate, btnEl)
         speakSpanish(cleanText, rate, btnEl);
         return;
       } catch (e1) {
@@ -13753,6 +14012,7 @@ loadDailyLeaderboard(dayKey, saveErr);
     if (readingPanel) readingPanel.style.display = tabName === "reading" ? "flex" : "none";
 
     if (tabName === "words") {
+      closeReadingPopover();
       renderTop100Words();
     } else {
       renderReadingTexts();
@@ -13764,7 +14024,6 @@ loadDailyLeaderboard(dayKey, saveErr);
       saveVocabWord(esWord, ruMeaning || "Из топ-100 слов");
     }
     syncWordButtonState(esWord, wordEl, btnEl);
-    // Перерендерим список, чтобы все карточки синхронизировались с текущим состоянием словаря
     renderTop100Words();
   }
 
@@ -13881,13 +14140,15 @@ loadDailyLeaderboard(dayKey, saveErr);
     });
   }
 
-function renderReadingTexts() {
+  function renderReadingTexts() {
     var qDb = Array.isArray(window.QUESTIONS_DB)
       ? window.QUESTIONS_DB
       : (typeof QUESTIONS_DB !== "undefined" ? QUESTIONS_DB : []);
 
     var readingItems = qDb.filter(function (q) {
-      return q && q.type === "reading";
+      if (!q || q.type !== "reading") return false;
+      if (currentReadingLevel !== "all" && String(q.tier) !== currentReadingLevel) return false;
+      return true;
     });
 
     readingListEl.innerHTML = "";
@@ -13896,7 +14157,7 @@ function renderReadingTexts() {
     if (readingItems.length === 0) {
       var emptyMsg = document.createElement("div");
       emptyMsg.className = "seo-text";
-      emptyMsg.textContent = "Тексты для чтения пока не добавлены в QUESTIONS_DB.";
+      emptyMsg.textContent = "Текстов выбранного уровня пока нет.";
       readingListEl.appendChild(emptyMsg);
       return;
     }
@@ -14008,7 +14269,149 @@ function renderReadingTexts() {
     card.appendChild(spoilerBtn);
     card.appendChild(spoilerBody);
 
-    if (item.prompt && Array.isArray(item.options)) {
+    var translationEl = document.createElement("div");
+    translationEl.className = "reading-explain";
+    if (item.readingTranslation) {
+      translationEl.innerHTML = "<strong>Перевод текста:</strong><br>" + item.readingTranslation;
+      if (typeof tokenizeSpanishWordsIntoElement === "function") {
+        tokenizeSpanishWordsIntoElement(translationEl);
+      }
+    }
+
+    var explainEl = document.createElement("div");
+    explainEl.className = "reading-explain";
+    explainEl.textContent = item.explanation || "";
+
+    // Вариант А: Верно / Ложь (Verdadero o Falso) для всех утверждений сразу
+    if (Array.isArray(item.statements) && item.statements.length > 0) {
+      var vfBox = document.createElement("div");
+      vfBox.className = "reading-quiz-box";
+
+      var vfTitle = document.createElement("div");
+      vfTitle.className = "reading-quiz-q";
+      vfTitle.textContent = "❓ " + (item.prompt || "Verdadero o Falso — оцени все утверждения по тексту:");
+
+      var vfList = document.createElement("div");
+      vfList.className = "vf-list";
+
+      var tfChoices = new Array(item.statements.length).fill(null);
+      var tfResolved = false;
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "submit-answer-btn";
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Проверить ответы";
+
+      var summaryPill = document.createElement("span");
+      summaryPill.className = "vf-summary-pill";
+
+      var rowRefs = [];
+      item.statements.forEach(function (st, sIdx) {
+        var row = document.createElement("div");
+        row.className = "vf-row";
+
+        var stText = document.createElement("div");
+        stText.className = "vf-text";
+        stText.textContent = (sIdx + 1) + ". " + st.text;
+
+        var btnsWrap = document.createElement("div");
+        btnsWrap.className = "vf-btns";
+
+        var btnV = document.createElement("button");
+        btnV.type = "button";
+        btnV.className = "vf-btn";
+        btnV.textContent = "Verdadero (Правда)";
+
+        var btnF = document.createElement("button");
+        btnF.type = "button";
+        btnF.className = "vf-btn";
+        btnF.textContent = "Falso (Ложь)";
+
+        function updateCheckBtn() {
+          var ready = tfChoices.every(function (v) { return typeof v === "boolean"; });
+          checkBtn.disabled = !ready;
+        }
+
+        btnV.addEventListener("click", function () {
+          if (tfResolved) return;
+          tfChoices[sIdx] = true;
+          btnV.classList.add("selected");
+          btnF.classList.remove("selected");
+          updateCheckBtn();
+        });
+
+        btnF.addEventListener("click", function () {
+          if (tfResolved) return;
+          tfChoices[sIdx] = false;
+          btnF.classList.add("selected");
+          btnV.classList.remove("selected");
+          updateCheckBtn();
+        });
+
+        btnsWrap.appendChild(btnV);
+        btnsWrap.appendChild(btnF);
+        row.appendChild(stText);
+        row.appendChild(btnsWrap);
+        vfList.appendChild(row);
+        rowRefs.push({ row: row, btnV: btnV, btnF: btnF, expected: Boolean(st.isTrue) });
+      });
+
+      checkBtn.addEventListener("click", function () {
+        if (tfResolved) return;
+        tfResolved = true;
+        checkBtn.style.display = "none";
+
+        var okCount = 0;
+        rowRefs.forEach(function (ref, idx) {
+          var picked = tfChoices[idx];
+          var ok = picked === ref.expected;
+          if (ok) okCount += 1;
+
+          ref.row.classList.add(ok ? "correct" : "wrong");
+          ref.btnV.disabled = true;
+          ref.btnF.disabled = true;
+          ref.btnV.classList.remove("selected");
+          ref.btnF.classList.remove("selected");
+
+          if (ref.expected) ref.btnV.classList.add("correct");
+          else ref.btnF.classList.add("correct");
+
+          if (!ok) {
+            if (picked === true) ref.btnV.classList.add("wrong");
+            else if (picked === false) ref.btnF.classList.add("wrong");
+          }
+        });
+
+        var allCorrect = okCount === rowRefs.length;
+        if (allCorrect) {
+          summaryPill.className = "vf-summary-pill win";
+          summaryPill.textContent = "🏆 Верно! Все " + rowRefs.length + " из " + rowRefs.length;
+          if (typeof soundFX !== "undefined" && soundFX.correct) soundFX.correct();
+        } else {
+          summaryPill.className = "vf-summary-pill lose";
+          summaryPill.textContent = "✗ Верно " + okCount + " из " + rowRefs.length + " (нужны все)";
+          if (typeof soundFX !== "undefined" && soundFX.wrong) soundFX.wrong();
+        }
+
+        explainEl.classList.add("visible");
+        if (item.readingTranslation) {
+          translationEl.classList.add("visible");
+        }
+      });
+
+      vfBox.appendChild(vfTitle);
+      vfBox.appendChild(vfList);
+      vfBox.appendChild(checkBtn);
+      vfBox.appendChild(summaryPill);
+      vfBox.appendChild(explainEl);
+      if (item.readingTranslation) {
+        vfBox.appendChild(translationEl);
+      }
+      card.appendChild(vfBox);
+
+    // Вариант Б: Обычный тест с 4 вариантами (существующие тексты)
+    } else if (item.prompt && Array.isArray(item.options)) {
       var quizBox = document.createElement("div");
       quizBox.className = "reading-quiz-box";
 
@@ -14019,65 +14422,51 @@ function renderReadingTexts() {
       var optsWrap = document.createElement("div");
       optsWrap.className = "reading-quiz-opts";
 
-      var translationEl = document.createElement("div");
-  translationEl.className = "reading-explain";
-  if (item.readingTranslation) {
-    translationEl.innerHTML = "<strong>Перевод текста:</strong><br>" + item.readingTranslation;
-    if (typeof tokenizeSpanishWordsIntoElement === "function") {
-      tokenizeSpanishWordsIntoElement(translationEl);
-    }
-  }
-
-  var explainEl = document.createElement("div");
-  explainEl.className = "reading-explain";
-  explainEl.textContent = item.explanation || "";
-
- var shuffledReadingOpts = item.options.map(function (optLabel, origIdx) {
-    return { text: optLabel, isCorrect: origIdx === item.correct };
-  });
-  for (var sIdx = shuffledReadingOpts.length - 1; sIdx > 0; sIdx--) {
-    var rIdx = Math.floor(Math.random() * (sIdx + 1));
-    var tmpOpt = shuffledReadingOpts[sIdx];
-    shuffledReadingOpts[sIdx] = shuffledReadingOpts[rIdx];
-    shuffledReadingOpts[rIdx] = tmpOpt;
-  }
-
-  var optButtons = [];
-  shuffledReadingOpts.forEach(function (optObj, idx) {
-    var optBtn = document.createElement("button");
-    optBtn.type = "button";
-    optBtn.className = "reading-opt-btn";
-    optBtn.textContent = optObj.text;
-    optBtn.addEventListener("click", function () {
-      optButtons.forEach(function (b, bIdx) {
-        b.disabled = true;
-        if (shuffledReadingOpts[bIdx].isCorrect) {
-          b.classList.add("correct");
-        } else if (bIdx === idx && !optObj.isCorrect) {
-          b.classList.add("wrong");
-        }
+      var shuffledReadingOpts = item.options.map(function (optLabel, origIdx) {
+        return { text: optLabel, isCorrect: origIdx === item.correct };
       });
-      explainEl.classList.add("visible");
-      if (item.readingTranslation) {
-        translationEl.classList.add("visible");
+      for (var sIdx = shuffledReadingOpts.length - 1; sIdx > 0; sIdx--) {
+        var rIdx = Math.floor(Math.random() * (sIdx + 1));
+        var tmpOpt = shuffledReadingOpts[sIdx];
+        shuffledReadingOpts[sIdx] = shuffledReadingOpts[rIdx];
+        shuffledReadingOpts[rIdx] = tmpOpt;
       }
-    });
-    optButtons.push(optBtn);
-    optsWrap.appendChild(optBtn);
-  });
 
-  quizBox.appendChild(qText);
-  quizBox.appendChild(optsWrap);
-  quizBox.appendChild(explainEl);
-  if (item.readingTranslation) {
-    quizBox.appendChild(translationEl);
-  }
-  card.appendChild(quizBox);
+      var optButtons = [];
+      shuffledReadingOpts.forEach(function (optObj, idx) {
+        var optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.className = "reading-opt-btn";
+        optBtn.textContent = optObj.text;
+        optBtn.addEventListener("click", function () {
+          optButtons.forEach(function (b, bIdx) {
+            b.disabled = true;
+            if (shuffledReadingOpts[bIdx].isCorrect) {
+              b.classList.add("correct");
+            } else if (bIdx === idx && !optObj.isCorrect) {
+              b.classList.add("wrong");
+            }
+          });
+          explainEl.classList.add("visible");
+          if (item.readingTranslation) {
+            translationEl.classList.add("visible");
+          }
+        });
+        optButtons.push(optBtn);
+        optsWrap.appendChild(optBtn);
+      });
+
+      quizBox.appendChild(qText);
+      quizBox.appendChild(optsWrap);
+      quizBox.appendChild(explainEl);
+      if (item.readingTranslation) {
+        quizBox.appendChild(translationEl);
+      }
+      card.appendChild(quizBox);
     }
 
     readingListEl.appendChild(card);
   }
-  var currentReadingIndex = 0;
 
   function updateReadingNav(total) {
     var prevBtn = document.getElementById("btn-reading-prev");
@@ -14127,6 +14516,7 @@ function renderReadingTexts() {
 
   if (backBtn) {
     backBtn.addEventListener("click", function () {
+      closeReadingPopover();
       if (typeof switchScreen === "function") {
         switchScreen("lobby");
       }
@@ -14134,9 +14524,38 @@ function renderReadingTexts() {
   }
 
   tabButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setMaterialsTab(btn.getAttribute("data-mattab"));
+    btn.addEventListener("click", function (ev) {
+      var tab = btn.getAttribute("data-mattab");
+      if (tab === "reading") {
+        ev.stopPropagation();
+        var willOpen = readingPopover ? !readingPopover.classList.contains("open") : false;
+        setMaterialsTab("reading");
+        if (readingPopover && readingTabBtn) {
+          readingPopover.classList.toggle("open", willOpen);
+          readingTabBtn.setAttribute("aria-expanded", String(willOpen));
+        }
+      } else {
+        setMaterialsTab(tab);
+      }
     });
+  });
+
+  readingLevelBtns.forEach(function (btn) {
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      currentReadingLevel = btn.getAttribute("data-rlevel") || "all";
+      currentReadingIndex = 0;
+      updateReadingFilterUI();
+      closeReadingPopover();
+      setMaterialsTab("reading");
+    });
+  });
+
+  document.addEventListener("click", function (ev) {
+    if (!readingPopover || !readingPopover.classList.contains("open")) return;
+    if (!readingPopover.contains(ev.target) && ev.target !== readingTabBtn && (!readingTabBtn || !readingTabBtn.contains(ev.target))) {
+      closeReadingPopover();
+    }
   });
 
   if (searchInput) {
@@ -14155,6 +14574,8 @@ function renderReadingTexts() {
       renderTop100Words();
     });
   });
+
+  updateReadingFilterUI();
 })();
 </script>
 </html>

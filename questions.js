@@ -5981,8 +5981,8 @@ explanation: "«En agosto vamos a Barcelona» — С месяцами испол
     type: "builder",
     typeLabel: "Конструктор A1 • Возраст",
     prompt: "Собери на испанском: «Моему старшему брату двадцать пять лет»",
-    words: ["años", "tiene", "Mi", "cinco", "hermano", "veinte", "mayor", "y", "es"],
-    answer: ["Mi", "hermano", "mayor", "tiene", "veinte", "y", "cinco", "años"],
+    words: ["años", "tiene", "Mi","hermano", "veinticinco", "mayor", "trienta", "es"],
+    answer: ["Mi", "hermano", "mayor", "tiene", "veinticinco", "años"],
     explanation: "«Mi hermano mayor tiene veinte y cinco (veinticinco) años» — Для возраста используется «tener»."
   },
   {
@@ -13187,9 +13187,9 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     type: "builder",
     typeLabel: "Конструктор А0 • Базовые фразы",
     prompt: "Собери фразу: «Я говорю немного по-испански»",
-    words: ["poco", "Hablo", "español", "un", "mucho"],
-    answer: ["Hablo", "un", "poco", "español"],
-    explanation: "«Hablo un poco español» — «Я говорю немного по-испански»."
+    words: ["poco", "Hablo", "español", "un", "mucho","de"],
+    answer: ["Hablo", "un", "poco","de", "español"],
+    explanation: "«Hablo un poco de español» — «Я говорю немного по-испански»."
   },
   {
     id: "a0_457",
@@ -15547,6 +15547,379 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     answer: ["¿Cuántos", "años", "tiene", "tu", "madre?"],
     explanation: "«¿Cuántos años tiene tu madre?» — возраст выражается через глагол «tener»."
   },
+  /* ========================================================================
+     НОВЫЕ 10 ВОПРОСОВ: УРОВЕНЬ A0 (tier: 0)
+     ======================================================================== */
+  {
+    id: "a0_667",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Как по-испански называется «Ветчина / хамон»?",
+    options: ["El jamón", "El queso", "El pollo", "El pescado"],
+    correct: 0,
+    explanation: "«El jamón» — ветчина или знаменитый испанский хамон."
+  },
+  {
+    id: "a0_668",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-испански будет «Акула»?",
+    options: ["La ballena", "El tiburón", "El delfín", "El pez"],
+    correct: 1,
+    explanation: "«El tiburón» — акула, «la ballena» — кит, «el delfín» — дельфин."
+  },
+  {
+    id: "a0_669",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дом",
+    prompt: "Что означает слово «El cuadro» (на стене в комнате)?",
+    options: ["Зеркало", "Окно", "Картина", "Шкаф"],
+    correct: 2,
+    explanation: "«El cuadro» — картина в рамке."
+  },
+  {
+    id: "a0_670",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дом",
+    prompt: "Как по-испански называется «Лестница»?",
+    options: ["La puerta", "La ventana", "La pared", "La escalera"],
+    correct: 3,
+    explanation: "«La escalera» — лестница."
+  },
+  {
+    id: "a0_671",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Как по-испански сказать «Мокрый» (антоним к «seco»)?",
+    options: ["Mojado", "Sucio", "Vacío", "Oscuro"],
+    correct: 0,
+    explanation: "«Mojado» — мокрый / влажный, «seco» — сухой."
+  },
+  {
+    id: "a0_672",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Cantar",
+    prompt: "Вставь правильную форму глагола «cantar» («Ты поёшь в душе?»):",
+    subprompt: "¿Tú _____ en la ducha?",
+    options: ["canto", "cantas", "canta", "cantan"],
+    correct: 1,
+    explanation: "Для местоимения «tú» глаголы на «-ar» получают окончание «-as»: «cantas»."
+  },
+  {
+    id: "a0_673",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Посуда",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="62" y="42" width="6" height="34" rx="3" fill="#cbd5e1"/>
+            <rect x="52" y="34" width="26" height="10" rx="3" fill="#cbd5e1"/>
+            <line x1="55" y1="14" x2="55" y2="36" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="65" y1="14" x2="65" y2="36" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="75" y1="14" x2="75" y2="36" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Какой столовый прибор изображён на картинке?",
+    options: ["La cuchara", "El cuchillo", "El tenedor", "El plato"],
+    correct: 2,
+    explanation: "На картинке вилка — «el tenedor»."
+  },
+  {
+    id: "a0_audio_131",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Послушай фразу и выбери правильный перевод:",
+    audioText: "El tiburón nada muy rápido en el mar.",
+    options: [
+      "Маленькая рыба спит на дне реки.",
+      "Большой кит плывёт очень медленно.",
+      "Весёлый дельфин прыгает над водой.",
+      "Акула очень быстро плавает в море."
+    ],
+    correct: 3,
+    explanation: "«El tiburón nada muy rápido en el mar» — Акула очень быстро плавает в море."
+  },
+  {
+    id: "a0_audio_132",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Еда",
+    prompt: "Что покупает человек?",
+    audioText: "Compro jamón y pan para la cena.",
+    options: [
+      "Ветчину и хлеб на ужин",
+      "Сыр и молоко на завтрак",
+      "Курицу и рис на обед",
+      "Яблоки и воду в школу"
+    ],
+    correct: 0,
+    explanation: "«Compro jamón y pan para la cena» — Я покупаю ветчину и хлеб на ужин."
+  },
+  {
+    id: "a0_build_43",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Магазин",
+    prompt: "Собери на испанском: «Мы продаём свежие цветы здесь»",
+    words: ["aquí", "Vendemos", "flores", "frescas", "frescos", "flor"],
+    answer: ["Vendemos", "flores", "frescas", "aquí"],
+    explanation: "«Vendemos flores frescas aquí» — «las flores» женского рода во множественном числе («frescas»)."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 20 ВОПРОСОВ: УРОВЕНЬ A1 (tier: 1)
+     ======================================================================== */
+  {
+    id: "a1_319",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город и быт",
+    prompt: "Что означает слово «La dirección» (когда заказываешь доставку или такси)?",
+    options: ["Остановка", "Адрес", "Район", "Номер телефона"],
+    correct: 1,
+    explanation: "«La dirección» — адрес (а также «направление»)."
+  },
+  {
+    id: "a1_320",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто такой «El dependiente» в магазине одежды?",
+    options: ["Охранник", "Директор", "Продавец-консультант", "Покупатель"],
+    correct: 2,
+    explanation: "«El dependiente / la dependienta» — продавец в магазине."
+  },
+  {
+    id: "a1_321",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Как по-испански называется «Медсестра»?",
+    options: ["La médica", "La abogada", "La cocinera", "La enfermera"],
+    correct: 3,
+    explanation: "«La enfermera / el enfermero» — медсестра / медбрат."
+  },
+  {
+    id: "a1_322",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Техника",
+    prompt: "Что такое «El cargador» для телефона или ноутбука?",
+    options: ["Зарядное устройство", "Наушники", "Экран", "Пароль"],
+    correct: 0,
+    explanation: "«El cargador» — зарядное устройство (от глагола «cargar» — заряжать)."
+  },
+  {
+    id: "a1_323",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город",
+    prompt: "Где в Испании покупают свежие персики, апельсины и овощи?",
+    options: ["En la librería", "En la frutería", "En la farmacia", "En la taquilla"],
+    correct: 1,
+    explanation: "«La frutería» — фруктово-овощная лавка."
+  },
+  {
+    id: "a1_324",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Время",
+    prompt: "Что означает выражение «A medianoche»?",
+    options: ["В полдень", "На рассвете", "В полночь (в 00:00)", "Поздно утром"],
+    correct: 2,
+    explanation: "«A medianoche» — в полночь (пишется слитно и без артикля, в отличие от «al mediodía»)."
+  },
+  {
+    id: "a1_325",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Время",
+    prompt: "Как перевести фразу «Dentro de una hora»?",
+    options: ["Один час назад", "Целый час", "Каждый час", "Через один час"],
+    correct: 3,
+    explanation: "Предлог «dentro de + время» для будущего означает «через...»."
+  },
+  {
+    id: "a1_326",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Doler (мн. ч.)",
+    prompt: "Выбери правильную форму глагола «doler» для множественного числа («Болят ноги»):",
+    subprompt: "Después de caminar tanto, me _____ los pies.",
+    options: ["duelen", "duele", "dolor", "duelo"],
+    correct: 0,
+    explanation: "«Los pies» — множественное число, поэтому глагол «doler» ставится в форму «duelen»."
+  },
+  {
+    id: "a1_327",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Местоимение Esto",
+    prompt: "Вставь правильное указательное местоимение, когда сам предмет ещё не назван («Что это?»):",
+    subprompt: "¿Qué es _____ que tienes en la mano?",
+    options: ["este", "esto", "esta", "estos"],
+    correct: 1,
+    explanation: "Когда спрашивают о неизвестном предмете или ситуации без существительного, используется форма среднего рода «esto»."
+  },
+  {
+    id: "a1_328",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Faltar",
+    prompt: "Выбери правильную форму глагола «faltar» («Нам не хватает десяти минут»):",
+    subprompt: "Nos _____ diez minutos para llegar a la estación.",
+    options: ["falta", "faltamos", "faltan", "falto"],
+    correct: 2,
+    explanation: "Глагол «faltar» работает как «gustar» и согласуется с «diez minutos» (мн. ч.): «faltan»."
+  },
+  {
+    id: "a1_329",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Надевать одежду",
+    prompt: "Выбери правильный глагол («Когда идёт дождь, я надеваю куртку»):",
+    subprompt: "Cuando llueve, yo me _____ la chaqueta impermeable.",
+    options: ["puedo", "salgo", "llevo", "pongo"],
+    correct: 3,
+    explanation: "«Ponerse + одежда» означает «надевать на себя»; для «yo» используется форма «me pongo»."
+  },
+  {
+    id: "a1_330",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Предлоги времени",
+    prompt: "Какой предлог нужен в значении «через» («Фильм начинается через 15 минут»)?",
+    subprompt: "La película empieza _____ quince minutos.",
+    options: ["dentro de", "hace", "desde", "durante"],
+    correct: 0,
+    explanation: "Для указания времени в будущем («через сколько-то») используется «dentro de» (а «hace» — это «тому назад»)."
+  },
+  {
+    id: "a1_331",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Превосходная степень",
+    prompt: "Как образовать усиление «очень-очень дорогой» от «caro» с суффиксом -ísimo?",
+    subprompt: "¡Mira el precio! Este hotel es _____.",
+    options: ["carísimo", "muy carísimo", "más caro", "carísimos"],
+    correct: 0,
+    explanation: "Суффикс «-ísimo» уже означает высшую степень («безумно дорогой»), поэтому слово «muy» перед «carísimo» не ставится."
+  },
+  {
+    id: "a1_332",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="66" y2="31" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="23" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Son las una en punto",
+      "Son las doce y cinco",
+      "Es la una en punto",
+      "Es las dos menos cinco"
+    ],
+    correct: 2,
+    explanation: "Для 1:00 всегда используется единственное число женского рода: «Es la una en punto» (без «son las»)."
+  },
+  {
+    id: "a1_333",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Техника",
+    svg: `<svg width="210" height="92" viewBox="0 0 210 92">
+            <rect x="8" y="6" width="194" height="80" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/>
+            <rect x="64" y="22" width="76" height="28" rx="4" fill="none" stroke="#f8fafc" stroke-width="2.5"/>
+            <rect x="140" y="30" width="6" height="12" rx="1" fill="#f8fafc"/>
+            <rect x="68" y="26" width="10" height="20" fill="#ef4444"/>
+            <text x="105" y="72" fill="#fda4af" font-size="12" font-weight="bold" text-anchor="middle">BATERÍA BAJA • 5%</text>
+          </svg>`,
+    prompt: "Что нужно подключить к телефону при таком уведомлении?",
+    options: ["El descuento", "El recibo", "El ascensor", "El cargador"],
+    correct: 3,
+    explanation: "«Batería baja» (низкий заряд батареи) — нужен «el cargador» (зарядное устройство)."
+  },
+  {
+    id: "a1_audio_78",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Время",
+    prompt: "Когда начинается фильм?",
+    audioText: "La película empieza dentro de quince minutos.",
+    options: [
+      "Через пятнадцать минут",
+      "Пятнадцать минут назад",
+      "В пятнадцать часов ровно",
+      "Через пятьдесят минут"
+    ],
+    correct: 0,
+    explanation: "«Dentro de quince minutos» — через пятнадцать минут."
+  },
+  {
+    id: "a1_audio_79",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Магазин",
+    prompt: "О чём просит собеседник?",
+    audioText: "Pregúntale al dependiente cuánto cuesta este abrigo.",
+    options: [
+      "Примерить это пальто в примерочной.",
+      "Спросить у продавца, сколько стоит это пальто.",
+      "Оплатить пальто на кассе картой.",
+      "Найти такое же пальто другого размера."
+    ],
+    correct: 1,
+    explanation: "«Pregúntale al dependiente cuánto cuesta este abrigo» — Спроси у продавца, сколько стоит это пальто."
+  },
+  {
+    id: "a1_audio_80",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Здоровье",
+    prompt: "На что жалуется человек?",
+    audioText: "Me duelen mucho los pies después de caminar tanto.",
+    options: [
+      "У него сильно болит спина после работы.",
+      "У него болит голова из-за жары.",
+      "У него очень болят ноги (ступни) после долгой ходьбы.",
+      "Он простудился и хочет спать."
+    ],
+    correct: 2,
+    explanation: "«Me duelen mucho los pies después de caminar tanto» — У меня очень болят ступни после того, как я так много прошёл."
+  },
+  {
+    id: "a1_build_49",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Транспорт",
+    prompt: "Собери на испанском: «Автобус отправляется через десять минут»",
+    words: ["minutos", "sale", "El", "de", "diez", "dentro", "autobús", "hace", "minuto"],
+    answer: ["El", "autobús", "sale", "dentro", "de", "diez", "minutos"],
+    explanation: "«El autobús sale dentro de diez minutos» — значение «через» для будущего времени передаётся через «dentro de»."
+  },
+  {
+    id: "a1_build_50",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Покупки",
+    prompt: "Собери на испанском: «Нам не хватает пяти евро, чтобы купить билет»",
+    words: ["billete", "Nos", "comprar", "cinco", "para", "faltan", "euros", "el", "falta", "por"],
+    answer: ["Nos", "faltan", "cinco", "euros", "para", "comprar", "el", "billete"],
+    explanation: "«Nos faltan cinco euros para comprar el billete» — «cinco euros» во мн. ч. требует «faltan», а цель — «para»."
+  },
 
   /* ========================================================================
      НОВЫЕ 25 ВОПРОСОВ: УРОВЕНЬ A1 (tier: 1)
@@ -15875,6 +16248,394 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     answer: ["A", "mi", "amigo", "le", "gustan", "las", "películas", "españolas"],
     explanation: "«A mi amigo le gustan las películas españolas» — с существительным во мн. ч. («películas») используется «gustan»."
   },
+  /* ========================================================================
+     НОВЫЕ 10 ВОПРОСОВ: УРОВЕНЬ A0 (tier: 0)
+     ======================================================================== */
+  {
+    id: "a0_674",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Что означает слово «La mermelada»?",
+    options: ["Варенье / джем", "Сливочное масло", "Сметана", "Шоколад"],
+    correct: 0,
+    explanation: "«La mermelada» — джем или варенье (например, «mermelada de fresa» — клубничное варенье)."
+  },
+  {
+    id: "a0_675",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Как по-испански называется «Мука»?",
+    options: ["La sal", "La harina", "La miel", "La crema"],
+    correct: 1,
+    explanation: "«La harina» — мука (начальная «h» не читается)."
+  },
+  {
+    id: "a0_676",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Что означает слово «El búho»?",
+    options: ["Орёл", "Ворон", "Сова", "Попугай"],
+    correct: 2,
+    explanation: "«El búho» — сова / филин."
+  },
+  {
+    id: "a0_677",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Предметы",
+    prompt: "Как по-испански называется «Радио»?",
+    options: ["El reloj", "El espejo", "La tele", "La radio"],
+    correct: 3,
+    explanation: "«La radio» — радио (в Испании обычно женского рода)."
+  },
+  {
+    id: "a0_678",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Что означает слово «Suave»?",
+    options: ["Мягкий / нежный", "Твёрдый", "Тяжёлый", "Громкий"],
+    correct: 0,
+    explanation: "«Suave» — мягкий, нежный (на ощупь, о шерсти или вкусе)."
+  },
+  {
+    id: "a0_679",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Beber",
+    prompt: "Вставь правильную форму глагола «beber» («Вы (друзья) пьёте сок»):",
+    subprompt: "Vosotros _____ zumo de naranja.",
+    options: ["bebemos", "bebéis", "beben", "bebes"],
+    correct: 1,
+    explanation: "Для местоимения «vosotros» (вы, мн. ч.) глаголы на «-er» имеют окончание «-éis»: «bebéis»."
+  },
+  {
+    id: "a0_680",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Cantar",
+    prompt: "Вставь правильную форму глагола «cantar» («Они (девушки) поют красивые песни»):",
+    subprompt: "Ellas _____ canciones bonitas.",
+    options: ["canta", "cantamos", "cantan", "cantáis"],
+    correct: 2,
+    explanation: "Для 3-го лица множественного числа («ellos / ellas») окончание «-an»: «cantan»."
+  },
+  {
+    id: "a0_681",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Музыка",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <circle cx="52" cy="52" r="18" fill="#d97706"/>
+            <circle cx="70" cy="46" r="13" fill="#d97706"/>
+            <circle cx="54" cy="51" r="6" fill="#451a03"/>
+            <rect x="80" y="42" width="32" height="7" rx="2" fill="#78350f"/>
+            <rect x="108" y="39" width="8" height="13" rx="2" fill="#451a03"/>
+          </svg>`,
+    prompt: "Какой музыкальный инструмент изображён на картинке?",
+    options: ["El piano", "El tambor", "El violín", "La guitarra"],
+    correct: 3,
+    explanation: "«La guitarra» — гитара."
+  },
+  {
+    id: "a0_audio_133",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Завтрак",
+    prompt: "Что просит человек на завтрак?",
+    audioText: "Quiero tostadas con mermelada de fresa.",
+    options: [
+      "Тосты с клубничным вареньем",
+      "Хлеб со сливочным маслом и мёдом",
+      "Яйцо с сыром и помидором",
+      "Шоколадный торт с молоком"
+    ],
+    correct: 0,
+    explanation: "«Quiero tostadas con mermelada de fresa» — Я хочу тосты с клубничным вареньем."
+  },
+  {
+    id: "a0_build_44",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Дом",
+    prompt: "Собери на испанском: «Моё мягкое одеяло лежит на стуле»",
+    words: ["silla", "Mi", "suave", "en", "manta", "está", "la", "es", "el"],
+    answer: ["Mi", "manta", "suave", "está", "en", "la", "silla"],
+    explanation: "«Mi manta suave está en la silla» — для местоположения всегда используется глагол «estar»."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 10 ВОПРОСОВ: УРОВЕНЬ A1 (tier: 1)
+     ======================================================================== */
+  {
+    id: "a1_334",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город",
+    prompt: "Что такое «La pastelería»?",
+    options: ["Кондитерская", "Мясная лавка", "Книжный магазин", "Больница"],
+    correct: 0,
+    explanation: "«La pastelería» — кондитерская (где продают торты и пирожные — «pasteles»)."
+  },
+  {
+    id: "a1_335",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто ремонтирует машины — как по-испански «Автомеханик»?",
+    options: ["El bombero", "El mecánico", "El abogado", "El camarero"],
+    correct: 1,
+    explanation: "«El mecánico / la mecánica» — механик."
+  },
+  {
+    id: "a1_336",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Дом",
+    prompt: "Что означает слово «La bañera» в ванной комнате?",
+    options: ["Душ", "Раковина", "Ванна", "Полотенце"],
+    correct: 2,
+    explanation: "«La bañera» — ванна, «la ducha» — душ."
+  },
+  {
+    id: "a1_337",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Возвратные глаголы",
+    prompt: "Выбери правильный глагол («Когда прихожу домой, я снимаю обувь»):",
+    subprompt: "Al llegar a casa, me _____ los zapatos.",
+    options: ["pongo", "salgo", "dejo", "quito"],
+    correct: 3,
+    explanation: "«Quitarse» — снимать с себя одежду или обувь («me quito los zapatos»)."
+  },
+  {
+    id: "a1_338",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Por qué vs Porque",
+    prompt: "Выбери правильное написание вопросительного «Почему?»:",
+    subprompt: "— ¿_____ llegas tarde? — Porque hay mucho tráfico.",
+    options: ["Por qué", "Porque", "Porqué", "Para qué"],
+    correct: 0,
+    explanation: "В вопросе «почему?» пишется раздельно и с ударением — «Por qué», а в ответе «потому что» слитно — «Porque»."
+  },
+  {
+    id: "a1_339",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Algún",
+    prompt: "Вставь правильную форму слова «какой-нибудь» перед существительным м. р. ед. ч.:",
+    subprompt: "¿Tienes _____ libro en español?",
+    options: ["alguno", "algún", "alguna", "algunos"],
+    correct: 1,
+    explanation: "Перед существительным мужского рода единственного числа «alguno» усекается до «algún»."
+  },
+  {
+    id: "a1_340",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="49" y2="29" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="75" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Son las doce y media",
+      "Son las diez y media",
+      "Son las once y media",
+      "Es la una menos cuarto"
+    ],
+    correct: 2,
+    explanation: "Часовая стрелка между 11 и 12, минутная на 6 — «Son las once y media» (11:30)."
+  },
+  {
+    id: "a1_audio_81",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Магазин",
+    prompt: "Что покупают друзья?",
+    audioText: "Compramos pasteles frescos en la pastelería del barrio.",
+    options: [
+      "Свежий хлеб в булочной в центре",
+      "Фрукты и овощи на уличном рынке",
+      "Холодные напитки в супермаркете",
+      "Свежие пирожные в кондитерской в районе"
+    ],
+    correct: 3,
+    explanation: "«Compramos pasteles frescos en la pastelería del barrio» — Мы покупаем свежие пирожные в районной кондитерской."
+  },
+  {
+    id: "a1_audio_82",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Город",
+    prompt: "Зачем человек едет в мастерскую?",
+    audioText: "Llevo el coche al taller porque necesito un mecánico.",
+    options: [
+      "Ему нужен автомеханик, поэтому он везёт машину в мастерскую.",
+      "Он хочет продать старую машину и купить новую.",
+      "Ему нужно помыть машину перед длинной поездкой.",
+      "Он ищет бесплатную парковку рядом с работой."
+    ],
+    correct: 0,
+    explanation: "«Llevo el coche al taller porque necesito un mecánico» — «el taller» = автомастерская."
+  },
+  {
+    id: "a1_build_51",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Дом",
+    prompt: "Собери на испанском: «Когда я прихожу домой, я снимаю пальто»",
+    words: ["abrigo", "me", "Cuando", "casa", "el", "quito", "llego", "a", "te", "la"],
+    answer: ["Cuando", "llego", "a", "casa", "me", "quito", "el", "abrigo"],
+    explanation: "«Cuando llego a casa me quito el abrigo» — возвратное «quitarse» с «yo» даёт «me quito»."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 10 ВОПРОСОВ: УРОВЕНЬ A2–B1 (tier: 2)
+     ======================================================================== */
+  {
+    id: "b1_154",
+    tier: 2,
+    type: "grammar",
+    typeLabel: "Грамматика A2–B1 • Subjuntivo (поиск)",
+    prompt: "Выбери форму глагола при поиске неизвестного человека с нужным качеством:",
+    subprompt: "Buscamos un guía que _____ hablar español y ruso.",
+    options: ["sabe", "sepa", "sabrá", "sabía"],
+    correct: 1,
+    explanation: "Когда мы ищем кого-то или что-то желаемое, но пока не знаем конкретного человека, в придаточном нужен Subjuntivo: «que sepa»."
+  },
+  {
+    id: "b1_155",
+    tier: 2,
+    type: "grammar",
+    typeLabel: "Грамматика A2–B1 • Indefinido (conducir)",
+    prompt: "Выбери правильную форму прошедшего времени от глагола «conducir» (вести машину):",
+    subprompt: "El verano pasado mi padre _____ durante cinco horas seguidas.",
+    options: ["conducía", "condució", "condujo", "ha conducido"],
+    correct: 2,
+    explanation: "Глаголы на «-ducir» в Pretérito Indefinido меняют основу на «-duj-»: «él condujo»."
+  },
+  {
+    id: "b1_156",
+    tier: 2,
+    type: "grammar",
+    typeLabel: "Грамматика A2–B1 • Futuro Simple (salir)",
+    prompt: "Выбери правильную форму будущего времени от неправильного глагола «salir»:",
+    subprompt: "El próximo vuelo _____ con diez minutos de retraso.",
+    options: ["salirá", "salió", "salía", "saldrá"],
+    correct: 3,
+    explanation: "У глагола «salir» в будущем времени выпадает «i» и появляется «d»: основа «saldr-» → «saldrá»."
+  },
+  {
+    id: "b1_157",
+    tier: 2,
+    type: "grammar",
+    typeLabel: "Грамматика A2–B1 • Cualquier",
+    prompt: "Вставь правильную форму «любой» перед существительным («в любое время дня»):",
+    subprompt: "Puedes llamarme a _____ hora del día si necesitas ayuda.",
+    options: ["cualquier", "cualquiera", "cualesquiera", "cada"],
+    correct: 0,
+    explanation: "Перед существительным (как мужского, так и женского рода) «cualquiera» усекается до «cualquier»."
+  },
+  {
+    id: "b1_158",
+    tier: 2,
+    type: "translate",
+    typeLabel: "Лексика A2–B1 • Ложные друзья",
+    prompt: "Что означает испанское слово «La lectura»?",
+    options: ["Лекция", "Чтение", "Учебник", "Литература"],
+    correct: 1,
+    explanation: "«La lectura» — чтение (ложный друг английского «lecture»; а «лекция» по-испански — «la conferencia» или «la clase»)."
+  },
+  {
+    id: "b1_159",
+    tier: 2,
+    type: "translate",
+    typeLabel: "Лексика A2–B1 • Идиомы",
+    prompt: "Что означает испанская идиома «Dar en el clavo»?",
+    options: [
+      "Попасть в неловкую ситуацию",
+      "Устать от долгой работы",
+      "Попасть точно в цель / угадать суть",
+      "Передумать в последний момент"
+    ],
+    correct: 2,
+    explanation: "«Dar en el clavo» (буквально «ударить по шляпке гвоздя») — попасть точно в точку, найти верное решение."
+  },
+  {
+    id: "b1_160",
+    tier: 2,
+    type: "visual",
+    typeLabel: "Картинка A2–B1 • Работа",
+    svg: `<svg width="240" height="96" viewBox="0 0 240 96">
+            <rect x="8" y="6" width="224" height="84" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="120" y="27" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">SE BUSCA CAMARERO/A</text>
+            <text x="120" y="48" fill="#f1f5f9" font-size="10.5" text-anchor="middle">Imprescindible experiencia previa</text>
+            <text x="120" y="69" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">JORNADA COMPLETA • CONTRATO FIJO</text>
+          </svg>`,
+    prompt: "Что означает условие «JORNADA COMPLETA» в объявлении о вакансии?",
+    options: [
+      "Работа только по выходным",
+      "Удалённая работа без офиса",
+      "Неоплачиваемая стажировка",
+      "Полный рабочий день"
+    ],
+    correct: 3,
+    explanation: "«Jornada completa» — полная занятость / полный рабочий день (а неполный день — «media jornada»)."
+  },
+  {
+    id: "b1_audio_154",
+    tier: 2,
+    type: "audio",
+    typeLabel: "Аудирование A2–B1 • Техника",
+    prompt: "Какой компьютер ищет говорящий?",
+    audioText: "Necesito un ordenador que funcione rápido para editar vídeos.",
+    options: [
+      "Компьютер, который быстро работает, чтобы монтировать видео.",
+      "Лёгкий ноутбук с большим экраном для чтения новостей.",
+      "Дешёвый планшет для просмотра фильмов в дороге.",
+      "Новый телефон с хорошей камерой для путешествий."
+    ],
+    correct: 0,
+    explanation: "«Un ordenador que funcione rápido para editar vídeos» — после желаемого, но ещё не найденного объекта стоит Subjuntivo («funcione»)."
+  },
+  {
+    id: "b1_audio_155",
+    tier: 2,
+    type: "audio",
+    typeLabel: "Аудирование A2–B1 • Поездка",
+    prompt: "Чем закончился маршрут?",
+    audioText: "A pesar del cansancio, conseguimos terminar la ruta a tiempo.",
+    options: [
+      "Они сошли с маршрута раньше времени из-за сильной усталости.",
+      "Несмотря на усталость, им удалось закончить маршрут вовремя.",
+      "Маршрут оказался слишком коротким, и они почти не устали.",
+      "Они заблудились и вернулись домой только ночью."
+    ],
+    correct: 1,
+    explanation: "«A pesar del cansancio, conseguimos terminar la ruta a tiempo» — «a pesar de» = несмотря на, «conseguir» = суметь / добиться."
+  },
+  {
+    id: "b1_build_53",
+    tier: 2,
+    type: "builder",
+    typeLabel: "Конструктор A2–B1 • Subjuntivo",
+    prompt: "Собери на испанском: «Я ищу квартиру, в которой есть большая терраса»",
+    words: ["grande", "Busco", "tenga", "un", "terraza", "piso", "que", "una", "tiene"],
+    answer: ["Busco", "un", "piso", "que", "tenga", "una", "terraza", "grande"],
+    explanation: "«Busco un piso que tenga una terraza grande» — при поиске неизвестного варианта с нужным свойством используется Subjuntivo («tenga»)."
+  },
 /* ==========================================================================
      НОВЫЙ ТИП: READING (ТЕКСТЫ ДЛЯ ЧТЕНИЯ И АУДИРОВАНИЯ С TTS)
      Вставь эти объекты внутрь массива QUESTIONS_DB (перед закрывающей "];")
@@ -15939,7 +16700,7 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     type: "reading",
     typeLabel: "Чтение A1 • Мексика, Юкатан",
     readingTitle: "Chichén Itzá y los cenotes de Yucatán",
-    readingText: "En la península de Yucatán, en México, visitamos Chichén Itzá muy temprano para evitar el calor fuerte. La pirámide de Kukulcán es enorme y impresiona desde el primer momento. Después caminamos por senderos verdes y nos bañamos en un cenote de agua clara y fresca. Al final comimos tacos de cochinita pibil en un restaurante pequeño cerca de la carretera.",
+    readingText: "En la península de Yucatán, en México, visitamos Chichén Itzá muy temprano para evitar el calor fuerte. La pirámide de Kukulcán es enorme e impresiona desde el primer momento. Después caminamos por senderos verdes y nos bañamos en un cenote de agua clara y fresca. Al final comimos tacos de cochinita pibil en un restaurante pequeño cerca de la carretera.",
     readingTranslation: "На полуострове Юкатан в Мексике мы посетили Чичен-Ицу очень рано, чтобы избежать сильной жары. Пирамида Кукулькана огромная и впечатляет с первой секунды. Затем мы прошлись по зелёным тропинкам и искупались в сеноте с чистой и прохладной водой. Под конец мы поели такос с кочинитой пибиль в небольшом ресторанчике у дороги.",
     prompt: "Что сделали путешественники после посещения Chichén Itzá?",
     options: [
@@ -16172,6 +16933,349 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     ],
     correct: 0,
     explanation: "В тексте написано: «El nombre viene de la línea del ecuador»."
+  },
+  /* ========================================================================
+     ЕЩЁ 20 ЗАДАНИЙ READING В ФОРМАТЕ VERDADERO O FALSO (81 .. 100)
+     ======================================================================== */
+  {
+    id: "read_vf_a0_81",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "El jardín de mi abuelo",
+    readingText: "Mi abuelo tiene una casa pequeña con un jardín muy bonito. En el jardín hay dos árboles altos y muchas flores rojas y amarillas. Por la mañana mi abuelo bebe té verde debajo de un árbol y escucha a los pájaros. A veces yo voy a su casa y le ayudo a regar las plantas.",
+    readingTranslation: "У моего дедушки есть небольшой дом с очень красивым садом. В саду растут два высоких дерева и много красных и жёлтых цветов. По утрам мой дедушка пьёт зелёный чай под деревом и слушает птиц. Иногда я прихожу к нему домой и помогаю ему поливать растения.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "У дедушки большой дом без сада.", isTrue: false },
+      { text: "В саду растут два высоких дерева и разноцветные цветы.", isTrue: true },
+      { text: "По утрам дедушка пьёт кофе на кухне.", isTrue: false },
+      { text: "Иногда внук или внучка помогает ему поливать растения.", isTrue: true }
+    ],
+    explanation: "Дом небольшой с красивым садом, в нём два высоких дерева и красные с жёлтыми цветы; утром дедушка пьёт зелёный чай под деревом («bebe té verde»), а рассказчик помогает поливать растения."
+  },
+  {
+    id: "read_vf_a0_82",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Ropa para el frío",
+    readingText: "Hoy es enero y hace mucho frío en la ciudad. Nieva un poco en la calle y el viento es fuerte. Antes de salir, Luis se pone un abrigo gris, una bufanda azul y unas botas negras. No lleva gafas de sol porque el cielo está lleno de nubes.",
+    readingTranslation: "Сегодня январь, и в городе очень холодно. На улице немного идёт снег, и дует сильный ветер. Перед выходом Луис надевает серое пальто, синий шарф и чёрные ботинки. Солнцезащитные очки он не берёт, потому что небо затянуто облаками.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "На улице тёплая и солнечная погода.", isTrue: false },
+      { text: "Луис надевает серое пальто и синий шарф.", isTrue: true },
+      { text: "Обувь Луиса чёрного цвета.", isTrue: true },
+      { text: "Луис берёт с собой солнцезащитные очки.", isTrue: false }
+    ],
+    explanation: "В январе холодно, идёт снег и ветрено; Луис надевает серое пальто, синий шарф и чёрные ботинки («botas negras»), а очки не берёт из-за облачного неба."
+  },
+  {
+    id: "read_vf_a0_83",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Mi amiga Carmen",
+    readingText: "Carmen es mi mejor amiga y vive en Valencia. Tiene veintiséis años y trabaja como profesora de música en una escuela. Le gusta mucho tocar el piano y leer novelas por la noche. Los sábados vamos juntas al cine o tomamos un zumo de naranja.",
+    readingTranslation: "Кармен — моя лучшая подруга, и она живёт в Валенсии. Ей двадцать шесть лет, и она работает учительницей музыки в школе. Она очень любит играть на пианино и читать романы по вечерам. По субботам мы вместе ходим в кино или пьём апельсиновый сок.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Кармен живёт в Валенсии и работает учительницей музыки.", isTrue: true },
+      { text: "Кармен тридцать шесть лет.", isTrue: false },
+      { text: "Вечерами она любит читать романы.", isTrue: true },
+      { text: "По субботам подруги обычно ходят в спортзал.", isTrue: false }
+    ],
+    explanation: "Кармен 26 лет («veintiséis años»), она живёт в Валенсии и преподаёт музыку, вечером читает романы, а по субботам они ходят в кино или пьют апельсиновый сок."
+  },
+  {
+    id: "read_vf_a0_84",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Una tarde en la playa",
+    readingText: "En agosto pasamos el día en la playa con mis primos. El agua del mar está limpia y tibia. Nadamos durante una hora y jugamos con una pelota amarilla en la arena. Después compramos dos helados de limón y descansamos bajo la sombrilla.",
+    readingTranslation: "В августе мы проводим день на пляже с моими двоюродными братьями. Морская вода чистая и тёплая. Мы плаваем целый час и играем с жёлтым мячом на песке. Потом мы покупаем два лимонных мороженых и отдыхаем под зонтом.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой отдыхает на пляже в августе вместе с двоюродными братьями.", isTrue: true },
+      { text: "Вода в море грязная и очень холодная.", isTrue: false },
+      { text: "Они играют на песке с жёлтым мячом.", isTrue: true },
+      { text: "После купания они покупают шоколадный торт.", isTrue: false }
+    ],
+    explanation: "Они отдыхают в августе с кузенами, вода чистая и тёплая («limpia y tibia»), играют с жёлтым мячом, а затем покупают лимонное мороженое («helados de limón»)."
+  },
+  {
+    id: "read_vf_a0_85",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "La fiesta de cumpleaños",
+    readingText: "Hoy es viernes y celebramos el cumpleaños de Lucas en nuestra casa. En la mesa del salón hay un pastel grande de fresas, fruta fresca y tres botellas de zumo. Vienen seis amigos del colegio y escuchamos música alegre. Lucas está muy feliz con su regalo nuevo: una bicicleta roja.",
+    readingTranslation: "Сегодня пятница, и мы отмечаем день рождения Лукаса у нас дома. На столе в гостиной стоят большой клубничный торт, свежие фрукты и три бутылки сока. Приходят шесть друзей из школы, и мы слушаем весёлую музыку. Лукас очень счастлив из-за своего нового подарка — красного велосипеда.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Праздник проходит в кафе в центре города.", isTrue: false },
+      { text: "На столе есть клубничный торт и три бутылки сока.", isTrue: true },
+      { text: "На день рождения приходят шестеро школьных друзей.", isTrue: true },
+      { text: "Лукасу подарили новый синий рюкзак.", isTrue: false }
+    ],
+    explanation: "Праздник проходит дома («en nuestra casa»), на столе клубничный торт, фрукты и 3 бутылки сока, пришли 6 друзей, а подарком стал красный велосипед («una bicicleta roja»)."
+  },
+  {
+    id: "read_vf_a0_86",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Mi reloj nuevo",
+    readingText: "Mi tío me regaló un reloj nuevo la semana pasada. Es un reloj pequeño, moderno y de color negro. Ahora lo llevo todos los días en la mano izquierda para llegar a tiempo a clase. Funciona muy bien y me gusta mucho.",
+    readingTranslation: "На прошлой неделе мой дядя подарил мне новые часы. Это маленькие, современные часы чёрного цвета. Теперь я ношу их каждый день на левой руке, чтобы приходить на уроки вовремя. Они отлично работают и мне очень нравятся.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Часы герою подарила его бабушка.", isTrue: false },
+      { text: "Новые часы маленькие и чёрного цвета.", isTrue: true },
+      { text: "Герой носит часы на левой руке каждый день.", isTrue: true },
+      { text: "Часы сломаны и показывают неправильное время.", isTrue: false }
+    ],
+    explanation: "Часы подарил дядя («Mi tío»), они маленькие и чёрные, герой носит их на левой руке каждый день, и они отлично работают («Funciona muy bien»)."
+  },
+  {
+    id: "read_vf_a0_87",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "La clase de dibujo",
+    readingText: "Todos los sábados por la mañana voy a una clase de dibujo cerca de mi casa. Somos ocho alumnos en el grupo y nuestro profesor es muy paciente. Hoy dibujamos una montaña, un río azul y dos casas blancas en papel grande. No usamos lápices, solo pintamos con pinceles.",
+    readingTranslation: "Каждую субботу утром я хожу на урок рисования недалеко от дома. В группе нас восемь учеников, и наш учитель очень терпеливый. Сегодня мы рисуем на большой бумаге гору, синюю реку и два белых дома. Мы не используем карандаши, а рисуем только кистями.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Занятия по рисованию проходят по воскресеньям вечером.", isTrue: false },
+      { text: "В группе восемь учеников.", isTrue: true },
+      { text: "Сегодня они рисуют гору, синюю реку и два белых дома.", isTrue: true },
+      { text: "Ученики используют карандаши и не берут кисти.", isTrue: false }
+    ],
+    explanation: "Урок проходит по субботам утром («sábados por la mañana»), в группе 8 учеников, на рисунке гора, река и два дома, и рисуют они только кистями («solo pintamos con pinceles»)."
+  },
+  {
+    id: "read_vf_a1_88",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Un concierto en el parque",
+    readingText: "Este viernes hay un concierto gratuito de música acústica en el parque central. Empieza a las ocho de la tarde y dura aproximadamente dos horas. Voy a ir con mis compañeros de piso y vamos a llevar una manta para sentarnos en la hierba. Si llueve, el concierto se trasladará al centro cultural.",
+    readingTranslation: "В эту пятницу в центральном парке пройдёт бесплатный концерт акустической музыки. Он начинается в восемь вечера и длится примерно два часа. Я пойду со своими соседями по квартире, и мы возьмём плед, чтобы сидеть на траве. Если пойдёт дождь, концерт перенесут в культурный центр.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Билет на концерт в центральном парке стоит дорого.", isTrue: false },
+      { text: "Концерт начинается в 20:00 и длится около двух часов.", isTrue: true },
+      { text: "Герой пойдёт на концерт вместе с соседями по квартире.", isTrue: true },
+      { text: "В случае дождя концерт полностью отменят.", isTrue: false }
+    ],
+    explanation: "Концерт бесплатный («gratuito»), начинается в 20:00, длится около 2 часов, идут соседи по квартире с пледом, а при дожде его перенесут в культурный центр («se trasladará»)."
+  },
+  {
+    id: "read_vf_a1_89",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Viaje en autobús a Sevilla",
+    readingText: "Mañana viajo en autobús desde Córdoba hasta Sevilla para visitar a mi prima. Compré el billete en la taquilla de la estación y elegí un asiento al lado de la ventanilla. El autobús sale a las nueve menos cuarto de la mañana y tarda casi dos horas. Solo llevo una mochila pequeña, así que no necesito facturar equipaje.",
+    readingTranslation: "Завтра я еду на автобусе из Кордовы в Севилью, чтобы навестить двоюродную сестру. Я купила билет в кассе вокзала и выбрала место у окна. Автобус отправляется без четверти девять утра и едет почти два часа. Я беру с собой только маленький рюкзак, поэтому мне не нужно сдавать багаж.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Героиня едет в Севилью на поезде.", isTrue: false },
+      { text: "Она выбрала место рядом с окном.", isTrue: true },
+      { text: "Автобус отправляется в 8:45 утра.", isTrue: true },
+      { text: "У неё с собой два больших чемодана.", isTrue: false }
+    ],
+    explanation: "Поездка на автобусе («en autobús»), место у окна («al lado de la ventanilla»), отправление в 8:45 («nueve menos cuarto»), а с собой только маленький рюкзак («una mochila pequeña»)."
+  },
+  {
+    id: "read_vf_a1_90",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Aprender a nadar de adulto",
+    readingText: "Hace tres meses decidí apuntarme a clases de natación porque nunca aprendí a nadar bien de niño. Voy a la piscina cubierta dos veces por semana, los lunes y los miércoles por la tarde. Al principio tenía un poco de miedo al agua profunda, pero mi monitora es muy paciente. Ahora ya nado sin problemas y me siento con mucha más energía.",
+    readingTranslation: "Три месяца назад я решил записаться на уроки плавания, потому что в детстве так и не научился хорошо плавать. Я хожу в крытый бассейн два раза в неделю — по понедельникам и средам вечером. Сначала я немного боялся глубокой воды, но мой инструктор очень терпеливая. Сейчас я уже спокойно плаваю и чувствую гораздо больше энергии.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "В детстве герой уже отлично умел плавать.", isTrue: false },
+      { text: "Он ходит в крытый бассейн по понедельникам и средам.", isTrue: true },
+      { text: "Сначала он немного боялся глубокой воды.", isTrue: true },
+      { text: "Сейчас занятия дают ему больше энергии.", isTrue: true }
+    ],
+    explanation: "В детстве он не научился плавать («nunca aprendí»), занимается дважды в неделю по понедельникам и средам, сначала боялся глубины, а теперь чувствует больше энергии."
+  },
+  {
+    id: "read_vf_a1_91",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Una mañana en el museo",
+    readingText: "El domingo fuimos al museo de arte moderno con toda la clase. Compramos las entradas por internet para no hacer cola en la puerta. Al entrar alquilamos una audioguía que explicaba la historia de cada cuadro famoso. Antes de salir, compré dos postales en la tienda del museo para enviarlas a mi familia.",
+    readingTranslation: "В воскресенье мы пошли в музей современного искусства всем классом. Мы купили билеты через интернет, чтобы не стоять в очереди у входа. Войдя внутрь, мы взяли напрокат аудиогид, который рассказывал историю каждой известной картины. Перед уходом я купил в музейном магазине две открытки, чтобы отправить их своей семье.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Класс купил билеты онлайн, чтобы избежать очереди.", isTrue: true },
+      { text: "Аудиогид в музее не работал.", isTrue: false },
+      { text: "На выходе герой купил две открытки для своей семьи.", isTrue: true },
+      { text: "Они посетили музей в понедельник вечером.", isTrue: false }
+    ],
+    explanation: "Они ходили в воскресенье («El domingo»), купили билеты онлайн от очереди («para no hacer cola»), пользовались аудиогидом и купили две открытки семье."
+  },
+  {
+    id: "read_vf_a1_92",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Cocinar tortilla de patatas",
+    readingText: "Hoy quiero preparar una tortilla de patatas para la cena. Necesito cinco huevos, cuatro patatas medianas, una cebolla dulce, aceite de oliva y un poco de sal. Primero pelo y corto las patatas en láminas finas y las frío despacio en la sartén. Mientras tanto, bato los huevos en un bol grande.",
+    readingTranslation: "Сегодня я хочу приготовить картофельную тортилью на ужин. Мне нужны пять яиц, четыре средние картофелины, одна сладкая луковица, оливковое масло и немного соли. Сначала я чищу и нарезаю картофель тонкими ломтиками и медленно обжариваю их на сковороде. Тем временем я взбиваю яйца в большой миске.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Блюдо готовится на завтрак.", isTrue: false },
+      { text: "В рецепте используются яйца, картофель, лук, масло и соль.", isTrue: true },
+      { text: "Картофель нарезается тонкими ломтиками и обжаривается на сковороде.", isTrue: true },
+      { text: "Автор готовит тортилью без яиц.", isTrue: false }
+    ],
+    explanation: "Тортилью готовят на ужин («para la cena»), в списке есть 5 яиц, картофель, лук, масло и соль, а картофель режется тонкими ломтиками («láminas finas») и жарится."
+  },
+  {
+    id: "read_vf_a1_93",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Llegó el otoño a la ciudad",
+    readingText: "En octubre los días son más cortos y empieza a refrescar por las tardes. Las hojas de los árboles del parque cambian de color y cubren el suelo de tonos naranjas y marrones. Muchas mañanas hay niebla ligera cerca del río. Es la época perfecta para llevar un jersey cómodo y tomar bebidas calientes.",
+    readingTranslation: "В октябре дни становятся короче, и по вечерам начинает холодать. Листья на деревьях в парке меняют цвет и покрывают землю оранжевыми и коричневыми оттенками. Многие утра у реки бывает лёгкий туман. Это идеальное время, чтобы носить уютный свитер и пить горячие напитки.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "В октябре дни становятся длиннее и жарче.", isTrue: false },
+      { text: "Опавшие листья в парке окрашивают землю в оранжевые и коричневые цвета.", isTrue: true },
+      { text: "По утрам возле реки нередко стоит лёгкий туман.", isTrue: true },
+      { text: "В такую погоду люди носят летние футболки без свитеров.", isTrue: false }
+    ],
+    explanation: "В октябре дни короче («más cortos»), по вечерам прохладно, листья оранжевые и коричневые, у реки бывает лёгкий туман («niebla ligera»), и носят уютный свитер."
+  },
+  {
+    id: "read_vf_a1_94",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Perder el último metro",
+    readingText: "El sábado salimos a cenar en un barrio bastante lejos de mi casa. La conversación fue tan divertida que no miramos el reloj hasta medianoche. Cuando llegamos a la estación de metro, la puerta ya estaba cerrada. Por suerte, pasó un autobús nocturno diez minutos después y no tuve que pagar un taxi caro.",
+    readingTranslation: "В субботу мы пошли поужинать в районе довольно далеко от моего дома. Беседа была такой весёлой, что мы не смотрели на часы до полуночи. Когда мы дошли до станции метро, двери уже были закрыты. К счастью, через десять минут прошёл ночной автобус, и мне не пришлось платить за дорогое такси.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Друзья ужинали совсем рядом с домом рассказчика.", isTrue: false },
+      { text: "Они заметили время только в полночь.", isTrue: true },
+      { text: "Станция метро уже закрылась к их приходу.", isTrue: true },
+      { text: "Рассказчику пришлось ехать домой на дорогом такси.", isTrue: false }
+    ],
+    explanation: "Ужинали далеко от дома («bastante lejos»), посмотрели на часы в полночь («hasta medianoche»), метро было закрыто, а домой он уехал на ночном автобусе («autobús nocturno»)."
+  },
+  {
+    id: "read_vf_b1_95",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Los cafés de intercambio de idiomas",
+    readingText: "En muchas ciudades grandes se organizan encuentros semanales en cafeterías para practicar idiomas de manera informal. La idea es sencilla: personas de distintos países se sientan juntas y dedican la mitad del tiempo a conversar en español y la otra mitad en otra lengua, como inglés o francés. Además de perder el miedo a equivocarse, quienes asisten suelen hacer amistades nuevas y conocer expresiones cotidianas que no aparecen en los manuales.",
+    readingTranslation: "Во многих крупных городах в кафе организуют еженедельные встречи для неформальной практики языков. Идея проста: люди из разных стран садятся вместе и половину времени общаются на испанском, а другую половину — на другом языке, например английском или французском. Помимо избавления от страха ошибиться, участники нередко заводят новых друзей и узнают живые выражения, которых нет в учебниках.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Встречи языкового обмена проходят еженедельно в неформальной обстановке.", isTrue: true },
+      { text: "Участники говорят исключительно на испанском языке всё время встречи.", isTrue: false },
+      { text: "Подобная практика помогает перестать бояться ошибок в речи.", isTrue: true },
+      { text: "На встречах обсуждают только сложные правила из академических учебников.", isTrue: false }
+    ],
+    explanation: "Встречи проходят каждую неделю в кафе, время делят пополам между языками, участники преодолевают страх ошибок («perder el miedo a equivocarse») и учат живые разговорные фразы."
+  },
+  {
+    id: "read_vf_b1_96",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Viajar solo con equipaje de mano",
+    readingText: "Cada vez más viajeros prefieren desplazarse únicamente con una mochila o una maleta pequeña de cabina incluso en escapadas de una semana. De este modo evitan esperar frente a las cintas de equipaje al aterrizar y reducen el riesgo de que su maleta se extravíe durante una escala. Aunque al hacer la maleta hay que elegir prendas que combinen bien entre sí, la ligereza al moverse por estaciones y calles empedradas compensa el esfuerzo.",
+    readingTranslation: "Всё больше путешественников предпочитают ездить только с рюкзаком или небольшим чемоданом ручной клади даже в поездки длиной в неделю. Так они избегают ожидания у багажных лент после посадки и снижают риск потери чемодана при пересадке. Хотя при сборах приходится подбирать вещи, которые хорошо сочетаются друг с другом, лёгкость передвижения по вокзалам и мощёным улочкам окупает эти усилия.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Путешествие с ручной кладью избавляет от ожидания у багажной ленты.", isTrue: true },
+      { text: "Такой способ подходит только для поездок короче двух дней.", isTrue: false },
+      { text: "При сборах важно выбирать одежду, которая легко комбинируется.", isTrue: true },
+      { text: "Отказ от большого чемодана увеличивает риск его потери при пересадке.", isTrue: false }
+    ],
+    explanation: "Ручная кладь удобна даже на неделю («de una semana»), избавляет от ожидания у ленты и снижает риск потери («reducen el riesgo»), а одежду подбирают так, чтобы вещи сочетались."
+  },
+  {
+    id: "read_vf_b1_97",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "La vida en los mercados municipales",
+    readingText: "Los mercados tradicionales de España han sabido renovarse sin perder su esencia original. Junto a los puestos de siempre donde los vecinos compran pescado fresco, embutidos y fruta de temporada, muchos mercados cuentan hoy con pequeñas barras gastronómicas. Allí es habitual pedir unas tapas recién cocinadas o charlar con los comerciantes, que conocen por su nombre a la clientela habitual.",
+    readingTranslation: "Традиционные рынки Испании сумели обновиться, не утратив своей изначальной сути. Рядом с привычными прилавками, где местные жители покупают свежую рыбу, колбасы и сезонные фрукты, во многих рынках сегодня работают небольшие гастрономические стойки. Там принято заказывать свежеприготовленные тапас или болтать с продавцами, которые знают постоянных покупателей по именам.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "На испанских рынках больше не продают свежую рыбу и фрукты.", isTrue: false },
+      { text: "Во многих обновлённых рынках появились небольшие стойки с тапас.", isTrue: true },
+      { text: "Продавцы часто знают постоянных покупателей по имени.", isTrue: true },
+      { text: "На рынках запрещено готовить и есть еду на месте.", isTrue: false }
+    ],
+    explanation: "На прилавках по-прежнему продают рыбу, колбасы и сезонные фрукты, рядом открылись гастрономические стойки со свежими тапас, а продавцы знают постоянных клиентов по именам."
+  },
+  {
+    id: "read_vf_b1_98",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Apagar las pantallas antes de dormir",
+    readingText: "Consultar el teléfono o ver series en la cama justo antes de acostarse se ha vuelto un hábito muy extendido, pero afecta al descanso nocturno. La luz intensa de las pantallas engaña al cerebro y retrasa la sensación natural de sueño, además de mantener la mente activa con noticias y mensajes. Dejar el móvil fuera del dormitorio y leer unas páginas en papel durante veinte minutos facilita conciliar el sueño mucho más rápido.",
+    readingTranslation: "Проверка телефона или просмотр сериалов в постели прямо перед сном стали очень распространённой привычкой, но это вредит ночному отдыху. Яркий свет экранов обманывает мозг и задерживает естественное чувство сонливости, а также держит ум в напряжении из-за новостей и сообщений. Если оставлять телефон за пределами спальни и читать бумажную книгу двадцать минут, засыпать становится гораздо быстрее.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Свет экранов задерживает естественное наступление сонливости.", isTrue: true },
+      { text: "Чтение новостей в телефоне помогает мозгу быстрее расслабиться.", isTrue: false },
+      { text: "Оставлять телефон вне спальни полезно для быстрого засыпания.", isTrue: true },
+      { text: "Бумажные книги вредят сну так же сильно, как и экраны.", isTrue: false }
+    ],
+    explanation: "Свет экрана задерживает сонливость («retrasa la sensación natural de sueño»), новости и сообщения держат ум активным, а бумага в течение 20 минут без телефона в спальне помогает быстрее уснуть."
+  },
+  {
+    id: "read_vf_b1_99",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Voluntariado en un refugio de animales",
+    readingText: "Desde hace un año, Clara colabora los sábados como voluntaria en un refugio local para perros y gatos abandonados. Su tarea principal consiste en sacar a pasear a los perros más tímidos para que se acostumbren al contacto con las personas y ganen confianza. Aunque al principio le daba pena ver cuántos animales esperaban hogar, ahora disfruta al ver cómo muchos encuentran familias responsables gracias a la difusión en redes.",
+    readingTranslation: "Вот уже год Клара по субботам помогает в качестве волонтёра в местном приюте для бездомных собак и кошек. Её главная задача заключается в том, чтобы выгуливать самых застенчивых собак, чтобы они привыкали к общению с людьми и обретали уверенность. Хотя сначала ей было грустно видеть, сколько животных ждут дом, теперь она радуется тому, как многие находят ответственные семьи благодаря публикациям в соцсетях.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Клара работает волонтёром в приюте уже пять лет каждый день.", isTrue: false },
+      { text: "Она выгуливает самых пугливых собак, чтобы они привыкали к людям.", isTrue: true },
+      { text: "Социальные сети помогают животным из приюта находить новые семьи.", isTrue: true },
+      { text: "В приюте живут только кошки и совсем нет собак.", isTrue: false }
+    ],
+    explanation: "Клара помогает один год по субботам («Desde hace un año... los sábados») в приюте для собак и кошек, выгуливает робких собак, а соцсети помогают животным обрести семьи."
+  },
+  {
+    id: "read_vf_b1_100",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Mirar las estrellas desde el desierto de Atacama",
+    readingText: "El desierto de Atacama, en el norte de Chile, está considerado uno de los mejores lugares del planeta para observar el cielo nocturno. Gracias a su altitud elevada, a la ausencia casi total de nubes y a la baja contaminación lumínica, las estrellas se ven con una nitidez extraordinaria. Por esta razón, varios observatorios internacionales han instalado allí sus telescopios más avanzados.",
+    readingTranslation: "Пустыня Атакама на севере Чили считается одним из лучших мест на планете для наблюдения за ночным небом. Благодаря большой высоте над уровнем моря, почти полному отсутствию облаков и низкому световому загрязнению звёзды видны с поразительной чёткостью. По этой причине несколько международных обсерваторий установили там свои самые современные телескопы.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Пустыня Атакама находится на самом юге Аргентины.", isTrue: false },
+      { text: "Большая высота и ясное небо делают звёзды особенно чёткими.", isTrue: true },
+      { text: "В этом регионе наблюдается очень высокое световое загрязнение.", isTrue: false },
+      { text: "Международные обсерватории разместили в Атакаме современные телескопы.", isTrue: true }
+    ],
+    explanation: "Атакама расположена на севере Чили («norte de Chile»); там низкое световое загрязнение («baja contaminación lumínica»), большая высота и почти нет облаков, поэтому там стоят передовые телескопы."
   },
   {
     id: "read_a1_tortuga_4",
@@ -18170,6 +19274,213 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     correct: 3,
     explanation: "«Hace jerséis, bufandas y gorros para el invierno» — делает свитера, шарфы и шапки для зимы."
   },
+  /* ========================================================================
+     ЕЩЁ 12 ЗАДАНИЙ READING В ФОРМАТЕ VERDADERO O FALSO (A0, A1, A2–B1)
+     ======================================================================== */
+  {
+    id: "read_vf_a0_69",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Mi mochila para clase",
+    readingText: "Hoy es lunes y voy a la escuela. En mi mochila llevo un cuaderno grande, dos bolígrafos azules, una regla y una botella de agua. No llevo el ordenador porque hoy no tenemos clase de informática. La mochila pesa poco y es muy cómoda.",
+    readingTranslation: "Сегодня понедельник, и я иду в школу. В рюкзаке я несу большую тетрадь, две синие ручки, линейку и бутылку воды. Компьютер я не беру, потому что сегодня у нас нет урока информатики. Рюкзак весит мало и он очень удобный.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "В рюкзаке героя есть большая тетрадь и две синие ручки.", isTrue: true },
+      { text: "Сегодня в расписании есть урок информатики.", isTrue: false },
+      { text: "Герой взял с собой бутылку воды и линейку.", isTrue: true },
+      { text: "Рюкзак очень тяжёлый и неудобный.", isTrue: false }
+    ],
+    explanation: "В рюкзаке тетрадь, две синие ручки, линейка и вода; урока информатики сегодня нет («no tenemos clase de informática»), а рюкзак лёгкий и удобный («pesa poco y es muy cómoda»)."
+  },
+  {
+    id: "read_vf_a0_70",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "En el supermercado",
+    readingText: "Por la tarde voy al supermercado con mi hermano. Compramos leche, huevos, arroz y unas manzanas verdes. También vemos un pastel de chocolate muy bonito, pero no lo compramos porque es caro. Pagamos en caja y volvemos a casa a pie.",
+    readingTranslation: "Днём я иду в супермаркет со своим братом. Мы покупаем молоко, яйца, рис и немного зелёных яблок. Мы также видим очень красивый шоколадный торт, но не покупаем его, потому что он дорогой. Мы платим на кассе и возвращаемся домой пешком.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой идёт в супермаркет один.", isTrue: false },
+      { text: "Они покупают молоко, яйца, рис и зелёные яблоки.", isTrue: true },
+      { text: "Они покупают шоколадный торт, потому что он дешёвый.", isTrue: false },
+      { text: "Домой они идут пешком.", isTrue: true }
+    ],
+    explanation: "Герой идёт с братом («con mi hermano»), они берут молоко, яйца, рис и зелёные яблоки; торт не покупают, так как он дорогой («porque es caro»), а домой идут пешком («a pie»)."
+  },
+  {
+    id: "read_vf_a0_71",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "La rutina de Sofía",
+    readingText: "Sofía se levanta a las siete y media todos los días. Se ducha, se viste y toma un vaso de zumo de naranja. Sale de casa a las ocho y va a la oficina en autobús. Termina de trabajar a las cuatro y luego va al gimnasio.",
+    readingTranslation: "София встаёт в семь тридцать каждый день. Она принимает душ, одевается и выпивает стакан апельсинового сока. Она выходит из дома в восемь и едет в офис на автобусе. Она заканчивает работать в четыре и затем идёт в спортзал.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "София просыпается в семь тридцать утра.", isTrue: true },
+      { text: "Она едет в офис на машине.", isTrue: false },
+      { text: "Рабочий день Софии заканчивается в шестнадцать часов.", isTrue: true },
+      { text: "После работы она сразу идёт домой и ложится спать.", isTrue: false }
+    ],
+    explanation: "София встаёт в 7:30 («a las siete y media»), ездит на автобусе («en autobús»), заканчивает работу в 4 («a las cuatro») и после этого идёт в спортзал («va al gimnasio»)."
+  },
+  {
+    id: "read_vf_a0_72",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "En la biblioteca",
+    readingText: "La biblioteca del barrio abre a las nueve de la mañana. Allí hay muchas mesas, sillas y estanterías llenas de libros. En la biblioteca hay que hablar en voz baja y apagar el sonido del móvil. A mí me gusta estudiar allí porque es un lugar tranquilo.",
+    readingTranslation: "Районная библиотека открывается в девять часов утра. Там много столов, стульев и полок, полных книг. В библиотеке нужно говорить тихо и выключать звук на телефоне. Мне нравится заниматься там, потому что это спокойное место.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Библиотека открывается в девять утра.", isTrue: true },
+      { text: "В библиотеке разрешено громко разговаривать по телефону.", isTrue: false },
+      { text: "В зале много столов, стульев и книжных полок.", isTrue: true },
+      { text: "Герою не нравится библиотека, потому что там слишком шумно.", isTrue: false }
+    ],
+    explanation: "Библиотека открывается в 9:00, там много столов, стульев и полок с книгами; нужно говорить тихо («hablar en voz baja») и выключать звук телефона, а место спокойное («un lugar tranquilo»)."
+  },
+  {
+    id: "read_vf_a1_73",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Una cena con amigos",
+    readingText: "Anoche cenamos en un restaurante mexicano con cuatro compañeros de trabajo. Pedimos tacos, guacamole y nachos para compartir. Yo no pedí comida picante porque no me sienta bien, pero probé una bebida sin alcohol. Lo pasamos muy bien y charlamos hasta las once.",
+    readingTranslation: "Вчера вечером мы поужинали в мексиканском ресторане с четырьмя коллегами по работе. Мы заказали тако, гуакамоле и начос, чтобы разделить на всех. Я не заказывал острую еду, потому что она мне не подходит, но попробовал безалкогольный напиток. Мы отлично провели время и болтали до одиннадцати.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой ужинал в мексиканском ресторане с четырьмя коллегами.", isTrue: true },
+      { text: "Они заказали суши и рамен на всю компанию.", isTrue: false },
+      { text: "Герой отказался от острой еды, так как она ему не подходит.", isTrue: true },
+      { text: "Компания ушла из ресторана в шесть часов вечера.", isTrue: false }
+    ],
+    explanation: "Они были в мексиканском ресторане с четырьмя коллегами, ели тако, гуакамоле и начос; герой не брал острое («no pedí comida picante»), а общались они до одиннадцати («hasta las once»)."
+  },
+  {
+    id: "read_vf_a1_74",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "La lluvia de este fin de semana",
+    readingText: "Este fin de semana ha llovido mucho en toda la ciudad y ha hecho bastante frío. Por eso cancelamos nuestra excursión a la montaña. En su lugar, nos quedamos en casa, vimos dos películas y preparamos sopa caliente. El domingo por la tarde salió un poco el sol y dimos un paseo corto.",
+    readingTranslation: "В эти выходные во всём городе шёл сильный дождь и было довольно холодно. Поэтому мы отменили нашу поездку в горы. Вместо этого мы остались дома, посмотрели два фильма и приготовили горячий суп. В воскресенье днём ненадолго выглянуло солнце, и мы сделали короткую прогулку.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "В эти выходные в городе была жаркая и солнечная погода.", isTrue: false },
+      { text: "Поездку в горы пришлось отменить из-за погоды.", isTrue: true },
+      { text: "Дома они посмотрели два фильма и сварили горячий суп.", isTrue: true },
+      { text: "В воскресенье они не выходили из дома ни на минуту.", isTrue: false }
+    ],
+    explanation: "Было холодно и дождливо, поездку в горы отменили («cancelamos nuestra excursión»); дома смотрели фильмы и ели суп, а в воскресенье днём вышли на короткую прогулку («paseo corto»)."
+  },
+  {
+    id: "read_vf_a1_75",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Empezar a estudiar portugués",
+    readingText: "El mes pasado empecé a estudiar portugués porque quiero viajar a Brasil el próximo año. Practico veinte minutos cada día con una aplicación y escucho pódcast sencillos. Al principio me costaba entender la pronunciación, pero ahora noto un gran progreso. Mi objetivo es poder mantener conversaciones básicas antes del viaje.",
+    readingTranslation: "В прошлом месяце я начал учить португальский, потому что хочу поехать в Бразилию в следующем году. Я занимаюсь по двадцать минут каждый день с помощью приложения и слушаю простые подкасты. Сначала мне было трудно понимать произношение, но теперь я замечаю большой прогресс. Моя цель — уметь вести базовые беседы до поездки.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой учит португальский, так как планирует поездку в Бразилию.", isTrue: true },
+      { text: "Он занимается только раз в месяц по три часа.", isTrue: false },
+      { text: "Сейчас он уже замечает прогресс в изучении языка.", isTrue: true },
+      { text: "Он уже свободно читает сложные научные книги на португальском.", isTrue: false }
+    ],
+    explanation: "Цель — поездка в Бразилию в следующем году; герой занимается по 20 минут ежедневно с приложением и подкастами, видит прогресс и хочет освоить базовое общение."
+  },
+  {
+    id: "read_vf_a1_76",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Olvidar las llaves en casa",
+    readingText: "Esta mañana salí con prisas y dejé las llaves dentro de casa. Cuando volví a las cinco de la tarde, no pude abrir la puerta. Por suerte, mi vecina del segundo piso tenía una copia de mis llaves. Le di las gracias y le llevé una caja de bombones por la noche.",
+    readingTranslation: "Сегодня утром я вышел в спешке и оставил ключи внутри квартиры. Когда я вернулся в пять вечера, я не смог открыть дверь. К счастью, у моей соседки со второго этажа была копия моих ключей. Я поблагодарил её и вечером принёс ей коробку конфет.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Утром герой торопился и оставил ключи дома.", isTrue: true },
+      { text: "Он легко открыл дверь своим ключом в пять вечера.", isTrue: false },
+      { text: "Соседка со второго этажа помогла ему, потому что у неё была копия ключей.", isTrue: true },
+      { text: "В знак благодарности герой подарил ей коробку конфет.", isTrue: true }
+    ],
+    explanation: "Утром он забыл ключи дома («dejé las llaves dentro»), в 17:00 не смог открыть дверь, помогла соседка со второго этажа с копией ключей, а вечером он подарил ей коробку конфет."
+  },
+  {
+    id: "read_vf_b1_77",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "El consumo responsable de moda",
+    readingText: "En los últimos años ha crecido el interés por la moda sostenible frente al modelo de producción rápida y barata. Cada vez más consumidores compran ropa de segunda mano, reparan sus prendas o eligen marcas transparentes sobre el origen de sus materiales. Aunque el precio inicial de una prenda duradera puede ser más alto, a largo plazo suele resultar más económico y reduce el impacto ambiental.",
+    readingTranslation: "В последние годы вырос интерес к экологичной моде в противовес модели быстрого и дешёвого производства. Всё больше покупателей приобретают одежду секонд-хенд, чинят свои вещи или выбирают бренды, открыто рассказывающие о происхождении материалов. Хотя начальная цена долговечной вещи может быть выше, в долгосрочной перспективе это часто оказывается выгоднее и снижает воздействие на окружающую среду.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Покупатели всё чаще выбирают одежду секонд-хенд и ремонтируют вещи.", isTrue: true },
+      { text: "Долговечная одежда всегда стоит дешевле самой дешёвой вещи в момент покупки.", isTrue: false },
+      { text: "Экологичный подход может быть выгоднее в долгосрочной перспективе.", isTrue: true },
+      { text: "Спрос на прозрачность брендов в отношении материалов полностью исчез.", isTrue: false }
+    ],
+    explanation: "Люди чаще берут секонд-хенд, чинят одежду и ищут прозрачные бренды; начальная цена качественной вещи бывает выше («puede ser más alto»), но в долгую это экономичнее и экологичнее."
+  },
+  {
+    id: "read_vf_b1_78",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Los beneficios de aprender un segundo idioma",
+    readingText: "Aprender una lengua extranjera no solo facilita viajar o ampliar oportunidades laborales, sino que también ejercita la memoria y la capacidad de atención. Diversos estudios psicológicos indican que alternar entre dos idiomas fortalece la flexibilidad cognitiva. Sin embargo, los especialistas señalan que la constancia diaria es más eficaz que estudiar muchas horas de golpe solo una vez a la semana.",
+    readingTranslation: "Изучение иностранного языка не только упрощает путешествия или расширяет карьерные возможности, но и тренирует память и способность концентрироваться. Различные психологические исследования показывают, что переключение между двумя языками укрепляет когнитивную гибкость. Тем не менее специалисты отмечают, что ежедневное постоянство эффективнее, чем многочасовые занятия залпом лишь раз в неделю.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Изучение иностранного языка полезно для памяти и концентрации внимания.", isTrue: true },
+      { text: "Переключение между двумя языками снижает когнитивную гибкость.", isTrue: false },
+      { text: "Специалисты считают ежедневную регулярность более эффективной, чем редкие долгие занятия.", isTrue: true },
+      { text: "Знание второго языка не влияет на возможности при путешествиях или работе.", isTrue: false }
+    ],
+    explanation: "Изучение языка тренирует память и внимание, укрепляет когнитивную гибкость («fortalece la flexibilidad cognitiva»), помогает в поездках и работе, а регулярность важнее редких долгих занятий."
+  },
+  {
+    id: "read_vf_b1_79",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "La importancia de las zonas verdes urbanas",
+    readingText: "Los parques y arbolados dentro de las ciudades actúan como refugios térmicos durante las olas de calor, ya que la vegetación refresca el ambiente mediante la sombra y la evaporación. Además, ofrecen espacios abiertos para hacer ejercicio y socializar al aire libre. Por ello, muchos urbanistas insisten en proteger los parques existentes y crear nuevos corredores verdes en los barrios más densos.",
+    readingTranslation: "Парки и зелёные насаждения внутри городов работают как температурные убежища во время волн жары, поскольку растительность охлаждает воздух за счёт тени и испарения. Кроме того, они дают открытые пространства для спорта и общения на свежем воздухе. Поэтому многие урбанисты настаивают на защите существующих парков и создании новых зелёных коридоров в наиболее плотно застроенных районах.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Городская растительность помогает снижать температуру воздуха за счёт тени и испарения.", isTrue: true },
+      { text: "Парки нужны только для отдыха зимой и не помогают в жару.", isTrue: false },
+      { text: "Зелёные зоны предоставляют пространство для занятий спортом и общения.", isTrue: true },
+      { text: "Урбанисты предлагают вырубать парки в густонаселённых районах.", isTrue: false }
+    ],
+    explanation: "Деревья и парки охлаждают среду в жару через тень и испарение («sombra y la evaporación»), подходят для спорта и общения, а урбанисты выступают за сохранение и расширение зелёных зон."
+  },
+  {
+    id: "read_vf_b1_80",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "Leer en papel o en pantalla",
+    readingText: "Muchos lectores combinan hoy los libros impresos con los lectores electrónicos según el momento del día o el tipo de viaje. El formato digital resulta muy práctico cuando se llevan varios títulos en poco peso y permite ajustar el tamaño de la letra. Por su parte, algunas investigaciones sugieren que la lectura en papel facilita la retención de detalles en textos largos, aunque las preferencias personales siguen siendo decisivas.",
+    readingTranslation: "Многие читатели сегодня сочетают печатные книги с электронными читалками в зависимости от времени суток или формата поездки. Цифровой формат очень удобен, когда нужно взять несколько книг при небольшом весе, и позволяет настраивать размер шрифта. В свою очередь, некоторые исследования показывают, что чтение на бумаге помогает лучше запоминать детали в длинных текстах, хотя личные предпочтения по-прежнему остаются решающими.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Электронные читалки позволяют брать несколько книг и менять размер шрифта.", isTrue: true },
+      { text: "Печатные книги невозможно сочетать с электронными в повседневной жизни.", isTrue: false },
+      { text: "Некоторые исследования связывают чтение на бумаге с лучшим запоминанием деталей в длинных текстах.", isTrue: true },
+      { text: "Личные предпочтения читателей не имеют никакого значения при выборе формата.", isTrue: false }
+    ],
+    explanation: "Читатели часто совмещают оба формата; электронные книги лёгкие для поездок и позволяют менять шрифт («ajustar el tamaño de la letra»), чтение с бумаги помогает запоминать детали в длинных текстах, а личный выбор остаётся ключевым."
+  },
   {
     id: "read_a0_cocina_43",
     tier: 0,
@@ -18367,6 +19678,267 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     ],
     correct: 2,
     explanation: "«Traían una bandeja con bizcocho casero y se ofrecieron a ayudarme a montar la mesa de la cocina»."
+  },
+  /* ========================================================================
+     НОВЫЕ ЗАДАНИЯ READING В ФОРМАТЕ VERDADERO O FALSO (A0, A1, A2–B1)
+     ======================================================================== */
+  {
+    id: "read_vf_a0_57",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Mi perro Toby",
+    readingText: "Tengo un perro pequeño que se llama Toby. Es de color marrón y tiene las orejas muy largas. Todos los días jugamos en el parque cerca de mi casa. A Toby le gusta mucho correr detrás de su pelota roja, pero no le gusta el agua.",
+    readingTranslation: "У меня есть маленькая собака, которую зовут Тоби. Он коричневого цвета и у него очень длинные уши. Каждый день мы играем в парке рядом с моим домом. Тоби очень любит бегать за своим красным мячом, но не любит воду.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Тоби — это большая белая собака с короткими ушами.", isTrue: false },
+      { text: "Герой и Тоби каждый день играют в парке недалеко от дома.", isTrue: true },
+      { text: "Собаке нравится бегать за красным мячом.", isTrue: true },
+      { text: "Тоби обожает плавать и играть в воде.", isTrue: false }
+    ],
+    explanation: "Тоби маленький, коричневый и с длинными ушами («pequeño, marrón, orejas largas»), они играют в парке, он любит красный мяч, но не любит воду («no le gusta el agua»)."
+  },
+  {
+    id: "read_vf_a0_58",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "En la cafetería",
+    readingText: "Por la mañana siempre tomo un café con leche en la cafetería de la esquina. El camarero es muy amable y se llama Carlos. Hoy también pido una tostada con tomate porque tengo mucha hambre. Pago cuatro euros en total y voy al trabajo.",
+    readingTranslation: "По утрам я всегда пью кофе с молоком в кафе на углу. Официант очень любезный, его зовут Карлос. Сегодня я также заказываю тост с помидором, потому что я очень голоден. Я плачу всего четыре евро и иду на работу.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "По утрам герой обычно пьёт чай с лимоном.", isTrue: false },
+      { text: "Официанта в кафе зовут Карлос.", isTrue: true },
+      { text: "Сегодня герой заказывает тост с помидором, так как голоден.", isTrue: true },
+      { text: "Завтрак стоит четырнадцать евро.", isTrue: false }
+    ],
+    explanation: "Герой пьёт кофе с молоком («café con leche»), официанта зовут Карлос, он берёт тост из-за голода («tengo mucha hambre») и платит 4 евро («cuatro euros»)."
+  },
+  {
+    id: "read_vf_a0_59",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Mi habitación nueva",
+    readingText: "Mi habitación es muy luminosa porque tiene una ventana grande. Hay una cama cómoda, un escritorio blanco y una silla azul. Encima del escritorio están mis libros de español y mi ordenador portátil. No tengo televisión en el dormitorio.",
+    readingTranslation: "Моя комната очень светлая, потому что в ней есть большое окно. Там есть удобная кровать, белый письменный стол и синий стул. На письменном столе лежат мои учебники испанского и мой ноутбук. Телевизора в спальне у меня нет.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "В комнате мало света, потому что окно очень маленькое.", isTrue: false },
+      { text: "В комнате есть белый письменный стол и синий стул.", isTrue: true },
+      { text: "Ноутбук и книги по испанскому находятся на письменном столе.", isTrue: true },
+      { text: "Герой любит смотреть телевизор в своей спальне.", isTrue: false }
+    ],
+    explanation: "Комната светлая с большим окном («luminosa», «ventana grande»), стол белый, стул синий, книги и ноутбук на столе, а телевизора нет («No tengo televisión»)."
+  },
+  {
+    id: "read_vf_a0_60",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "La familia de Elena",
+    readingText: "Elena vive en Madrid con su marido y sus dos hijos. Su hija mayor tiene diez años y estudia en el colegio. El hijo pequeño tiene cuatro años y es muy alegre. Los domingos toda la familia visita a los abuelos y comen paella juntos.",
+    readingTranslation: "Елена живёт в Мадриде со своим мужем и двумя детьми. Её старшей дочери десять лет, и она учится в школе. Младшему сыну четыре года, и он очень весёлый. По воскресеньям вся семья навещает бабушку с дедушкой и они вместе едят паэлью.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Елена живёт в Мадриде с мужем и двумя детьми.", isTrue: true },
+      { text: "Старшему сыну Елены десять лет.", isTrue: false },
+      { text: "По воскресеньям семья ходит в гости к бабушке и дедушке.", isTrue: true },
+      { text: "На воскресный обед они обычно едят пиццу.", isTrue: false }
+    ],
+    explanation: "Елена живёт в Мадриде с мужем и двумя детьми; 10 лет старшей дочери («hija mayor»), по воскресеньям они навещают бабушку с дедушкой и едят паэлью."
+  },
+  {
+    id: "read_vf_a1_61",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Un viaje en tren a Toledo",
+    readingText: "El viernes pasado fui a Toledo en tren con unos amigos. El viaje desde Madrid duró solo media hora y los billetes no fueron muy caros. Caminamos por el centro histórico, visitamos la catedral y compramos mazapán típico. Volvimos por la noche muy cansados, pero contentos.",
+    readingTranslation: "В прошлую пятницу я ездил на поезде в Толедо с друзьями. Поездка из Мадрида заняла всего полчаса, и билеты были не очень дорогими. Мы погуляли по историческому центру, посетили собор и купили традиционный марципан. Мы вернулись вечером очень уставшими, но довольными.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Поездка на поезде из Мадрида в Толедо заняла три часа.", isTrue: false },
+      { text: "Билеты на поезд стоили недорого.", isTrue: true },
+      { text: "Друзья посетили собор и купили местный марципан.", isTrue: true },
+      { text: "Они вернулись в Мадрид на следующее утро.", isTrue: false }
+    ],
+    explanation: "Дорога заняла полчаса («media hora»), билеты были недорогими («no fueron muy caros»), они посетили собор и купили марципан, а вернулись тем же вечером («por la noche»)."
+  },
+  {
+    id: "read_vf_a1_62",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Clases de cocina en línea",
+    readingText: "Desde hace dos meses hago un curso de cocina italiana por internet. Las clases son los martes y jueves por la tarde, y cada sesión dura noventa minutos. El profesor explica las recetas paso a paso y responde a nuestras preguntas. Gracias al curso, ya sé preparar pasta fresca y tiramisú.",
+    readingTranslation: "Вот уже два месяца я прохожу онлайн-курс итальянской кухни. Занятия проходят по вторникам и четвергам вечером, и каждый урок длится девяносто минут. Преподаватель объясняет рецепты шаг за шагом и отвечает на наши вопросы. Благодаря курсу я уже умею готовить свежую пасту и тирамису.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой изучает французскую кухню в кулинарной школе.", isTrue: false },
+      { text: "Занятия проходят два раза в неделю по полтора часа.", isTrue: true },
+      { text: "Преподаватель отвечает на вопросы учеников во время урока.", isTrue: true },
+      { text: "Герой уже научился готовить пасту и тирамису.", isTrue: true }
+    ],
+    explanation: "Курс посвящён итальянской кухне и проходит онлайн; уроки идут по вторникам и четвергам по 90 минут (1,5 часа), преподаватель отвечает на вопросы, а ученик уже умеет делать пасту и тирамису."
+  },
+  {
+    id: "read_vf_a1_63",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Buscando piso en el centro",
+    readingText: "Marta quiere mudarse porque su apartamento actual está muy lejos de la universidad. Esta tarde va a ver un piso de dos dormitorios cerca del metro. El alquiler incluye los gastos de agua e internet, pero la electricidad se paga aparte. Si le gusta el piso, firmará el contrato mañana mismo.",
+    readingTranslation: "Марта хочет переехать, потому что её нынешняя квартира находится очень далеко от университета. Сегодня днём она пойдёт смотреть двухкомнатную квартиру рядом с метро. В арендную плату включены расходы на воду и интернет, но электричество оплачивается отдельно. Если квартира ей понравится, она подпишет договор уже завтра.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Марта ищет новое жильё, так как сейчас живёт далеко от университета.", isTrue: true },
+      { text: "Квартира, которую она посмотрит, находится далеко от станции метро.", isTrue: false },
+      { text: "В стоимость аренды уже включены вода, интернет и электричество.", isTrue: false },
+      { text: "Если вариант подойдёт, Марта подпишет контракт завтра.", isTrue: true }
+    ],
+    explanation: "Марта переезжает из-за расстояния до университета; новая квартира рядом с метро («cerca del metro»), электричество оплачивается отдельно («se paga aparte»), а договор она готова подписать завтра."
+  },
+  {
+    id: "read_vf_a1_64",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Un resfriado inesperado",
+    readingText: "Ayer salí a correr sin chaqueta y hoy me duele mucho la garganta. Tengo un poco de fiebre y me siento bastante débil, así que no he ido a la oficina. He llamado a mi jefa para avisar y voy a trabajar desde casa. Por la tarde tomaré té caliente con miel y descansaré.",
+    readingTranslation: "Вчера я вышел на пробежку без куртки, и сегодня у меня сильно болит горло. У меня небольшая температура и я чувствую себя довольно слабым, поэтому я не пошёл в офис. Я позвонил начальнице, чтобы предупредить, и буду работать из дома. Днём я выпью горячий чай с мёдом и отдохну.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой заболел после того, как бегал без куртки.", isTrue: true },
+      { text: "Несмотря на температуру, он всё равно поехал в офис.", isTrue: false },
+      { text: "Он предупредил начальницу и работает удалённо из дома.", isTrue: true },
+      { text: "Днём герой планирует пойти в аптеку за антибиотиками.", isTrue: false }
+    ],
+    explanation: "Он бегал без куртки («sin chaqueta»), в офис не пошёл («no he ido a la oficina»), позвонил начальнице, работает из дома, а днём будет пить чай с мёдом и отдыхать."
+  },
+  {
+    id: "read_vf_b1_65",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "La siesta: ¿mito o realidad?",
+    readingText: "Aunque en el extranjero existe el tópico de que todos los españoles duermen la siesta a diario, la realidad es bastante distinta. Según varios estudios recientes, casi el sesenta por ciento de la población nunca duerme después de comer debido a los horarios laborales actuales. Sin embargo, los médicos coinciden en que un descanso breve de unos veinte minutos mejora la concentración y reduce el estrés.",
+    readingTranslation: "Хотя за границей существует стереотип, что все испанцы спят сиесту ежедневно, реальность совсем иная. Согласно ряду недавних исследований, почти шестьдесят процентов населения никогда не спит после обеда из-за современного рабочего графика. Тем не менее врачи сходятся во мнении, что короткий отдых около двадцати минут улучшает концентрацию и снижает стресс.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Большинство жителей Испании спят после обеда каждый день.", isTrue: false },
+      { text: "Почти 60% населения не спит сиесту из-за рабочего графика.", isTrue: true },
+      { text: "Врачи рекомендуют спать днём не меньше двух часов.", isTrue: false },
+      { text: "Короткий дневной отдых помогает снизить уровень стресса.", isTrue: true }
+    ],
+    explanation: "Почти 60% испанцев вообще не спят днём из-за работы («debido a los horarios laborales»), а врачи считают полезным короткий отдых около 20 минут («unos veinte minutos»)."
+  },
+  {
+    id: "read_vf_b1_66",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "El auge de las bicicletas en las ciudades",
+    readingText: "En los últimos años, muchas ciudades europeas han ampliado sus carriles bici para reducir el tráfico y la contaminación. Como resultado, cada vez más ciudadanos eligen la bicicleta o el patinete eléctrico para desplazarse al trabajo. Aunque todavía existen zonas donde falta infraestructura segura, el transporte sostenible se ha convertido en una prioridad para los ayuntamientos.",
+    readingTranslation: "В последние годы многие европейские города расширили свои велодорожки, чтобы сократить пробки и загрязнение воздуха. В результате всё больше горожан выбирают велосипед или электросамокат для поездок на работу. Хотя всё ещё есть районы, где не хватает безопасной инфраструктуры, экологичный транспорт стал приоритетом для муниципалитетов.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Европейские города расширяют велодорожки для борьбы с пробками и загрязнением.", isTrue: true },
+      { text: "Горожане стали реже пользоваться велосипедами для поездок на работу.", isTrue: false },
+      { text: "Во всех районах городов уже создана полностью безопасная велоинфраструктура.", isTrue: false },
+      { text: "Муниципалитеты считают экологичный транспорт приоритетным направлением.", isTrue: true }
+    ],
+    explanation: "Велодорожки расширяют против трафика и загрязнения, люди чаще ездят на велосипедах и самокатах, но в некоторых зонах безопасной инфраструктуры всё ещё не хватает («todavía existen zonas donde falta infraestructura segura»)."
+  },
+  {
+    id: "read_vf_b1_67",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "El café de especialidad",
+    readingText: "A diferencia del café comercial tradicional, el café de especialidad se cultiva en condiciones climáticas muy concretas y se recolecta a mano cuando el grano está en su punto óptimo de maduración. Los tostadores artesanales cuidan cada detalle del proceso para resaltar los aromas naturales sin quemar el grano. Por eso, este tipo de café suele tener notas frutales o florales y no necesita azúcar para resultar agradable.",
+    readingTranslation: "В отличие от традиционного коммерческого кофе, спешелти-кофе выращивается в очень конкретных климатических условиях и собирается вручную, когда зерно достигает оптимальной зрелости. Ремесленные обжарщики следят за каждой деталью процесса, чтобы подчеркнуть природные ароматы и не пережечь зерно. Поэтому такой кофе обычно имеет фруктовые или цветочные ноты и не нуждается в сахаре, чтобы быть приятным на вкус.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Спешелти-кофе собирают исключительно с помощью специальных машин.", isTrue: false },
+      { text: "Обжарщики стараются не пережечь зерно, чтобы сохранить природный аромат.", isTrue: true },
+      { text: "У такого кофе часто встречаются фруктовые или цветочные оттенки вкуса.", isTrue: true },
+      { text: "Спешелти-кофе слишком горький, поэтому в него всегда добавляют много сахара.", isTrue: false }
+    ],
+    explanation: "Спешелти-кофе собирают вручную («se recolecta a mano»), бережно обжаривают («sin quemar el grano»), он обладает фруктовыми или цветочными нотами и не требует сахара («no necesita azúcar»)."
+  },
+  {
+    id: "read_vf_b1_68",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "El teletrabajo y la conciliación",
+    readingText: "El trabajo remoto ha transformado la rutina de millones de profesionales al eliminar los desplazamientos diarios y ofrecer mayor flexibilidad horaria. No obstante, muchos empleados reconocen que les cuesta desconectar al final de la jornada cuando la oficina está en el salón de casa. Para evitar el agotamiento, los expertos aconsejan establecer un horario fijo y reservar un espacio exclusivo para trabajar.",
+    readingTranslation: "Удалённая работа изменила распорядок миллионов специалистов, избавив их от ежедневных поездок и предоставив большую гибкость графика. Тем не менее многие сотрудники признают, что им трудно переключиться в конце рабочего дня, когда офис находится в гостиной дома. Чтобы избежать выгорания, эксперты советуют установить фиксированный график и выделить отдельное пространство для работы.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Удалённая работа позволила специалистам не тратить время на ежедневную дорогу.", isTrue: true },
+      { text: "Сотрудникам на удалёнке всегда легко забыть о работе сразу после окончания смены.", isTrue: false },
+      { text: "Эксперты рекомендуют работать прямо с дивана, чтобы меньше уставать.", isTrue: false },
+      { text: "Фиксированный график и отдельное рабочее место помогают избежать выгорания.", isTrue: true }
+    ],
+    explanation: "Удалёнка убрала поездки («eliminar los desplazamientos»), но многим сложно отключаться от работы («les cuesta desconectar»), поэтому эксперты советуют чёткий график и отдельное рабочее место («un espacio exclusivo»)."
+  },
+  /* ========================================================================
+     ПРИМЕРЫ READING В ФОРМАТЕ VERDADERO O FALSO (A0, A1, A2–B1)
+     ======================================================================== */
+  {
+    id: "read_vf_a0_54",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Un sábado en el mercado",
+    readingText: "Hoy es sábado y hace buen tiempo. Voy al mercado con mi madre a las diez de la mañana. Compramos seis naranjas dulces, un poco de queso y pan fresco. No compramos carne porque hoy queremos preparar una ensalada grande.",
+    readingTranslation: "Сегодня суббота и хорошая погода. В десять утра я иду на рынок со своей мамой. Мы покупаем шесть сладких апельсинов, немного сыра и свежий хлеб. Мясо мы не покупаем, потому что сегодня хотим приготовить большой салат.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой идёт на рынок с мамой в субботу утром.", isTrue: true },
+      { text: "На улице идёт сильный дождь и очень холодно.", isTrue: false },
+      { text: "Они покупают апельсины, сыр и свежий хлеб.", isTrue: true },
+      { text: "Они покупают много мяса для ужина.", isTrue: false }
+    ],
+    explanation: "В тексте суббота и хорошая погода («hace buen tiempo»), они покупают 6 апельсинов, сыр и хлеб, а мясо не берут («no compramos carne»)."
+  },
+  {
+    id: "read_vf_a1_55",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Cambio de horario en el gimnasio",
+    readingText: "Esta semana mi gimnasio abre una hora más tarde por obras en la entrada. Normalmente llego a las siete, pero ahora tengo que esperar hasta las ocho. Para no perder tiempo por la mañana, primero desayuno en casa y leo las noticias. A partir del lunes próximo todo volverá al horario habitual.",
+    readingTranslation: "На этой неделе мой спортзал открывается на час позже из-за ремонта на входе. Обычно я прихожу в семь, но теперь мне приходится ждать до восьми. Чтобы не терять время утром, я сначала завтракаю дома и читаю новости. Со следующего понедельника всё вернётся к обычному расписанию.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "На этой неделе спортзал открывается в 8:00 вместо 7:00.", isTrue: true },
+      { text: "Зал открывается позже из-за ремонта на входе.", isTrue: true },
+      { text: "Герой не завтракает дома, а ждёт открытия перед дверью.", isTrue: false },
+      { text: "Обычное расписание вернётся только через месяц.", isTrue: false }
+    ],
+    explanation: "Зал открывается в восемь из-за ремонта («por obras»), утром герой завтракает дома и читает новости, а обычный график вернётся уже в следующий понедельник."
+  },
+  {
+    id: "read_vf_b1_56",
+    tier: 2,
+    type: "reading",
+    typeLabel: "Чтение A2–B1 • Verdadero o Falso",
+    readingTitle: "El origen del nombre «Andalucía»",
+    readingText: "Muchos viajeros creen que el sur de España siempre tuvo el mismo nombre, pero «Andalucía» procede de «Al-Ándalus», como se conocía a gran parte de la península ibérica durante la época musulmana. Hoy la región destaca por sus patios blancos, el flamenco y ciudades como Sevilla, Córdoba y Granada. Aunque el verano en el interior suele ser muy caluroso, la costa mediterránea y atlántica atrae a visitantes durante todo el año.",
+    readingTranslation: "Многие путешественники думают, что у юга Испании всегда было одно и то же название, но «Андалусия» происходит от «Аль-Андалус» — так называлась большая часть Пиренейского полуострова в мусульманскую эпоху. Сегодня регион славится белыми двориками, фламенко и такими городами, как Севилья, Кордова и Гранада. Хотя лето во внутренних районах обычно очень жаркое, средиземноморское и атлантическое побережье привлекает гостей круглый год.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Название «Andalucía» происходит от исторического «Al-Ándalus».", isTrue: true },
+      { text: "У Андалусии нет выхода к морю или океану.", isTrue: false },
+      { text: "Севилья, Кордова и Гранада находятся в этом регионе.", isTrue: true },
+      { text: "Летом во внутренних районах Андалусии обычно прохладно.", isTrue: false }
+    ],
+    explanation: "Название восходит к «Al-Ándalus». У региона есть выход и к Средиземному морю, и к Атлантике, а лето внутри региона очень жаркое («muy caluroso»)."
   }
 ];
 
@@ -18383,7 +19955,7 @@ var TOP_100_SPANISH_WORDS = [
   { word: "decir", pos: "глагол", tier: "A1", ru: "говорить, сказать", ex: "Dime la verdad." },
   { word: "ir", pos: "глагол", tier: "A0", ru: "идти, ехать", ex: "Vamos al parque." },
   { word: "ver", pos: "глагол", tier: "A0", ru: "видеть, смотреть", ex: "Veo una casa." },
-  { word: "dar", pos: "глагол", tier: "A1", ru: "давать", ex: "Me das el libro?" },
+  { word: "dar", pos: "глагол", tier: "A1", ru: "давать", ex: "¿Me das el libro?" },
   { word: "saber", pos: "глагол", tier: "A1", ru: "знать (факт/уметь)", ex: "No sé la respuesta." },
   { word: "querer", pos: "глагол", tier: "A0", ru: "хотеть, любить", ex: "Quiero un café." },
   { word: "llegar", pos: "глагол", tier: "A1", ru: "прибывать, приходить", ex: "Llego a las ocho." },
