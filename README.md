@@ -5,7 +5,7 @@
 P.S. [Донат](https://www.donationalerts.com/r/enjoyer47) (с пожеланиями и просто так, ради респекта).
 
 ![Lingua Duel](og-cover.png)
-ГЕЙМПЛЕЙ И ВНЕШНИЙ ВИД САЙТА:
+ГЕЙМПЛЕЙ И ВНЕШНИЙ ВИД САЙТА: (разные цветовые темы на скринах , есть еще несколько , они не показаны)
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/3bda2ec2-0817-49a6-9d7a-9436b8860695" />
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/e45e2edf-26d4-42e5-815b-d33fa17516fc" />
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/1fb819ad-9df7-45e3-b499-da4eb42111f7" />
