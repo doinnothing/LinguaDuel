@@ -5103,7 +5103,19 @@
         <div style="text-align:center; font-size:11px; font-weight:800; color:var(--text-secondary); margin:2px 0;">
           — или через мессенджер —
         </div>
-        <div id="tg-widget-wrap" style="display:flex; justify-content:center; min-height:40px;"></div>
+        <a
+          id="btn-tg-deeplink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="primary-btn"
+          style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; background:linear-gradient(180deg, #2aabee 0%, #1d93d2 100%); border-color:#126a9c; box-shadow:0 5px 0 #126a9c; color:#ffffff; margin-top:0; padding:12px;"
+        >
+          ✈️ Войти через Telegram (1 клик)
+        </a>
+        <div id="tg-poll-hint" style="display:none; text-align:center; font-size:11.5px; font-weight:800; color:var(--text-secondary);">
+          ⏳ Открой Telegram и нажми «Запустить» в боте @LinguaDuelAuthBot...
+        </div>
       </div>
 
       <div id="auth-user-box" style="display:none; flex-direction:column; gap:10px;">
@@ -11128,7 +11140,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
        9.5. EMAIL + PASSWORD AUTH (SUPABASE)
        ========================================================================== */
    (function initEmailAuth() {
-      const TELEGRAM_BOT_USERNAME = "LinguaDuelAuthBot"; // <-- ВПИШИ СЮДА ЮЗЕРНЕЙМ СВОЕГО БОТА БЕЗ @
+      const TELEGRAM_BOT_USERNAME = "LinguaDuelAuthBot";
 
       const modal = document.getElementById("auth-modal");
       const btnOpen = document.getElementById("btn-open-auth");
@@ -11143,11 +11155,81 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       const btnLogin = document.getElementById("btn-auth-login");
       const btnReg = document.getElementById("btn-auth-reg");
       const btnLogout = document.getElementById("btn-auth-logout");
-      const tgWrap = document.getElementById("tg-widget-wrap");
+      const btnTgDeep = document.getElementById("btn-tg-deeplink");
+      const tgPollHint = document.getElementById("tg-poll-hint");
+
+      let currentTgToken = "";
+      let tgPollTimer = null;
+      let tgPollChecking = false;
 
       function showMsg(text, ok) {
         msgEl.textContent = text;
         msgEl.className = "auth-msg " + (ok ? "ok" : "err");
+      }
+
+      function stopTgPolling() {
+        if (tgPollTimer) {
+          clearInterval(tgPollTimer);
+          tgPollTimer = null;
+        }
+        tgPollChecking = false;
+        if (tgPollHint) tgPollHint.style.display = "none";
+      }
+
+      function prepareTelegramDeepLink() {
+        currentTgToken = generateRandomId(24);
+        if (btnTgDeep) {
+          btnTgDeep.href = `https://t.me/${TELEGRAM_BOT_USERNAME}?start=login_${currentTgToken}`;
+        }
+        stopTgPolling();
+      }
+
+      async function checkTgLoginOnce() {
+        if (!currentTgToken || tgPollChecking || state.authUser) return;
+        const client = ensureSupabaseClient();
+        if (!client) return;
+
+        tgPollChecking = true;
+        try {
+          const { data, error } = await client.functions.invoke("tg-bot-login", {
+            body: { action: "check", token: currentTgToken }
+          });
+
+          if (!error && data && data.ready && data.token_hash) {
+            stopTgPolling();
+            const { data: otpData, error: otpErr } = await client.auth.verifyOtp({
+              token_hash: data.token_hash,
+              type: "magiclink"
+            });
+
+            if (otpErr || !otpData || !otpData.user) {
+              showMsg((otpErr && otpErr.message) || "Не удалось открыть сессию", false);
+              return;
+            }
+
+            renderAuthUser(otpData.user);
+            showMsg("Успешный вход через Telegram!", true);
+            setTimeout(() => modal.classList.remove("open"), 450);
+          }
+        } catch (e) {
+        } finally {
+          tgPollChecking = false;
+        }
+      }
+
+      function startTgPolling() {
+        stopTgPolling();
+        if (tgPollHint) tgPollHint.style.display = "block";
+        showMsg("Подтверди вход в Telegram, нажав «Запустить» в боте.", true);
+
+        const startedAt = Date.now();
+        tgPollTimer = setInterval(() => {
+          if (Date.now() - startedAt > 120000 || !modal.classList.contains("open")) {
+            stopTgPolling();
+            return;
+          }
+          checkTgLoginOnce();
+        }, 1500);
       }
 
       function getAccountDisplay(user) {
@@ -11189,6 +11271,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       function renderAuthUser(user) {
         state.authUser = user || null;
         if (user) {
+          stopTgPolling();
           const view = getAccountDisplay(user);
           pill.textContent = view.pill;
           formBox.style.display = "none";
@@ -11203,62 +11286,34 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
       }
 
-      function mountTelegramWidget() {
-        if (!tgWrap || tgWrap.dataset.mounted === "1") return;
-        if (!TELEGRAM_BOT_USERNAME || TELEGRAM_BOT_USERNAME === "LinguaDuelAuthBot") {
-          // Если ещё не заменён юзернейм, всё равно пробуем вставить, либо покажем подсказку при ошибке домена
-        }
-        tgWrap.dataset.mounted = "1";
-        tgWrap.innerHTML = "";
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://telegram.org/js/telegram-widget.js?22";
-        script.setAttribute("data-telegram-login", TELEGRAM_BOT_USERNAME);
-        script.setAttribute("data-size", "large");
-        script.setAttribute("data-radius", "10");
-        script.setAttribute("data-onauth", "onTelegramAuth(user)");
-        script.setAttribute("data-request-access", "write");
-        tgWrap.appendChild(script);
+      if (btnTgDeep) {
+        btnTgDeep.addEventListener("click", () => {
+          if (!currentTgToken) prepareTelegramDeepLink();
+          startTgPolling();
+        });
       }
 
-      window.onTelegramAuth = async function (tgUser) {
-        const client = ensureSupabaseClient();
-        if (!client) return showMsg("Supabase не подключён", false);
-
-        showMsg("Проверяем вход через Telegram...", true);
-        try {
-          const { data, error } = await client.functions.invoke("telegram-auth", {
-            body: { user: tgUser }
-          });
-
-          if (error || !data || !data.token_hash) {
-            return showMsg((data && data.error) || (error && error.message) || "Ошибка входа через Telegram", false);
-          }
-
-          const { data: otpData, error: otpErr } = await client.auth.verifyOtp({
-            token_hash: data.token_hash,
-            type: "magiclink"
-          });
-
-          if (otpErr || !otpData || !otpData.user) {
-            return showMsg((otpErr && otpErr.message) || "Не удалось открыть сессию", false);
-          }
-
-          renderAuthUser(otpData.user);
-          showMsg("Успешный вход через Telegram!", true);
-          setTimeout(() => modal.classList.remove("open"), 500);
-        } catch (e) {
-          showMsg("Ошибка сети при входе через Telegram", false);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && tgPollTimer && !state.authUser) {
+          checkTgLoginOnce();
         }
-      };
+      });
 
       btnOpen.addEventListener("click", () => {
         msgEl.className = "auth-msg";
-        mountTelegramWidget();
+        if (!state.authUser) prepareTelegramDeepLink();
         modal.classList.add("open");
       });
-      btnClose.addEventListener("click", () => modal.classList.remove("open"));
-      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+      btnClose.addEventListener("click", () => {
+        stopTgPolling();
+        modal.classList.remove("open");
+      });
+      modal.addEventListener("click", e => {
+        if (e.target === modal) {
+          stopTgPolling();
+          modal.classList.remove("open");
+        }
+      });
 
       async function handleAuth(isSignUp) {
         const client = ensureSupabaseClient();
