@@ -4745,6 +4745,11 @@
       cursor: pointer;
     }
 
+    .reading-opt-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-text);
+    }
     .reading-opt-btn.correct {
       background: var(--success-bg);
       border-color: var(--success-color);
@@ -12359,6 +12364,15 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           ? dailyState.builderSelectedIndices.length > 0
           : dailyState.draftChoice !== null;
       }
+      function updateDailySubmitBtn() {
+        if (dailyState.resolved) {
+          dEl.btnSubmit.style.display = "none";
+          return;
+        }
+        dEl.btnSubmit.style.display = "block";
+        dEl.btnSubmit.disabled = !hasDailyDraft();
+        dEl.btnSubmit.textContent = "Проверить ответ";
+      }
 
       function renderDailyBuilderUI() {
         const locked = dailyState.resolved;
@@ -14432,6 +14446,15 @@ loadDailyLeaderboard(dayKey, saveErr);
         shuffledReadingOpts[rIdx] = tmpOpt;
       }
 
+      var selectedOptIdx = null;
+      var quizResolved = false;
+
+      var quizCheckBtn = document.createElement("button");
+      quizCheckBtn.type = "button";
+      quizCheckBtn.className = "submit-answer-btn";
+      quizCheckBtn.disabled = true;
+      quizCheckBtn.textContent = "Проверить ответ";
+
       var optButtons = [];
       shuffledReadingOpts.forEach(function (optObj, idx) {
         var optBtn = document.createElement("button");
@@ -14439,25 +14462,50 @@ loadDailyLeaderboard(dayKey, saveErr);
         optBtn.className = "reading-opt-btn";
         optBtn.textContent = optObj.text;
         optBtn.addEventListener("click", function () {
+          if (quizResolved) return;
+          selectedOptIdx = idx;
           optButtons.forEach(function (b, bIdx) {
-            b.disabled = true;
-            if (shuffledReadingOpts[bIdx].isCorrect) {
-              b.classList.add("correct");
-            } else if (bIdx === idx && !optObj.isCorrect) {
-              b.classList.add("wrong");
-            }
+            b.classList.toggle("selected", bIdx === idx);
           });
-          explainEl.classList.add("visible");
-          if (item.readingTranslation) {
-            translationEl.classList.add("visible");
-          }
+          quizCheckBtn.disabled = false;
         });
         optButtons.push(optBtn);
         optsWrap.appendChild(optBtn);
       });
 
+      quizCheckBtn.addEventListener("click", function () {
+        if (quizResolved || selectedOptIdx === null) return;
+        quizResolved = true;
+        quizCheckBtn.style.display = "none";
+
+        var isRight = Boolean(shuffledReadingOpts[selectedOptIdx] && shuffledReadingOpts[selectedOptIdx].isCorrect);
+
+        optButtons.forEach(function (b, bIdx) {
+          b.disabled = true;
+          b.classList.remove("selected");
+          if (shuffledReadingOpts[bIdx].isCorrect) {
+            b.classList.add("correct");
+          } else if (bIdx === selectedOptIdx) {
+            b.classList.add("wrong");
+          }
+        });
+
+        if (isRight) {
+          if (typeof soundFX !== "undefined" && soundFX.correct) soundFX.correct();
+          if (typeof playEquippedAnswerEffect === "function") playEquippedAnswerEffect(qText);
+        } else {
+          if (typeof soundFX !== "undefined" && soundFX.wrong) soundFX.wrong();
+        }
+
+        explainEl.classList.add("visible");
+        if (item.readingTranslation) {
+          translationEl.classList.add("visible");
+        }
+      });
+
       quizBox.appendChild(qText);
       quizBox.appendChild(optsWrap);
+      quizBox.appendChild(quizCheckBtn);
       quizBox.appendChild(explainEl);
       if (item.readingTranslation) {
         quizBox.appendChild(translationEl);
