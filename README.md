@@ -11,7 +11,7 @@ P.S. [Донат](https://www.donationalerts.com/r/enjoyer47) (с пожелан
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/1fb819ad-9df7-45e3-b499-da4eb42111f7" />
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/321cfed6-05ce-4459-b999-c3ed25a935d3" />
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/a4f7f671-d781-45ac-8153-bf14fbbb466a" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/6d2a8d5b-c286-44fc-acee-4218f726726a" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/3457e89e-9ff5-467d-ab2a-3f784520637a" />
 <img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/51c48bdd-b6f2-46b3-8c04-76d52bf3a1a4" />
 
 
