@@ -11191,11 +11191,19 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
         tgPollChecking = true;
         try {
-          const { data, error } = await client.functions.invoke("tg-bot-login", {
+          const { data: rawData, error } = await client.functions.invoke("tg-bot-login", {
             body: { action: "check", token: currentTgToken }
           });
 
-          if (!error && data && data.ready && data.token_hash) {
+          if (error) {
+            console.warn("TG check error:", error);
+            showMsg("Ошибка проверки входа: " + (error.message || JSON.stringify(error)), false);
+            return;
+          }
+
+          const data = typeof rawData === "string" ? JSON.parse(rawData) : rawData;
+
+          if (data && data.ready && data.token_hash) {
             stopTgPolling();
             const { data: otpData, error: otpErr } = await client.auth.verifyOtp({
               token_hash: data.token_hash,
@@ -11212,6 +11220,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             setTimeout(() => modal.classList.remove("open"), 450);
           }
         } catch (e) {
+          console.error("TG check exception:", e);
+          showMsg("Ошибка: " + (e && e.message ? e.message : String(e)), false);
         } finally {
           tgPollChecking = false;
         }
