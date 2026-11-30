@@ -1,0 +1,24 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Запуск каждый понедельник и четверг в 12:00 UTC (раз в 3-4 дня, с запасом до 7 дней сна)
+    # Если хочется именно раз в ~5 дней, замени строчку ниже на: - cron: '0 12 */5 * *'
+    - cron: '0 12 * * 1,4'
+  workflow_dispatch: # Кнопка ручного запуска для проверки
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase DB
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${{ secrets.SUPABASE_URL }}/rest/v1/profiles?limit=1" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
+
+          echo "HTTP status: $status"
+          if [ "$status" -ne 200 ]; then
+            echo "Supabase ping failed!"
+            exit 1
+          fi
