@@ -3882,6 +3882,310 @@
       color: var(--text-primary);
     }
     /* ==========================================================================
+       11.5. DAILY QUESTS & MOBILE-FRIENDLY QUESTS/ACHIEVEMENTS MODAL
+       ========================================================================== */
+    .history-trigger-btn.quest-ready {
+      border-color: var(--stakes-border);
+      background: var(--stakes-bg);
+      box-shadow: 0 4px 0 var(--shadow-color);
+    }
+
+    .history-trigger-btn.quest-ready .history-wl-counter {
+      background: var(--accent-color);
+      border-color: var(--accent-shadow);
+      color: var(--accent-on);
+    }
+
+    @media (max-width: 390px) {
+      .menu-shortcuts-grid .history-trigger-left {
+        font-size: 11.5px;
+      }
+      .menu-shortcuts-grid .history-wl-counter {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+    }
+
+    .qa-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qa-tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .qa-tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-color);
+    }
+
+    .qa-tab-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      box-shadow: 0 3px 0 var(--accent-shadow);
+      color: var(--accent-text);
+    }
+
+    .qa-section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .qa-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 5px;
+      border-bottom: 2px dashed var(--border-subtle);
+    }
+
+    .qa-section-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .qa-reset-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .qa-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quest-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quest-card.ready {
+      border-color: var(--stakes-border);
+      background: var(--stakes-bg);
+      box-shadow: 0 4px 0 var(--shadow-color);
+    }
+
+    .quest-card.claimed {
+      border-color: var(--success-color);
+      background: var(--success-bg);
+      box-shadow: 0 3px 0 var(--success-shadow);
+      opacity: 0.86;
+    }
+
+    .quest-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .quest-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .quest-card.ready .quest-icon-box {
+      background: var(--bg-surface);
+      border-color: var(--stakes-border);
+    }
+
+    .quest-card.claimed .quest-icon-box {
+      background: var(--bg-surface);
+      border-color: var(--success-color);
+    }
+
+    .quest-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quest-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quest-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .quest-diff-pill {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1.5px solid transparent;
+    }
+
+    .quest-diff-pill.easy {
+      background: var(--success-bg);
+      border-color: var(--success-color);
+      color: var(--success-text);
+    }
+
+    .quest-diff-pill.medium {
+      background: var(--stakes-bg);
+      border-color: var(--stakes-border);
+      color: var(--stakes-text);
+    }
+
+    .quest-diff-pill.hard {
+      background: var(--danger-bg);
+      border-color: var(--danger-color);
+      color: var(--danger-text);
+    }
+
+    .quest-desc {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .quest-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quest-progress-row .timer-track {
+      flex: 1;
+      height: 7px;
+    }
+
+    .quest-progress-num {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .quest-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
+    .quest-rewards {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .quest-reward-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .quest-reward-pill.xp {
+      background: var(--accent-soft);
+      border-color: var(--accent-color);
+      color: var(--accent-text);
+    }
+
+    .quest-claim-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--accent-shadow);
+      box-shadow: 0 3px 0 var(--accent-shadow);
+      background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
+      color: var(--accent-on);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .quest-claim-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--accent-shadow);
+    }
+
+    .quest-claim-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .quest-state-tag {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .quest-state-tag.done {
+      background: var(--success-color);
+      border-color: var(--success-shadow);
+      color: #ffffff;
+    }
+    /* ==========================================================================
        12. COINS, SHOP MODAL, TITLES & ANIMATED AVATAR FRAMES
        ========================================================================== */
     .avatar-circle img {
@@ -5644,25 +5948,60 @@
     </div>
   </div>
 
-  <!-- Achievements Modal -->
+  <!-- Quests & Achievements Modal -->
   <div id="achievements-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
     <div class="modal-card history-modal-card">
       <div class="modal-header">
-        <span id="ach-modal-title" class="modal-title">🏅 Достижения</span>
+        <span id="ach-modal-title" class="modal-title">🎯 Задания и достижения</span>
         <button type="button" id="btn-close-ach-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
       </div>
 
-      <div class="ach-progress-wrap">
-        <div class="history-toolbar" style="padding-bottom: 6px;">
-          <span id="ach-modal-stats" class="history-summary-pill">Открыто: 0 из 15</span>
-          <span id="ach-modal-pct" class="history-wl-counter">0%</span>
-        </div>
-        <div class="timer-track">
-          <div id="ach-progress-bar" class="timer-bar-fill" style="width: 0%;"></div>
-        </div>
+      <div class="qa-tabs-row" id="qa-tabs-row">
+        <button type="button" class="qa-tab-btn selected" data-qatab="all">Все</button>
+        <button type="button" class="qa-tab-btn" data-qatab="quests">📋 Задания (<span id="qa-tab-quests-count">0/5</span>)</button>
+        <button type="button" class="qa-tab-btn" data-qatab="achievements">🏅 Ачивки (<span id="qa-tab-ach-count">0/15</span>)</button>
       </div>
 
-      <div id="ach-list" class="history-list"></div>
+      <div id="quests-ach-scroll" class="history-list">
+        <!-- Раздел 1 (сверху): Ежедневные задания -->
+        <section id="quests-section" class="qa-section-block" aria-label="Ежедневные задания">
+          <div class="qa-section-head">
+            <span class="qa-section-title">📅 Ежедневные задания</span>
+            <span id="quests-reset-pill" class="qa-reset-pill">🕒 Сброс 00:00 МСК</span>
+          </div>
+
+          <div class="ach-progress-wrap">
+            <div class="history-toolbar" style="padding-bottom: 5px;">
+              <span id="quests-modal-stats" class="history-summary-pill">Выполнено: 0 из 5</span>
+              <span id="quests-modal-pct" class="history-wl-counter">0%</span>
+            </div>
+            <div class="timer-track">
+              <div id="quests-progress-bar" class="timer-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="quests-list" class="qa-cards-col"></div>
+        </section>
+
+        <!-- Раздел 2 (ниже): Постоянные достижения -->
+        <section id="achievements-section" class="qa-section-block" aria-label="Достижения">
+          <div class="qa-section-head">
+            <span class="qa-section-title">🏅 Достижения</span>
+          </div>
+
+          <div class="ach-progress-wrap">
+            <div class="history-toolbar" style="padding-bottom: 6px;">
+              <span id="ach-modal-stats" class="history-summary-pill">Открыто: 0 из 15</span>
+              <span id="ach-modal-pct" class="history-wl-counter">0%</span>
+            </div>
+            <div class="timer-track">
+              <div id="ach-progress-bar" class="timer-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="ach-list" class="qa-cards-col"></div>
+        </section>
+      </div>
     </div>
   </div>
   <!-- Shop Modal -->
@@ -6137,8 +6476,8 @@
           </button>
 
           <button type="button" id="btn-open-achievements" class="history-trigger-btn">
-            <span class="history-trigger-left">🏅 Ачивки</span>
-            <span id="ach-counter" class="history-wl-counter">0 / 15</span>
+            <span class="history-trigger-left">🏅 Квесты и ачивки</span>
+            <span id="ach-counter" class="history-wl-counter">0/5 • 0/15</span>
           </button>
           <button type="button" id="btn-open-auth" class="history-trigger-btn">
             <span class="history-trigger-left">🔐 Аккаунт</span>
@@ -8018,8 +8357,13 @@ if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 
       persistMatchHistory(history);
       updateHistorySummaryUI();
       syncCloudProfile();
-      if (typeof window.trackMatchAchievements === "function") {
-        window.trackMatchAchievements(playerWon);
+      if (typeof window.trackQuestEvent === "function") {
+        window.trackQuestEvent("duel_end", {
+          won: Boolean(playerWon),
+          diff: state.selectedDiff,
+          mode: state.gameMode,
+          flawless: Boolean(playerWon && state.playerHp === state.matchRules.maxHp)
+        });
       }
       if (typeof window.awardServerMatchCoins === "function") {
         window.awardServerMatchCoins(state.gameMode, state.selectedDiff, playerWon, state.stats.roundsPlayed);
@@ -8525,6 +8869,9 @@ if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 
         });
         persistVocabList(list);
       }
+      if (typeof window.trackQuestEvent === "function") {
+          window.trackQuestEvent("vocab_add", { word: clean });
+        }
 
       updateVocabCounterUI();
       refreshRoundVocabHighlights();
@@ -9889,6 +10236,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
       soundFX.reaction();
       showReactionBubble("player", emoji);
+      if (typeof window.trackQuestEvent === "function") {
+        window.trackQuestEvent("reaction", { emoji });
+      }
 
       if (state.gameMode === "friend") {
         if (state.roomChannel) {
@@ -11571,6 +11921,14 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       }
 
       updateHpBars();
+      if (typeof window.trackQuestEvent === "function") {
+        window.trackQuestEvent("duel_round", {
+          correct: playerCorrect,
+          qType: q ? q.type : "",
+          tier: q ? q.tier : 0,
+          damage: (playerCorrect && !oppCorrect) ? stake : 0
+        });
+      }
 
       if (state.oppChoice === null && !state.oppDisconnected) {
         el.botStatus.className = "bot-live-indicator";
@@ -13685,6 +14043,13 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
         dailyState.results.push(isCorrect);
         dEl.scoreText.textContent = `Верно: ${dailyState.results.filter(Boolean).length}`;
+        if (typeof window.trackQuestEvent === "function") {
+          window.trackQuestEvent("daily_answer", {
+            correct: isCorrect,
+            qType: q ? q.type : "",
+            tier: q ? q.tier : 0
+          });
+        }
 
         if (isCorrect) {
           soundFX.correct();
@@ -13808,6 +14173,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         updateDailyLobbyUI();
         if (typeof window.checkAllAchievements === "function") {
           window.checkAllAchievements({ dailyCorrect: correctCount });
+        }
+        if (typeof window.trackQuestEvent === "function") {
+          window.trackQuestEvent("daily_finish", { correctCount });
         }
 
         if (correctCount >= 7) {
@@ -14106,9 +14474,18 @@ loadDailyLeaderboard(dayKey, saveErr);
         ).length;
         const total = ACHIEVEMENTS_LIST.length;
 
-        const counterEl = document.getElementById("ach-counter");
-        if (counterEl) {
-          counterEl.textContent = `${unlockedCount} / ${total}`;
+        const achTabCnt = document.getElementById("qa-tab-ach-count");
+        if (achTabCnt) {
+          achTabCnt.textContent = `${unlockedCount}/${total}`;
+        }
+
+        if (typeof window.refreshCombinedQuestsAchBadge === "function") {
+          window.refreshCombinedQuestsAchBadge(unlockedCount, total);
+        } else {
+          const counterEl = document.getElementById("ach-counter");
+          if (counterEl) {
+            counterEl.textContent = `${unlockedCount} / ${total}`;
+          }
         }
       }
 
@@ -14261,6 +14638,9 @@ loadDailyLeaderboard(dayKey, saveErr);
         btnOpen.addEventListener("click", () => {
           checkAllAchievements({}, true);
           renderAchievementsModal();
+          if (typeof window.renderDailyQuestsModal === "function") {
+            window.renderDailyQuestsModal();
+          }
           modal.classList.add("open");
         });
       }
@@ -14279,6 +14659,803 @@ loadDailyLeaderboard(dayKey, saveErr);
       // Тихая проверка при запуске (подтянет ачивки за уже сыгранные раньше матчи/словарь)
       checkAllAchievements({}, true);
       updateAchCounterUI();
+    })();
+    /* ==========================================================================
+       9.8.5. DAILY QUESTS SYSTEM (24 QUESTS POOL -> 5 RANDOM PER DAY)
+       ========================================================================== */
+    (function initDailyQuestsSystem() {
+      const QUESTS_STORAGE_KEY = "linguaduel_daily_quests";
+
+      // 24 задания (easy / medium / hard), все выполнимы за 1 день в соло/дуэли
+      const DAILY_QUESTS_POOL = [
+        // --- ЛЁГКИЕ (8 шт.) ---
+        {
+          id: "q_easy_answers_5",
+          category: "correct_any",
+          diff: "easy",
+          icon: "✅",
+          title: "Разминка",
+          desc: "Ответь верно на 5 любых вопросов (в дуэли, тренировке или дейлике).",
+          target: 5,
+          coins: 15,
+          xp: 40
+        },
+        {
+          id: "q_easy_duel_play_1",
+          category: "duel_play",
+          diff: "easy",
+          icon: "⚔️",
+          title: "Первая схватка дня",
+          desc: "Сыграй 1 дуэль до конца (против бота или друга).",
+          target: 1,
+          coins: 15,
+          xp: 50
+        },
+        {
+          id: "q_easy_duel_win_1",
+          category: "duel_win",
+          diff: "easy",
+          icon: "🏆",
+          title: "Первая победа дня",
+          desc: "Выиграй 1 дуэль (против бота или друга).",
+          target: 1,
+          coins: 20,
+          xp: 60
+        },
+        {
+          id: "q_easy_audio_3",
+          category: "audio",
+          diff: "easy",
+          icon: "🎧",
+          title: "Чуткий слух",
+          desc: "Ответь верно на 3 аудио-вопроса.",
+          target: 3,
+          coins: 20,
+          xp: 50
+        },
+        {
+          id: "q_easy_builder_3",
+          category: "builder",
+          diff: "easy",
+          icon: "🧩",
+          title: "Строитель фраз",
+          desc: "Собери верно 3 предложения в конструкторе.",
+          target: 3,
+          coins: 20,
+          xp: 50
+        },
+        {
+          id: "q_easy_vocab_3",
+          category: "vocab",
+          diff: "easy",
+          icon: "📖",
+          title: "Охотник за словами",
+          desc: "Сохрани 3 новых слова в личный словарь.",
+          target: 3,
+          coins: 15,
+          xp: 45
+        },
+        {
+          id: "q_easy_training_5",
+          category: "training",
+          diff: "easy",
+          icon: "🏋️",
+          title: "Соло-разогрев",
+          desc: "Ответь верно на 5 вопросов в режиме «Тренировка».",
+          target: 5,
+          coins: 15,
+          xp: 45
+        },
+        {
+          id: "q_easy_reaction_2",
+          category: "reaction",
+          diff: "easy",
+          icon: "😎",
+          title: "Живые эмоции",
+          desc: "Отправь 2 быстрые эмоции во время дуэли.",
+          target: 2,
+          coins: 10,
+          xp: 35
+        },
+
+        // --- СРЕДНИЕ (9 шт.) ---
+        {
+          id: "q_med_answers_15",
+          category: "correct_any",
+          diff: "medium",
+          icon: "📚",
+          title: "Уверенная практика",
+          desc: "Ответь верно на 15 любых вопросов за день.",
+          target: 15,
+          coins: 30,
+          xp: 90
+        },
+        {
+          id: "q_med_duel_win_3",
+          category: "duel_win",
+          diff: "medium",
+          icon: "🔥",
+          title: "Хет-трик",
+          desc: "Выиграй 3 дуэли за день.",
+          target: 3,
+          coins: 35,
+          xp: 110
+        },
+        {
+          id: "q_med_a1_correct_8",
+          category: "tier_a1",
+          diff: "medium",
+          icon: "🧭",
+          title: "Навигатор A1",
+          desc: "Ответь верно на 8 вопросов уровня A1 (в дуэли или тренировке).",
+          target: 8,
+          coins: 30,
+          xp: 95
+        },
+        {
+          id: "q_med_daily_complete",
+          category: "daily",
+          diff: "medium",
+          icon: "📅",
+          title: "Челлендж дня",
+          desc: "Пройди сегодняшний «Дейлик дня» до конца.",
+          target: 1,
+          coins: 35,
+          xp: 120
+        },
+        {
+          id: "q_med_training_streak_7",
+          category: "training_streak",
+          diff: "medium",
+          icon: "⚡",
+          title: "Серия без ошибок",
+          desc: "Набери стрик 7 верных ответов подряд в «Тренировке».",
+          target: 7,
+          coins: 30,
+          xp: 100
+        },
+        {
+          id: "q_med_damage_5000",
+          category: "damage",
+          diff: "medium",
+          icon: "💥",
+          title: "Сокрушитель",
+          desc: "Нанеси 5 000 HP урона соперникам в дуэлях.",
+          target: 5000,
+          coins: 30,
+          xp: 95
+        },
+        {
+          id: "q_med_audio_6",
+          category: "audio",
+          diff: "medium",
+          icon: "🎙️",
+          title: "Испанское ухо",
+          desc: "Ответь верно на 6 аудио-вопросов.",
+          target: 6,
+          coins: 30,
+          xp: 95
+        },
+        {
+          id: "q_med_builder_6",
+          category: "builder",
+          diff: "medium",
+          icon: "🧱",
+          title: "Архитектор речи",
+          desc: "Собери верно 6 предложений в конструкторе.",
+          target: 6,
+          coins: 30,
+          xp: 95
+        },
+        {
+          id: "q_med_vocab_6",
+          category: "vocab",
+          diff: "medium",
+          icon: "🗂️",
+          title: "Словарный запас",
+          desc: "Добавь 6 новых слов в личный словарь.",
+          target: 6,
+          coins: 25,
+          xp: 80
+        },
+
+        // --- СЛОЖНЫЕ (7 шт.) ---
+        {
+          id: "q_hard_answers_25",
+          category: "correct_any",
+          diff: "hard",
+          icon: "🧠",
+          title: "Марафон знаний",
+          desc: "Ответь верно на 25 вопросов за день.",
+          target: 25,
+          coins: 50,
+          xp: 160
+        },
+        {
+          id: "q_hard_duel_win_5",
+          category: "duel_win",
+          diff: "hard",
+          icon: "👑",
+          title: "Непобедимый",
+          desc: "Выиграй 5 дуэлей за день.",
+          target: 5,
+          coins: 65,
+          xp: 200
+        },
+        {
+          id: "q_hard_b1_win_2",
+          category: "b1_win",
+          diff: "hard",
+          icon: "🎯",
+          title: "Мастер B1",
+          desc: "Победи в 2 дуэлях на сложности «Знаток (A2–B1)».",
+          target: 2,
+          coins: 60,
+          xp: 190
+        },
+        {
+          id: "q_hard_flawless_1",
+          category: "flawless",
+          diff: "hard",
+          icon: "🛡️",
+          title: "Идеальная защита",
+          desc: "Выиграй 1 дуэль, не потеряв ни одного HP.",
+          target: 1,
+          coins: 55,
+          xp: 175
+        },
+        {
+          id: "q_hard_damage_15000",
+          category: "damage",
+          diff: "hard",
+          icon: "🌋",
+          title: "Шквал атак",
+          desc: "Нанеси 15 000 HP урона в дуэлях за день.",
+          target: 15000,
+          coins: 55,
+          xp: 170
+        },
+        {
+          id: "q_hard_training_streak_12",
+          category: "training_streak",
+          diff: "hard",
+          icon: "💎",
+          title: "Железная серия",
+          desc: "Набери стрик 12 верных ответов подряд в «Тренировке».",
+          target: 12,
+          coins: 50,
+          xp: 160
+        },
+        {
+          id: "q_hard_daily_8",
+          category: "daily",
+          diff: "hard",
+          icon: "🌟",
+          title: "Звезда Дейлика",
+          desc: "Пройди сегодняшний «Дейлик дня», набрав минимум 8 из 10.",
+          target: 1,
+          coins: 60,
+          xp: 185
+        }
+      ];
+
+      const QUEST_DIFF_LABEL = {
+        easy: "Лёгкий",
+        medium: "Средний",
+        hard: "Сложный"
+      };
+
+      function hashQuestStr(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function questRng(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function seededShuffleQuests(arr, rng) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function generateFiveQuestsForDay(dayKey) {
+        const rng = questRng(hashQuestStr("linguaduel_quests_v1_" + dayKey));
+        const todayDaily = typeof loadTodayDailyResult === "function" ? loadTodayDailyResult(dayKey) : null;
+
+        const hardPool = seededShuffleQuests(
+          DAILY_QUESTS_POOL.filter(q => {
+            if (q.diff !== "hard") return false;
+            if (q.id === "q_hard_daily_8" && todayDaily && todayDaily.correctCount < 8) return false;
+            return true;
+          }),
+          rng
+        );
+        const medPool = seededShuffleQuests(DAILY_QUESTS_POOL.filter(q => q.diff === "medium"), rng);
+        const easyPool = seededShuffleQuests(DAILY_QUESTS_POOL.filter(q => q.diff === "easy"), rng);
+
+        const picked = [];
+        const usedCategories = new Set();
+
+        function pickFrom(pool, count) {
+          for (let i = 0; i < pool.length && count > 0; i++) {
+            const q = pool[i];
+            if (usedCategories.has(q.category)) continue;
+            usedCategories.add(q.category);
+            picked.push(q);
+            count -= 1;
+          }
+        }
+
+        pickFrom(hardPool, 1);
+        pickFrom(medPool, 2);
+        pickFrom(easyPool, 2);
+
+        const diffOrder = { easy: 0, medium: 1, hard: 2 };
+        picked.sort((a, b) => diffOrder[a.diff] - diffOrder[b.diff]);
+
+        return picked.map(q => {
+          let initialProgress = 0;
+          if (todayDaily) {
+            if (q.id === "q_med_daily_complete") initialProgress = 1;
+            if (q.id === "q_hard_daily_8" && todayDaily.correctCount >= 8) initialProgress = 1;
+          }
+          return {
+            id: q.id,
+            progress: initialProgress,
+            claimed: false
+          };
+        });
+      }
+
+      function loadOrInitTodayQuests() {
+        const dayKey = getDailyDayKey(0);
+        try {
+          const raw = localStorage.getItem(QUESTS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.dayKey === dayKey && Array.isArray(parsed.quests) && parsed.quests.length === 5) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+
+        const fresh = {
+          dayKey,
+          quests: generateFiveQuestsForDay(dayKey)
+        };
+        saveQuestsStore(fresh);
+        return fresh;
+      }
+
+      function saveQuestsStore(store) {
+        try {
+          localStorage.setItem(QUESTS_STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function getQuestMeta(id) {
+        return DAILY_QUESTS_POOL.find(q => q.id === id) || null;
+      }
+
+      function showQuestToast(icon, kicker, title) {
+        const toastEl = document.getElementById("ach-toast");
+        const iconEl = document.getElementById("ach-toast-icon");
+        const titleEl = document.getElementById("ach-toast-title");
+        const kickerEl = toastEl ? toastEl.querySelector(".ach-toast-kicker") : null;
+        if (!toastEl || !iconEl || !titleEl) return;
+
+        iconEl.textContent = icon;
+        if (kickerEl) kickerEl.textContent = kicker;
+        titleEl.textContent = title;
+        toastEl.classList.add("show");
+        soundFX.reaction();
+        setTimeout(() => {
+          toastEl.classList.remove("show");
+          if (kickerEl) setTimeout(() => { kickerEl.textContent = "Достижение открыто!"; }, 350);
+        }, 2600);
+      }
+
+      let activeQaTab = "all";
+      const tabsRow = document.getElementById("qa-tabs-row");
+      const questsSection = document.getElementById("quests-section");
+      const achSection = document.getElementById("achievements-section");
+      const questsListEl = document.getElementById("quests-list");
+      const questsStatsEl = document.getElementById("quests-modal-stats");
+      const questsPctEl = document.getElementById("quests-modal-pct");
+      const questsBarEl = document.getElementById("quests-progress-bar");
+      const questsResetPill = document.getElementById("quests-reset-pill");
+
+      function updateQaTabsUI() {
+        if (tabsRow) {
+          tabsRow.querySelectorAll(".qa-tab-btn").forEach(btn => {
+            btn.classList.toggle("selected", btn.dataset.qatab === activeQaTab);
+          });
+        }
+        if (questsSection) {
+          questsSection.style.display = (activeQaTab === "all" || activeQaTab === "quests") ? "flex" : "none";
+        }
+        if (achSection) {
+          achSection.style.display = (activeQaTab === "all" || activeQaTab === "achievements") ? "flex" : "none";
+        }
+      }
+
+      if (tabsRow) {
+        tabsRow.querySelectorAll(".qa-tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeQaTab = btn.dataset.qatab || "all";
+            updateQaTabsUI();
+          });
+        });
+      }
+
+      function getQuestsSummaryCounts(store) {
+        let completed = 0;
+        let readyToClaim = 0;
+        let claimedCount = 0;
+        (store.quests || []).forEach(qState => {
+          const meta = getQuestMeta(qState.id);
+          if (!meta) return;
+          const isDone = qState.progress >= meta.target;
+          if (isDone) completed += 1;
+          if (isDone && !qState.claimed) readyToClaim += 1;
+          if (qState.claimed) claimedCount += 1;
+        });
+        return { completed, readyToClaim, claimedCount, total: (store.quests || []).length || 5 };
+      }
+
+      window.refreshCombinedQuestsAchBadge = function (achUnlocked, achTotal) {
+        const store = loadOrInitTodayQuests();
+        const qSum = getQuestsSummaryCounts(store);
+
+        const qTabCnt = document.getElementById("qa-tab-quests-count");
+        if (qTabCnt) {
+          qTabCnt.textContent = `${qSum.completed}/${qSum.total}`;
+        }
+
+        const btnAch = document.getElementById("btn-open-achievements");
+        if (btnAch) {
+          btnAch.classList.toggle("quest-ready", qSum.readyToClaim > 0);
+        }
+
+        const counterEl = document.getElementById("ach-counter");
+        if (counterEl) {
+          if (qSum.readyToClaim > 0) {
+            counterEl.textContent = `🎁 ${qSum.readyToClaim} • ${achUnlocked}/${achTotal}`;
+          } else {
+            counterEl.textContent = `${qSum.completed}/${qSum.total} • ${achUnlocked}/${achTotal}`;
+          }
+        }
+      };
+
+      async function claimQuestReward(questId, btnEl) {
+        const store = loadOrInitTodayQuests();
+        const qState = store.quests.find(item => item.id === questId);
+        const meta = getQuestMeta(questId);
+        if (!qState || !meta) return;
+        if (qState.progress < meta.target || qState.claimed) return;
+
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "⏳...";
+        }
+
+        qState.claimed = true;
+        saveQuestsStore(store);
+
+        // 1. Начисляем опыт XP (работает и для гостя, и для аккаунта)
+        const beforeInfo = getLevelInfo(state.xp);
+        state.xp = savePlayerXp(state.xp + meta.xp);
+        const afterInfo = getLevelInfo(state.xp);
+        updateLevelUI();
+        syncCloudProfile();
+
+        // 2. Начисляем монеты на сервере (если пользователь авторизован)
+        let awardedCoins = 0;
+        if (state.authUser) {
+          const client = ensureSupabaseClient();
+          if (client) {
+            try {
+              const { data, error } = await client.rpc("award_quest_coins", {
+                p_day_key: store.dayKey,
+                p_quest_id: meta.id,
+                p_coins: meta.coins
+              });
+              if (!error && data && typeof data.coins === "number") {
+                state.economy.coins = data.coins;
+                awardedCoins = Number(data.awarded) || meta.coins;
+                updateEconomyUI();
+              }
+            } catch (e) {}
+          }
+        }
+
+        soundFX.victory();
+        if (typeof playEquippedAnswerEffect === "function") {
+          playEquippedAnswerEffect(btnEl || questsListEl);
+        }
+
+        const lvlText = afterInfo.level > beforeInfo.level
+          ? ` • Новый ур. ${afterInfo.level}!`
+          : "";
+        const coinsText = awardedCoins > 0
+          ? `+${awardedCoins} 🪙 и +${meta.xp} XP${lvlText}`
+          : (state.authUser
+              ? `+${meta.xp} XP${lvlText}`
+              : `+${meta.xp} XP (войди для 🪙)${lvlText}`);
+
+        showQuestToast("🎁", `Квест «${meta.title}»`, coinsText);
+        renderDailyQuestsModal();
+        refreshLobbyQuestBadge();
+      }
+
+      function renderDailyQuestsModal() {
+        const store = loadOrInitTodayQuests();
+        const qSum = getQuestsSummaryCounts(store);
+        const pct = Math.round((qSum.completed / qSum.total) * 100);
+
+        if (questsResetPill) {
+          questsResetPill.textContent = `📅 ${store.dayKey} • Сброс 00:00 МСК`;
+        }
+        if (questsStatsEl) {
+          questsStatsEl.textContent = `Выполнено: ${qSum.completed} из ${qSum.total}`;
+        }
+        if (questsPctEl) {
+          questsPctEl.textContent = `${pct}%`;
+        }
+        if (questsBarEl) {
+          questsBarEl.style.width = `${pct}%`;
+        }
+
+        updateQaTabsUI();
+        if (!questsListEl) return;
+        questsListEl.innerHTML = "";
+
+        store.quests.forEach(qState => {
+          const meta = getQuestMeta(qState.id);
+          if (!meta) return;
+
+          const cur = Math.min(meta.target, Math.max(0, Number(qState.progress) || 0));
+          const isDone = cur >= meta.target;
+          const isClaimed = Boolean(qState.claimed);
+          const barPct = Math.round((cur / meta.target) * 100);
+
+          const card = document.createElement("div");
+          card.className = `quest-card${isClaimed ? " claimed" : isDone ? " ready" : ""}`;
+
+          const top = document.createElement("div");
+          top.className = "quest-top";
+
+          const iconBox = document.createElement("div");
+          iconBox.className = "quest-icon-box";
+          iconBox.textContent = meta.icon;
+
+          const info = document.createElement("div");
+          info.className = "quest-info";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "quest-title-row";
+
+          const title = document.createElement("span");
+          title.className = "quest-title";
+          title.textContent = meta.title;
+
+          const diffPill = document.createElement("span");
+          diffPill.className = `quest-diff-pill ${meta.diff}`;
+          diffPill.textContent = QUEST_DIFF_LABEL[meta.diff] || "Квест";
+
+          titleRow.appendChild(title);
+          titleRow.appendChild(diffPill);
+
+          const desc = document.createElement("div");
+          desc.className = "quest-desc";
+          desc.textContent = meta.desc;
+
+          info.appendChild(titleRow);
+          info.appendChild(desc);
+          top.appendChild(iconBox);
+          top.appendChild(info);
+
+          const progRow = document.createElement("div");
+          progRow.className = "quest-progress-row";
+
+          const track = document.createElement("div");
+          track.className = "timer-track";
+          const fill = document.createElement("div");
+          fill.className = "timer-bar-fill";
+          fill.style.width = `${barPct}%`;
+          track.appendChild(fill);
+
+          const num = document.createElement("span");
+          num.className = "quest-progress-num";
+          num.textContent = `${cur} / ${meta.target}`;
+
+          progRow.appendChild(track);
+          progRow.appendChild(num);
+
+          const bottom = document.createElement("div");
+          bottom.className = "quest-bottom-row";
+
+          const rewards = document.createElement("div");
+          rewards.className = "quest-rewards";
+
+          const coinPill = document.createElement("span");
+          coinPill.className = "quest-reward-pill";
+          coinPill.textContent = `+${meta.coins} 🪙`;
+
+          const xpPill = document.createElement("span");
+          xpPill.className = "quest-reward-pill xp";
+          xpPill.textContent = `+${meta.xp} XP`;
+
+          rewards.appendChild(coinPill);
+          rewards.appendChild(xpPill);
+          bottom.appendChild(rewards);
+
+          if (isClaimed) {
+            const doneTag = document.createElement("span");
+            doneTag.className = "quest-state-tag done";
+            doneTag.textContent = "✓ Получено";
+            bottom.appendChild(doneTag);
+          } else if (isDone) {
+            const claimBtn = document.createElement("button");
+            claimBtn.type = "button";
+            claimBtn.className = "quest-claim-btn";
+            claimBtn.textContent = "🎁 Забрать";
+            claimBtn.addEventListener("click", () => claimQuestReward(meta.id, claimBtn));
+            bottom.appendChild(claimBtn);
+          } else {
+            const progTag = document.createElement("span");
+            progTag.className = "quest-state-tag";
+            progTag.textContent = "В процессе";
+            bottom.appendChild(progTag);
+          }
+
+          card.appendChild(top);
+          card.appendChild(progRow);
+          card.appendChild(bottom);
+          questsListEl.appendChild(card);
+        });
+      }
+
+      function refreshLobbyQuestBadge() {
+        const achTabCnt = document.getElementById("qa-tab-ach-count");
+        let achUnlocked = 0;
+        let achTotal = 15;
+        if (achTabCnt && achTabCnt.textContent.includes("/")) {
+          const parts = achTabCnt.textContent.split("/");
+          achUnlocked = parseInt(parts[0], 10) || 0;
+          achTotal = parseInt(parts[1], 10) || 15;
+        }
+        window.refreshCombinedQuestsAchBadge(achUnlocked, achTotal);
+      }
+
+      window.renderDailyQuestsModal = renderDailyQuestsModal;
+
+      window.trackQuestEvent = function (eventName, payload = {}) {
+        const store = loadOrInitTodayQuests();
+        let changed = false;
+        let newlyCompletedMeta = null;
+
+        store.quests.forEach(qState => {
+          const meta = getQuestMeta(qState.id);
+          if (!meta) return;
+
+          const wasDone = qState.progress >= meta.target;
+          let delta = 0;
+          let setMax = null;
+
+          switch (meta.id) {
+            case "q_easy_answers_5":
+            case "q_med_answers_15":
+            case "q_hard_answers_25":
+              if ((eventName === "duel_round" || eventName === "daily_answer" || eventName === "training_answer") && payload.correct) {
+                delta = 1;
+              }
+              break;
+            case "q_easy_duel_play_1":
+              if (eventName === "duel_end") delta = 1;
+              break;
+            case "q_easy_duel_win_1":
+            case "q_med_duel_win_3":
+            case "q_hard_duel_win_5":
+              if (eventName === "duel_end" && payload.won) delta = 1;
+              break;
+            case "q_hard_b1_win_2":
+              if (eventName === "duel_end" && payload.won && payload.diff === "conocedor") delta = 1;
+              break;
+            case "q_hard_flawless_1":
+              if (eventName === "duel_end" && payload.won && payload.flawless) delta = 1;
+              break;
+            case "q_med_damage_5000":
+            case "q_hard_damage_15000":
+              if (eventName === "duel_round" && payload.damage > 0) delta = payload.damage;
+              break;
+            case "q_easy_audio_3":
+            case "q_med_audio_6":
+              if ((eventName === "duel_round" || eventName === "daily_answer" || eventName === "training_answer") && payload.correct && payload.qType === "audio") {
+                delta = 1;
+              }
+              break;
+            case "q_easy_builder_3":
+            case "q_med_builder_6":
+              if ((eventName === "duel_round" || eventName === "daily_answer" || eventName === "training_answer") && payload.correct && payload.qType === "builder") {
+                delta = 1;
+              }
+              break;
+            case "q_med_a1_correct_8":
+              if ((eventName === "duel_round" || eventName === "daily_answer" || eventName === "training_answer") && payload.correct && payload.tier === 1) {
+                delta = 1;
+              }
+              break;
+            case "q_easy_vocab_3":
+            case "q_med_vocab_6":
+              if (eventName === "vocab_add") delta = 1;
+              break;
+            case "q_easy_training_5":
+              if (eventName === "training_answer" && payload.correct) delta = 1;
+              break;
+            case "q_med_training_streak_7":
+            case "q_hard_training_streak_12":
+              if (eventName === "training_answer" && payload.correct && typeof payload.streak === "number") {
+                setMax = payload.streak;
+              }
+              break;
+            case "q_easy_reaction_2":
+              if (eventName === "reaction") delta = 1;
+              break;
+            case "q_med_daily_complete":
+              if (eventName === "daily_finish") setMax = 1;
+              break;
+            case "q_hard_daily_8":
+              if (eventName === "daily_finish" && (Number(payload.correctCount) || 0) >= 8) setMax = 1;
+              break;
+          }
+
+          let nextProgress = qState.progress;
+          if (delta > 0) {
+            nextProgress = Math.min(meta.target, qState.progress + delta);
+          } else if (setMax !== null) {
+            nextProgress = Math.min(meta.target, Math.max(qState.progress, setMax));
+          }
+
+          if (nextProgress !== qState.progress) {
+            qState.progress = nextProgress;
+            changed = true;
+            if (!wasDone && nextProgress >= meta.target && !newlyCompletedMeta) {
+              newlyCompletedMeta = meta;
+            }
+          }
+        });
+
+        if (changed) {
+          saveQuestsStore(store);
+          refreshLobbyQuestBadge();
+          const modal = document.getElementById("achievements-modal");
+          if (modal && modal.classList.contains("open")) {
+            renderDailyQuestsModal();
+          }
+          if (newlyCompletedMeta) {
+            showQuestToast(newlyCompletedMeta.icon, "Задание выполнено!", `${newlyCompletedMeta.title} — забери награду!`);
+          }
+        }
+      };
+
+      // Инициализируем квесты и счётчик на кнопке при загрузке страницы
+      loadOrInitTodayQuests();
+      refreshLobbyQuestBadge();
     })();
     /* ==========================================================================
        9.9. COINS ECONOMY, SHOP, TITLES, FRAMES & STREAK FREEZE (SERVER-AUTHORED)
@@ -15351,6 +16528,14 @@ loadDailyLeaderboard(dayKey, saveErr);
           saveTrainingStats(tState.streak, tState.bestStreak);
           if (typeof window.checkAllAchievements === "function") {
             window.checkAllAchievements({ trainingBestStreak: tState.bestStreak });
+          }
+          if (typeof window.trackQuestEvent === "function") {
+            window.trackQuestEvent("training_answer", {
+              correct: true,
+              qType: q ? q.type : "",
+              tier: q ? q.tier : 0,
+              streak: tState.streak
+            });
           }
 
           soundFX.correct();
