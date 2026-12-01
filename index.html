@@ -3884,65 +3884,94 @@
     /* ==========================================================================
        12. COINS, SHOP MODAL, TITLES & ANIMATED AVATAR FRAMES
        ========================================================================== */
+    .avatar-circle img {
+      border-radius: 50%;
+    }
+
     .avatar-circle.frame_bronze {
       border: 3px solid #cd7f32 !important;
-      box-shadow: 0 0 0 2px #7c4212, 0 0 10px rgba(205, 127, 50, 0.55);
+      box-shadow: 0 0 0 2px #7c4212, 0 0 8px rgba(205, 127, 50, 0.55);
+    }
+
+    /* База для всех анимированных рамок: анимация ТОЛЬКО через GPU (opacity + transform на ::after) */
+    .avatar-circle.frame_gold,
+    .avatar-circle.frame_winter,
+    .avatar-circle.frame_fire,
+    .avatar-circle.frame_neon,
+    .avatar-circle.frame_reindeer_lights {
+      position: relative;
+      overflow: visible !important;
+    }
+
+    .avatar-circle.frame_gold::after,
+    .avatar-circle.frame_winter::after,
+    .avatar-circle.frame_fire::after,
+    .avatar-circle.frame_neon::after,
+    .avatar-circle.frame_reindeer_lights::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: transparent;
+      will-change: opacity, transform;
+      animation: frameGpuPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes frameGpuPulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
     }
 
     .avatar-circle.frame_gold {
       border: 3px solid #f59e0b !important;
-      box-shadow: 0 0 0 2px #92400e, 0 0 12px rgba(251, 191, 36, 0.75);
-      animation: frameGoldPulse 2.4s ease-in-out infinite;
+      box-shadow: 0 0 0 2px #92400e;
+    }
+    .avatar-circle.frame_gold::after {
+      box-shadow: 0 0 14px 3px rgba(251, 191, 36, 0.9);
+      animation-duration: 2.4s;
     }
 
     .avatar-circle.frame_winter {
       border: 3px solid #38bdf8 !important;
-      box-shadow: 0 0 0 2px #e0f2fe, 0 0 14px rgba(56, 189, 248, 0.85);
-      animation: frameWinterGlow 2.8s ease-in-out infinite;
+      box-shadow: 0 0 0 2px #e0f2fe;
+    }
+    .avatar-circle.frame_winter::after {
+      box-shadow: 0 0 14px 3px rgba(56, 189, 248, 0.9);
+      animation-duration: 2.8s;
     }
 
     .avatar-circle.frame_fire {
       border: 3px solid #f97316 !important;
-      box-shadow: 0 0 0 2px #dc2626, 0 0 16px rgba(249, 115, 22, 0.9);
-      animation: frameFirePulse 1.5s ease-in-out infinite;
+      box-shadow: 0 0 0 2px #dc2626;
     }
-
-    @keyframes frameGoldPulse {
-      0%, 100% { box-shadow: 0 0 0 2px #92400e, 0 0 10px rgba(251, 191, 36, 0.65); }
-      50% { box-shadow: 0 0 0 2px #fef3c7, 0 0 18px rgba(251, 191, 36, 0.95); }
-    }
-
-    @keyframes frameWinterGlow {
-      0%, 100% { box-shadow: 0 0 0 2px #bae6fd, 0 0 10px rgba(56, 189, 248, 0.7); }
-      50% { box-shadow: 0 0 0 2px #ffffff, 0 0 20px rgba(125, 211, 252, 1); }
-    }
-
-  @keyframes frameFirePulse {
-      0%, 100% { box-shadow: 0 0 0 2px #b91c1c, 0 0 12px rgba(249, 115, 22, 0.85); }
-      50% { box-shadow: 0 0 0 2px #fde047, 0 0 22px rgba(239, 68, 68, 1); }
+    .avatar-circle.frame_fire::after {
+      box-shadow: 0 0 15px 3px rgba(239, 68, 68, 0.95);
+      animation-duration: 1.6s;
     }
 
     .avatar-circle.frame_neon {
       border: 3px solid #22d3ee !important;
-      box-shadow: 0 0 0 2px #a855f7, 0 0 14px rgba(34, 211, 238, 0.85);
-      animation: frameNeonPulse 2s ease-in-out infinite;
+      box-shadow: 0 0 0 2px #a855f7;
     }
-
-    @keyframes frameNeonPulse {
-      0%, 100% { box-shadow: 0 0 0 2px #a855f7, 0 0 10px rgba(34, 211, 238, 0.75); }
-      50% { box-shadow: 0 0 0 2px #f472b6, 0 0 20px rgba(56, 189, 248, 1); }
+    .avatar-circle.frame_neon::after {
+      box-shadow: 0 0 15px 3px rgba(34, 211, 238, 0.95);
+      animation-duration: 2s;
     }
 
     .avatar-circle.frame_reindeer_lights {
-      position: relative;
-      overflow: visible !important;
       border: 3px solid #22c55e !important;
-      box-shadow: 0 0 0 2px #dc2626, 0 0 12px rgba(250, 204, 21, 0.85);
-      animation: frameGarlandBlink 1.6s ease-in-out infinite;
+      box-shadow: 0 0 0 2px #dc2626;
     }
-
-    .avatar-circle.frame_reindeer_lights img {
-      border-radius: 50%;
+    .avatar-circle.frame_reindeer_lights::after {
+      box-shadow: 0 0 14px 3px rgba(250, 204, 21, 0.95);
+      animation-duration: 1.7s;
     }
 
     .avatar-circle.frame_reindeer_lights::before {
@@ -3957,18 +3986,6 @@
       background-position: center;
       background-size: contain;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 62'%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 46 Q60 30 102 46' fill='none' stroke='%23166534' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='43' r='4' fill='%23ef4444' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%23facc15' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='60' cy='36' r='4.2' fill='%2322c55e' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='78' cy='38' r='4' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='96' cy='43' r='4' fill='%23ec4899' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
-      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
-    }
-
-    @keyframes frameGarlandBlink {
-      0%, 100% {
-        border-color: #22c55e;
-        box-shadow: 0 0 0 2px #ef4444, 0 0 12px rgba(250, 204, 21, 0.85);
-      }
-      50% {
-        border-color: #facc15;
-        box-shadow: 0 0 0 2px #38bdf8, 0 0 16px rgba(239, 68, 68, 0.95);
-      }
     }
 
     .cosmetic-title-tag {
