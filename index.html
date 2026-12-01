@@ -12354,15 +12354,40 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       if (btnSharePp) {
         btnSharePp.addEventListener("click", async () => {
           if (!currentShareUserId) return;
-          const base = window.location.origin && window.location.origin !== "null"
-            ? window.location.origin
-            : "https://linguaduel.ru";
-          const shareUrl = `https://twnjalzmxxxcgkwoscsa.supabase.co/functions/v1/profile-og?id=${encodeURIComponent(currentShareUserId)}`;
-          try {
-            await navigator.clipboard.writeText(shareUrl);
-          } catch (e) {}
+
+          const base =
+            window.location.origin &&
+            window.location.origin !== "null" &&
+            !window.location.origin.startsWith("file:")
+              ? window.location.origin + window.location.pathname.replace(/index\.html$/i, "")
+              : "https://linguaduel.ru/";
+
+          const shareUrl = `${base}?player=${encodeURIComponent(currentShareUserId)}`;
+
+          let copied = false;
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            try {
+              await navigator.clipboard.writeText(shareUrl);
+              copied = true;
+            } catch (e) {}
+          }
+
+          if (!copied) {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = shareUrl;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (e) {}
+          }
+
           btnSharePp.classList.add("copied");
-          btnSharePp.textContent = "✓ Ссылка для Telegram скопирована!";
+          btnSharePp.textContent = copied ? "✓ Ссылка скопирована!" : "⚠️ Не удалось скопировать";
           setTimeout(() => {
             btnSharePp.classList.remove("copied");
             btnSharePp.textContent = "🔗 Поделиться профилем";
