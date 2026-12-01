@@ -3856,24 +3856,74 @@
       50% { box-shadow: 0 0 0 2px #ffffff, 0 0 20px rgba(125, 211, 252, 1); }
     }
 
-    @keyframes frameFirePulse {
+  @keyframes frameFirePulse {
       0%, 100% { box-shadow: 0 0 0 2px #b91c1c, 0 0 12px rgba(249, 115, 22, 0.85); }
       50% { box-shadow: 0 0 0 2px #fde047, 0 0 22px rgba(239, 68, 68, 1); }
+    }
+
+    .avatar-circle.frame_neon {
+      border: 3px solid #22d3ee !important;
+      box-shadow: 0 0 0 2px #a855f7, 0 0 14px rgba(34, 211, 238, 0.85);
+      animation: frameNeonPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes frameNeonPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #a855f7, 0 0 10px rgba(34, 211, 238, 0.75); }
+      50% { box-shadow: 0 0 0 2px #f472b6, 0 0 20px rgba(56, 189, 248, 1); }
+    }
+
+    .avatar-circle.frame_reindeer_lights {
+      position: relative;
+      overflow: visible !important;
+      border: 3px solid #22c55e !important;
+      box-shadow: 0 0 0 2px #dc2626, 0 0 12px rgba(250, 204, 21, 0.85);
+      animation: frameGarlandBlink 1.6s ease-in-out infinite;
+    }
+
+    .avatar-circle.frame_reindeer_lights img {
+      border-radius: 50%;
+    }
+
+    .avatar-circle.frame_reindeer_lights::before {
+      content: "";
+      position: absolute;
+      width: 132%;
+      height: 68%;
+      top: -36%;
+      left: -16%;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 62'%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 46 Q60 30 102 46' fill='none' stroke='%23166534' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='43' r='4' fill='%23ef4444' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%23facc15' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='60' cy='36' r='4.2' fill='%2322c55e' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='78' cy='38' r='4' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='96' cy='43' r='4' fill='%23ec4899' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+    }
+
+    @keyframes frameGarlandBlink {
+      0%, 100% {
+        border-color: #22c55e;
+        box-shadow: 0 0 0 2px #ef4444, 0 0 12px rgba(250, 204, 21, 0.85);
+      }
+      50% {
+        border-color: #facc15;
+        box-shadow: 0 0 0 2px #38bdf8, 0 0 16px rgba(239, 68, 68, 0.95);
+      }
     }
 
     .cosmetic-title-tag {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 900;
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 6px;
       background: var(--stakes-bg);
       border: 1.5px solid var(--stakes-border);
       color: var(--stakes-text);
       max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
     }
 
     .cosmetic-title-tag.rare {
@@ -3893,9 +3943,10 @@
       font-weight: 900;
       color: var(--stakes-text);
       margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.2;
     }
 
     .shop-shortcut-btn {
@@ -3909,7 +3960,7 @@
       border: 2px solid var(--border-color);
       box-shadow: 0 4px 0 var(--shadow-color);
       border-radius: var(--radius-md);
-      padding: 11px 12px;
+      padding: 16px 12px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -3940,9 +3991,17 @@
     .shop-preview-name {
       font-size: 14px;
       font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    @media (max-width: 440px) {
+      .shop-item-card {
+        flex-wrap: wrap;
+      }
+      .shop-item-actions {
+        margin-left: auto;
+      }
     }
 
     .shop-preview-reset {
@@ -13949,26 +14008,32 @@ loadDailyLeaderboard(dayKey, saveErr);
         { id: "title_amigo", label: "Амиго", price: 50, rarity: "common", desc: "Обычный титул" },
         { id: "title_juan", label: "Хуан Пробный", price: 75, rarity: "common", desc: "Обычный титул" },
         { id: "title_profesor", label: "Эль Профессор", price: 100, rarity: "common", desc: "Обычный титул" },
+        { id: "title_matador", label: "Матадор", price: 140, rarity: "common", desc: "Обычный титул • Смелый дуэлянт" },
         { id: "title_conquistador", label: "Конкистадор", price: 200, rarity: "rare", desc: "Редкий титул" },
         { id: "title_subjuntivo", label: "Мастер сослагательного", price: 300, rarity: "rare", desc: "Редкий титул" },
+        { id: "title_don_quixote", label: "Рыцарь Ла-Манчи", price: 350, rarity: "rare", desc: "Редкий титул • Вдохновлено Сервантесом" },
         { id: "title_grande", label: "Гранд Испании", price: 400, rarity: "rare", desc: "Редкий титул" },
         { id: "title_ach_legend", label: "Повелитель ачивок", price: 0, rarity: "special", desc: "Особый • Открой 15/15 ачивок (не продаётся)" }
       ],
       frames: [
+        { id: "frame_reindeer_lights", label: "Оленьи рожки и гирлянда", price: 45, desc: "С праздниками! • Праздничные рожки и мигающая гирлянда" },
         { id: "frame_bronze", label: "Бронзовая рамка", price: 80, desc: "Тёплый бронзовый блеск" },
         { id: "frame_gold", label: "Золотая рамка", price: 180, desc: "Анимированное золотое сияние" },
+        { id: "frame_neon", label: "Неоновый импульс", price: 220, desc: "Яркое кибер-свечение бирюзы и пурпура" },
         { id: "frame_winter", label: "Новогодняя рамка", price: 240, desc: "Сезонная • Ледяное свечение" },
         { id: "frame_fire", label: "Огненная рамка", price: 360, desc: "Редкая • Пылающая анимация" }
       ],
       effects: [
         { id: "effect_sparks", icon: "✨", label: "Золотые искры", price: 90, desc: "Вспышка золотых искр при верном ответе" },
+        { id: "effect_hearts", icon: "❤️", label: "Испанская страсть", price: 120, desc: "Поток сердечек и роз при верном ответе" },
         { id: "effect_confetti", icon: "🎉", label: "Испанское конфетти", price: 160, desc: "Праздничный салют из лент конфетти" },
+        { id: "effect_snowstorm", icon: "❄️", label: "Зимняя метель", price: 200, desc: "Ледяное кольцо и вихрь снежинок при успехе" },
         { id: "effect_lightning", icon: "⚡", label: "Разряд молнии", price: 240, desc: "Энергетический импульс и разряды тока" },
         { id: "effect_fireworks", icon: "🎆", label: "Салют Фиесты", price: 350, desc: "Двойной фейерверк из звёзд при успехе" }
       ]
     };
 
-    const FRAME_CLASSES = ["frame_bronze", "frame_gold", "frame_winter", "frame_fire"];
+    const FRAME_CLASSES = ["frame_reindeer_lights", "frame_bronze", "frame_gold", "frame_neon", "frame_winter", "frame_fire"];
 
     function playAnswerEffect(effectId, anchorEl = null) {
       if (!effectId) return;
@@ -14069,6 +14134,47 @@ loadDailyLeaderboard(dayKey, saveErr);
         };
         doSalvo(cx - 48, cy - 25);
         setTimeout(() => doSalvo(cx + 52, cy - 40), 170);
+      } else if (effectId === "effect_hearts") {
+        const icons = ["❤️", "🌹", "💛", "💖"];
+        const colors = ["#fb7185", "#e11d48", "#facc15", "#f43f5e"];
+        spawnBurst(cx, cy, 20, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = icons[i % icons.length];
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+          const dist = 60 + Math.random() * 115;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist - 15}px`);
+          p.style.setProperty("--fs", `${15 + Math.random() * 9}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${780 + Math.floor(Math.random() * 280)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_snowstorm") {
+        const ring = document.createElement("div");
+        ring.className = "fx-bolt-ring";
+        ring.style.borderColor = "#bae6fd";
+        ring.style.boxShadow = "0 0 24px #7dd3fc, inset 0 0 16px #e0f2fe";
+        ring.style.left = `${cx}px`;
+        ring.style.top = `${cy}px`;
+        layer.appendChild(ring);
+        setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 560);
+
+        const flakes = ["❄️", "❅", "❆", "✦"];
+        const colors = ["#e0f2fe", "#7dd3fc", "#bae6fd", "#ffffff"];
+        spawnBurst(cx, cy, 24, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = flakes[i % flakes.length];
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.35;
+          const dist = 55 + Math.random() * 120;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          p.style.setProperty("--fs", `${14 + Math.random() * 10}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${760 + Math.floor(Math.random() * 300)}ms`);
+          return p;
+        });
       }
     }
 
