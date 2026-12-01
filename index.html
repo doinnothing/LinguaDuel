@@ -5383,6 +5383,63 @@
       border-color: var(--accent-shadow);
       color: var(--accent-on);
     }
+    /* ==========================================================================
+       21. SETTINGS MODAL & SEPARATE THEME MODAL
+       ========================================================================== */
+    .settings-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .settings-row {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .settings-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .settings-row-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .settings-row-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .settings-row-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-modal-list .theme-option-btn {
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
@@ -5851,6 +5908,117 @@
       </button>
     </div>
   </div>
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="settings-modal-title" class="modal-title">⚙️ Настройки</span>
+        <button type="button" id="btn-close-settings-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="settings-rows">
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">🎨 Цветовая тема</span>
+            <span id="settings-current-theme-label" class="settings-row-sub">España Roja</span>
+          </div>
+          <div class="settings-row-controls">
+            <button type="button" id="btn-open-theme-modal" class="icon-pill-btn">
+              Выбрать →
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">🖼️ Свой фон</span>
+            <span class="settings-row-sub">Картинка на задний план</span>
+          </div>
+          <div class="settings-row-controls">
+            <button type="button" id="btn-bg-upload" class="icon-pill-btn" title="Загрузить свой фон">
+              🖼️ Фон
+            </button>
+            <button type="button" id="btn-bg-clear" class="clear-bg-btn" title="Убрать свой фон" aria-label="Убрать свой фон">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">❄️ Снегопад</span>
+            <span class="settings-row-sub">Анимация снега на фоне</span>
+          </div>
+          <div class="settings-row-controls">
+            <button type="button" id="btn-snow-toggle" class="icon-pill-btn active" aria-pressed="true">
+              ❄️ Снег
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-row-info">
+            <span class="settings-row-title">🔊 Звуки в игре</span>
+            <span class="settings-row-sub">Эффекты кликов и ответов</span>
+          </div>
+          <div class="settings-row-controls">
+            <button type="button" id="btn-sound-toggle" class="icon-pill-btn active" aria-pressed="true">
+              🔊 Звук
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Color Theme Modal -->
+  <div id="theme-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <button type="button" id="btn-theme-back-settings" class="modal-close-btn" title="Назад к настройкам" aria-label="Назад">←</button>
+        <span id="theme-modal-title" class="modal-title" style="flex: 1;">🎨 Цветовая тема</span>
+        <button type="button" id="btn-close-theme-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="theme-modal-list" class="theme-modal-list" role="menu" aria-label="Выбор цветовой темы">
+        <button type="button" class="theme-option-btn" data-theme-choice="ocean" role="menuitemradio" aria-checked="false">
+          <span class="theme-option-left">
+            <span class="theme-swatch ocean"></span>
+            <span>Ocean Blue</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button type="button" class="theme-option-btn selected" data-theme-choice="espana" role="menuitemradio" aria-checked="true">
+          <span class="theme-option-left">
+            <span class="theme-swatch espana"></span>
+            <span>España Roja</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button type="button" class="theme-option-btn" data-theme-choice="emerald" role="menuitemradio" aria-checked="false">
+          <span class="theme-option-left">
+            <span class="theme-swatch emerald"></span>
+            <span>Emerald Neon</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button type="button" class="theme-option-btn" data-theme-choice="violet" role="menuitemradio" aria-checked="false">
+          <span class="theme-option-left">
+            <span class="theme-swatch violet"></span>
+            <span>Cyber Violet</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button type="button" class="theme-option-btn" data-theme-choice="amber" role="menuitemradio" aria-checked="false">
+          <span class="theme-option-left">
+            <span class="theme-swatch amber"></span>
+            <span>Sunset Amber</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
   <div class="app-wrapper">
     <!-- Persistent Top Header -->
     <header class="top-bar">
@@ -5862,67 +6030,14 @@
         </div>
       </button>
       <div class="header-actions">
-        <div class="theme-picker-wrap">
-          <button
-            type="button"
-            id="btn-theme-toggle"
-            class="icon-pill-btn"
-            aria-haspopup="true"
-            aria-expanded="false"
-            title="Выбрать цветовую тему"
-          >
-            🎨 Тема
-          </button>
-          <div id="theme-popover" class="theme-popover" role="menu" aria-label="Выбор цветовой темы">
-            <div class="theme-popover-title">Цветовая тема</div>
-            <button type="button" class="theme-option-btn" data-theme-choice="ocean" role="menuitemradio" aria-checked="false">
-              <span class="theme-option-left">
-                <span class="theme-swatch ocean"></span>
-                <span>Ocean Blue</span>
-              </span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button type="button" class="theme-option-btn selected" data-theme-choice="espana" role="menuitemradio" aria-checked="true">
-              <span class="theme-option-left">
-                <span class="theme-swatch espana"></span>
-                <span>España Roja</span>
-              </span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-choice="emerald" role="menuitemradio" aria-checked="false">
-              <span class="theme-option-left">
-                <span class="theme-swatch emerald"></span>
-                <span>Emerald Neon</span>
-              </span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-choice="violet" role="menuitemradio" aria-checked="false">
-              <span class="theme-option-left">
-                <span class="theme-swatch violet"></span>
-                <span>Cyber Violet</span>
-              </span>
-              <span class="theme-check">✓</span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-choice="amber" role="menuitemradio" aria-checked="false">
-              <span class="theme-option-left">
-                <span class="theme-swatch amber"></span>
-                <span>Sunset Amber</span>
-              </span>
-              <span class="theme-check">✓</span>
-            </button>
-          </div>
-        </div>
-        <button type="button" id="btn-bg-upload" class="icon-pill-btn" title="Загрузить свой фон">
-          🖼️ Фон
-        </button>
-        <button type="button" id="btn-bg-clear" class="clear-bg-btn" title="Убрать свой фон" aria-label="Убрать свой фон">
-          ✕
-        </button>
-        <button type="button" id="btn-snow-toggle" class="icon-pill-btn active" aria-pressed="true">
-          ❄️ Снег
-        </button>
-        <button type="button" id="btn-sound-toggle" class="icon-pill-btn active" aria-pressed="true">
-          🔊 Звук
+        <button
+          type="button"
+          id="btn-open-settings"
+          class="icon-pill-btn"
+          title="Настройки темы, фона, снега и звука"
+          aria-label="Настройки"
+        >
+          ⚙️ Настройки
         </button>
       </div>
     </header>
@@ -7234,9 +7349,7 @@
     const el = {
       btnHomeLogo: document.getElementById("btn-home-logo"),
       brandSub: document.getElementById("brand-sub"),
-      btnThemeToggle: document.getElementById("btn-theme-toggle"),
-      themePopover: document.getElementById("theme-popover"),
-      themeOptionBtns: document.querySelectorAll("#theme-popover .theme-option-btn"),
+      themeOptionBtns: document.querySelectorAll("#theme-modal-list .theme-option-btn"),
       btnSoundToggle: document.getElementById("btn-sound-toggle"),
       resumeDuelBanner: document.getElementById("resume-duel-banner"),
       resumeDuelHp: document.getElementById("resume-duel-hp"),
@@ -7525,9 +7638,27 @@
     })();
 
     /* ==========================================================================
-       2.2. COLOR THEME MANAGER (5 THEMES WITH LOCALSTORAGE PERSISTENCE)
+       2.2. SETTINGS MODAL & SEPARATE COLOR THEME MODAL MANAGER
        ========================================================================== */
     (function initThemeManager() {
+      const THEME_LABELS = {
+        ocean: "Ocean Blue",
+        espana: "España Roja",
+        emerald: "Emerald Neon",
+        violet: "Cyber Violet",
+        amber: "Sunset Amber"
+      };
+
+      const settingsModal = document.getElementById("settings-modal");
+      const btnOpenSettings = document.getElementById("btn-open-settings");
+      const btnCloseSettings = document.getElementById("btn-close-settings-modal");
+      const currentThemeLabelEl = document.getElementById("settings-current-theme-label");
+
+      const themeModal = document.getElementById("theme-modal");
+      const btnOpenTheme = document.getElementById("btn-open-theme-modal");
+      const btnThemeBack = document.getElementById("btn-theme-back-settings");
+      const btnCloseTheme = document.getElementById("btn-close-theme-modal");
+
       function applyTheme(themeId) {
         const cleanTheme = VALID_THEMES.includes(themeId) ? themeId : "espana";
         state.theme = cleanTheme;
@@ -7539,22 +7670,13 @@
           btn.setAttribute("aria-checked", String(isSelected));
         });
 
+        if (currentThemeLabelEl) {
+          currentThemeLabelEl.textContent = THEME_LABELS[cleanTheme] || "España Roja";
+        }
+
         try {
           localStorage.setItem("linguaduel_theme", cleanTheme);
         } catch (e) {}
-      }
-
-      function closeThemePopover() {
-        el.themePopover.classList.remove("open");
-        el.btnThemeToggle.setAttribute("aria-expanded", "false");
-        el.btnThemeToggle.classList.remove("active");
-      }
-
-      function toggleThemePopover() {
-        const willOpen = !el.themePopover.classList.contains("open");
-        el.themePopover.classList.toggle("open", willOpen);
-        el.btnThemeToggle.setAttribute("aria-expanded", String(willOpen));
-        el.btnThemeToggle.classList.toggle("active", willOpen);
       }
 
       let initialTheme = "espana";
@@ -7566,29 +7688,56 @@
       } catch (e) {}
       applyTheme(initialTheme);
 
-      el.btnThemeToggle.addEventListener("click", e => {
-        e.stopPropagation();
-        toggleThemePopover();
-      });
+      if (btnOpenSettings && settingsModal) {
+        btnOpenSettings.addEventListener("click", () => {
+          settingsModal.classList.add("open");
+        });
+      }
+
+      if (btnCloseSettings && settingsModal) {
+        btnCloseSettings.addEventListener("click", () => {
+          settingsModal.classList.remove("open");
+        });
+        settingsModal.addEventListener("click", e => {
+          if (e.target === settingsModal) settingsModal.classList.remove("open");
+        });
+      }
+
+      if (btnOpenTheme && settingsModal && themeModal) {
+        btnOpenTheme.addEventListener("click", () => {
+          settingsModal.classList.remove("open");
+          themeModal.classList.add("open");
+        });
+      }
+
+      if (btnThemeBack && settingsModal && themeModal) {
+        btnThemeBack.addEventListener("click", () => {
+          themeModal.classList.remove("open");
+          settingsModal.classList.add("open");
+        });
+      }
+
+      if (btnCloseTheme && themeModal) {
+        btnCloseTheme.addEventListener("click", () => {
+          themeModal.classList.remove("open");
+        });
+        themeModal.addEventListener("click", e => {
+          if (e.target === themeModal) themeModal.classList.remove("open");
+        });
+      }
 
       el.themeOptionBtns.forEach(btn => {
-        btn.addEventListener("click", e => {
-          e.stopPropagation();
+        btn.addEventListener("click", () => {
           applyTheme(btn.dataset.themeChoice);
-          closeThemePopover();
         });
       });
 
-      document.addEventListener("click", e => {
-        if (!el.themePopover.classList.contains("open")) return;
-        if (!el.themePopover.contains(e.target) && e.target !== el.btnThemeToggle) {
-          closeThemePopover();
-        }
-      });
-
       document.addEventListener("keydown", e => {
-        if (e.key === "Escape" && el.themePopover.classList.contains("open")) {
-          closeThemePopover();
+        if (e.key !== "Escape") return;
+        if (themeModal && themeModal.classList.contains("open")) {
+          themeModal.classList.remove("open");
+        } else if (settingsModal && settingsModal.classList.contains("open")) {
+          settingsModal.classList.remove("open");
         }
       });
     })();
