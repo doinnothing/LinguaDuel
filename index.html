@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <!-- SEO -->
   <title>LinguaDuel — Испанская PvP-дуэль онлайн | Викторина и игра</title>
-  <meta name="description" content="Бесплатная онлайн-дуэль по испанскому языку (A0–B1). Сражайся с другом по ссылке или с ботом: вопросы, ставки HP и рост урона каждый раунд!" />
+  <meta name="description" content="Бесплатная онлайн-дуэль и соло-тренировка по испанскому языку (A0–B1). Сражайся с другом по ссылке или с ботом на HP, либо тренируйся без жизней на серию правильных ответов!" />
   <meta name="keywords" content="LinguaDuel, испанский язык, учить испанский, языковая дуэль, викторина онлайн, PvP игра, испанский A0 A1 B1, español, duelo de idiomas, aprender español, juego de español" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://linguaduel.ru/" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LinguaDuel" />
   <meta property="og:title" content="LinguaDuel — Испанская PvP-дуэль онлайн ⚔️🇪🇸" />
-  <meta property="og:description" content="Сразись с другом по ссылке или с ботом на знание испанского (A0–B1). Прокачивай язык в дуэли со ставками HP!" />
+ <meta property="og:description" content="Сразись с другом или ботом на HP либо включи бесконечную соло-тренировку на стрик правильных ответов (A0–B1)!" />
   <meta property="og:url" content="https://linguaduel.ru/" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:image" content="https://linguaduel.ru/og-cover.png" />
@@ -23,7 +23,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LinguaDuel — Испанская PvP-дуэль онлайн ⚔️🇪🇸" />
-  <meta name="twitter:description" content="Бесплатная PvP-викторина по испанскому языку (A0–B1): играй с другом по ссылке или против бота." />
+  <meta name="twitter:description" content="Бесплатная викторина по испанскому (A0–B1): PvP-дуэли с другом или ботом и бесконечный тренировочный режим на стрик." />
   <meta name="twitter:image" content="https://linguaduel.ru/og-cover.png" />
 
   <!-- Schema.org (JSON-LD) -->
@@ -33,7 +33,7 @@
     "@type": ["WebApplication", "VideoGame"],
     "name": "LinguaDuel",
     "url": "https://linguaduel.ru/",
-    "description": "Бесплатная онлайн PvP-дуэль и викторина на знание испанского языка (уровни A0, A1, A2–B1) с механикой HP, ставками урона и игрой с другом по ссылке или с ботом.",
+    "description": "Бесплатная онлайн PvP-дуэль и викторина на знание испанского языка (уровни A0, A1, A2–B1) с механикой HP, игрой с другом по ссылке, с ботом и соло-тренировкой без ограничений на счётчик стрика.",
     "applicationCategory": "EducationalApplication",
     "genre": "Educational Game / Language Quiz",
     "operatingSystem": "Any",
@@ -53,12 +53,12 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {
+       {
           "@type": "Question",
-          "name": "Как проходит дуэль по испанскому в LinguaDuel?",
+          "name": "Как работает тренировочный режим?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "У каждого игрока по 5 000 HP (или выбранное значение в настройках). В каждом раунде соперники отвечают на один вопрос: верный ответ при ошибке оппонента наносит ему урон, а ставка растёт каждый раунд от 100 до 2000+ HP."
+            "text": "В тренировочном режиме нет жизней (HP) и таймера: вы в одиночку решаете вопросы выбранного уровня сколько угодно времени. Счётчик стрика считает серию верных ответов подряд, сбрасывается при ошибке и сохраняется при выходе в любой момент."
           }
         },
         {
@@ -1804,8 +1804,26 @@
 
     .mode-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .mode-grid {
+        gap: 6px;
+      }
+      .mode-grid .mode-card {
+        padding: 9px 8px;
+      }
+      .mode-grid .mode-emoji {
+        font-size: 19px;
+      }
+      .mode-grid .mode-title {
+        font-size: 12.5px;
+      }
+      .mode-grid .mode-sub {
+        font-size: 10px;
+      }
     }
 
     /* Тактильные карточки-фишки выбора режима */
@@ -4966,6 +4984,285 @@
       border: 1.5px solid var(--danger-color);
       color: var(--danger-text);
     }
+  /* ==========================================================================
+       19. ONBOARDING TOUR, SPOTLIGHT HIGHLIGHT & TRIAL ROUND
+       ========================================================================== */
+    .hero-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      padding-right: 14px;
+    }
+
+    .hero-card-head h1 {
+      margin-bottom: 0;
+    }
+
+    .onb-rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .onb-rule-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .onb-rule-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .onb-rule-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .onb-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .onb-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Слой блокировки кликов на время гида по интерфейсу */
+    .onb-tour-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: none;
+    }
+
+    .onb-tour-layer.open {
+      display: block;
+    }
+
+    /* Плавающая рамка-прожектор, подсвечивающая нужную кнопку */
+    .onb-spotlight {
+      position: fixed;
+      z-index: 905;
+      pointer-events: none;
+      border-radius: 14px;
+      border: 3px solid var(--accent-color);
+      box-shadow:
+        0 0 0 9999px rgba(10, 6, 4, 0.74),
+        0 0 0 4px rgba(var(--accent-rgb), 0.35);
+      transition:
+        top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Карточка-подсказка возле подсвеченной кнопки */
+    .onb-tooltip {
+      position: fixed;
+      z-index: 915;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(390px, calc(100vw - 24px));
+      background: var(--bg-primary);
+      background-image: var(--paper-grain);
+      border: 3px solid var(--accent-color);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 6px 0 var(--accent-shadow), 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .onb-tooltip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .onb-step-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-color);
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .onb-skip-link {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+
+    .onb-tooltip-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .onb-tooltip-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .onb-tooltip-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .onb-nav-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .onb-nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .onb-nav-btn.primary {
+      background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
+      border-color: var(--accent-shadow);
+      box-shadow: 0 3px 0 var(--accent-shadow);
+      color: var(--accent-on);
+    }
+
+    /* Модалка пробного раунда */
+    #onb-trial-modal {
+      z-index: 920;
+    }
+
+    .onb-trial-preempt-note {
+      display: none;
+      background: var(--danger-bg);
+      border: 2px solid var(--danger-color);
+      color: var(--danger-text);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .onb-trial-preempt-note.visible {
+      display: block;
+    }
+    /* ==========================================================================
+       20. DAILY LOGIN REWARD CALENDAR (10 -> 70 COINS)
+       ========================================================================== */
+    .login-reward-days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .login-day-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      box-shadow: 0 3px 0 var(--shadow-color);
+      border-radius: var(--radius-md);
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      opacity: 0.78;
+    }
+
+    .login-day-card.day-7 {
+      grid-column: span 2;
+    }
+
+    .login-day-card.claimed {
+      opacity: 1;
+      background: var(--success-bg);
+      border-color: var(--success-color);
+      box-shadow: 0 3px 0 var(--success-shadow);
+      color: var(--success-text);
+    }
+
+    .login-day-card.current {
+      opacity: 1;
+      background: var(--stakes-bg);
+      border-color: var(--stakes-border);
+      box-shadow: 0 4px 0 var(--shadow-color);
+      color: var(--stakes-text);
+      transform: translateY(-2px);
+    }
+
+    .login-day-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .login-day-coin {
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .login-day-status {
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .login-reward-trigger.ready {
+      border-color: var(--stakes-border);
+      background: var(--stakes-bg);
+      box-shadow: 0 4px 0 var(--shadow-color);
+    }
+
+    .login-reward-trigger.ready .history-wl-counter {
+      background: var(--accent-color);
+      border-color: var(--accent-shadow);
+      color: var(--accent-on);
+    }
   </style>
 </head>
 <body>
@@ -5163,7 +5460,7 @@
 
       <div class="ach-progress-wrap">
         <div class="history-toolbar" style="padding-bottom: 6px;">
-          <span id="ach-modal-stats" class="history-summary-pill">Открыто: 0 из 12</span>
+          <span id="ach-modal-stats" class="history-summary-pill">Открыто: 0 из 15</span>
           <span id="ach-modal-pct" class="history-wl-counter">0%</span>
         </div>
         <div class="timer-track">
@@ -5263,6 +5560,177 @@
     </div>
   </div>
 
+  <!-- Onboarding Step 0: Welcome & Core Rules -->
+  <div id="onb-welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onb-welcome-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <span id="onb-welcome-title" class="modal-title">🇪🇸 Добро пожаловать в LinguaDuel!</span>
+        <button type="button" id="btn-onb-welcome-close" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <p class="seo-text">Коротко о главном за 15 секунд — и можно сразу в бой:</p>
+
+      <div class="onb-rules-list">
+        <div class="onb-rule-item">
+          <span class="onb-rule-title">🔥 1. Ставка HP растёт каждый раунд</span>
+          <span class="onb-rule-desc">В дуэли у вас по 5 000 HP. Ставка начинается со 100 HP и стремительно растёт: 100 → 200 → 400 → 800 → 1200+ HP! Верный ответ при промахе соперника сносит ему HP.</span>
+        </div>
+        <div class="onb-rule-item">
+          <span class="onb-rule-title">⏱️ 2. Таймер сокращается у второго игрока</span>
+          <span class="onb-rule-desc">Как только первый игрок отправляет ответ, экран второго подсвечивается красным, а его таймер урезается максимум до 10 секунд — не медли!</span>
+        </div>
+        <div class="onb-rule-item">
+          <span class="onb-rule-title">🏋️ 3. Три режима игры</span>
+          <span class="onb-rule-desc">Дуэль с ботом, дуэль с другом по ссылке и бесконечная «Тренировка» без HP на серию верных ответов.</span>
+        </div>
+      </div>
+
+      <div class="onb-actions-col">
+        <button type="button" id="btn-onb-start-tour" class="primary-btn" style="margin-top: 0;">
+          🎯 Гид по интерфейсу (подсветка кнопок)
+        </button>
+        <div class="onb-actions-row">
+          <button type="button" id="btn-onb-open-trial" class="secondary-btn" style="padding: 10px 8px; font-size: 13px;">
+            ⚡ Пробный раунд
+          </button>
+          <button type="button" id="btn-onb-skip-all" class="secondary-btn" style="padding: 10px 8px; font-size: 13px;">
+            Пропустить →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Spotlight Tour Overlay -->
+  <div id="onb-tour-layer" class="onb-tour-layer" role="dialog" aria-modal="true" aria-labelledby="onb-tooltip-title">
+    <div id="onb-spotlight" class="onb-spotlight"></div>
+    <div id="onb-tooltip" class="onb-tooltip">
+      <div class="onb-tooltip-top">
+        <span id="onb-step-pill" class="onb-step-pill">Шаг 1 / 14</span>
+        <button type="button" id="btn-onb-tour-skip" class="onb-skip-link">Пропустить гид</button>
+      </div>
+      <div id="onb-tooltip-title" class="onb-tooltip-title">Заголовок</div>
+      <div id="onb-tooltip-text" class="onb-tooltip-text">Описание кнопки</div>
+      <div class="onb-tooltip-nav">
+        <button type="button" id="btn-onb-prev" class="onb-nav-btn">← Назад</button>
+        <button type="button" id="btn-onb-next" class="onb-nav-btn primary">Далее →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Trial Round Modal (optional, does not affect ELO/history) -->
+  <div id="onb-trial-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onb-trial-title">
+    <div class="modal-card history-modal-card" style="overflow-y: auto;">
+      <div class="modal-header">
+        <span id="onb-trial-title" class="modal-title">⚡ Пробный раунд</span>
+        <button type="button" id="btn-onb-trial-close" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div id="onb-trial-hud" class="duel-hud">
+        <div class="hud-top-meta">
+          <span>Раунд 1</span>
+          <span class="stake-badge">🔥 НА КОНУ: 100 HP</span>
+          <span>Демо • A0</span>
+        </div>
+
+        <div class="hp-grid">
+          <div id="onb-trial-player-box" class="combatant-box">
+            <div class="combatant-header">
+              <div class="combatant-identity">
+                <span class="combatant-name">Ты</span>
+              </div>
+              <span id="onb-trial-player-hp" class="hp-number player">5000</span>
+            </div>
+            <div class="hp-track">
+              <div id="onb-trial-player-bar" class="hp-fill player" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div id="onb-trial-bot-box" class="combatant-box">
+            <div class="combatant-header">
+              <div class="combatant-identity right">
+                <span class="combatant-name">Бот-тренер</span>
+              </div>
+              <span id="onb-trial-bot-hp" class="hp-number bot">5000</span>
+            </div>
+            <div class="hp-track">
+              <div id="onb-trial-bot-bar" class="hp-fill bot" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div id="onb-trial-bot-status" class="bot-live-indicator">Бот-тренер думает...</div>
+          <div id="onb-trial-timer-text" class="timer-text">⏱️ 20.0s</div>
+        </div>
+
+        <div class="timer-track">
+          <div id="onb-trial-timer-bar" class="timer-bar-fill" style="width: 100%;"></div>
+        </div>
+
+        <div id="onb-trial-preempt-note" class="onb-trial-preempt-note">
+          ⚡ Соперник ответил первым — твой таймер сократился до 10 сек!
+        </div>
+      </div>
+
+      <div class="question-card" style="padding: 13px;">
+        <span class="q-type-badge">Пробный вопрос</span>
+        <div id="onb-trial-prompt" class="question-prompt" style="font-size: 17px;">Как переводится «¡Gracias!»?</div>
+        <div id="onb-trial-options" class="options-list"></div>
+
+        <button type="button" id="btn-onb-trial-submit" class="submit-answer-btn" disabled>
+          Ответить
+        </button>
+
+        <div id="onb-trial-result" class="round-result-box">
+          <div class="outcome-header">
+            <span id="onb-trial-outcome-title" class="outcome-title win">Результат</span>
+            <span id="onb-trial-outcome-pill" class="outcome-dmg-pill">-100 HP</span>
+          </div>
+          <p id="onb-trial-explain" class="explanation-text"></p>
+          <div class="onb-actions-row">
+            <button type="button" id="btn-onb-trial-retry" class="secondary-btn" style="padding: 10px 8px; font-size: 13px;">
+              🔄 Ещё раз
+            </button>
+            <button type="button" id="btn-onb-trial-finish" class="primary-btn" style="margin-top: 0; padding: 10px 8px; font-size: 13px;">
+              🚀 В игру!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Daily Login Reward Modal (7-day progression 10 -> 70 coins) -->
+  <div id="login-reward-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-reward-modal-title">
+    <div class="modal-card history-modal-card">
+      <div class="modal-header">
+        <span id="login-reward-modal-title" class="modal-title">🎁 Награда за вход</span>
+        <button type="button" id="btn-close-login-reward-modal" class="modal-close-btn" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="daily-streak-banner">
+        <span id="login-reward-streak-label">🔥 Входов подряд: 0 дн.</span>
+        <span id="login-reward-today-pill">Сегодня: +10 🪙</span>
+      </div>
+
+      <div id="login-reward-days-grid" class="login-reward-days-grid"></div>
+
+      <p class="seo-text" style="text-align: center;">
+        Заходи каждый день подряд, чтобы растить награду до <strong>70 🪙</strong>. После 7 дней подряд ты получаешь по <strong>70 🪙</strong> каждый день! Если пропустить день — счётчик сбросится на 10 🪙.
+      </p>
+
+      <div id="login-reward-guest-note" class="room-status-banner error" style="display:none; flex-direction:column; gap:8px; align-items:center;">
+        <span>Войди в аккаунт (почта или Telegram), чтобы забирать монеты за вход.</span>
+        <button type="button" id="btn-login-reward-auth" class="primary-btn" style="padding:9px 14px; font-size:13px; margin-top:0;">
+          🔐 Войти / Зарегистрироваться
+        </button>
+      </div>
+
+      <button type="button" id="btn-claim-login-reward" class="primary-btn" style="margin-top: 0;">
+        🎁 Забрать +10 🪙
+      </button>
+    </div>
+  </div>
   <div class="app-wrapper">
     <!-- Persistent Top Header -->
     <header class="top-bar">
@@ -5416,8 +5884,7 @@
 
           <button type="button" id="btn-open-achievements" class="history-trigger-btn">
             <span class="history-trigger-left">🏅 Ачивки</span>
-            <span id="ach-counter" class="history-wl-counter">0 / 12</span>
-          </button>
+            <span id="ach-counter" class="history-wl-counter">0 / 15</span>
           </button>
           <button type="button" id="btn-open-auth" class="history-trigger-btn">
             <span class="history-trigger-left">🔐 Аккаунт</span>
@@ -5433,13 +5900,26 @@
             <span class="history-trigger-left">🛒 Магазин</span>
             <span id="shop-lobby-pill" class="history-wl-counter">0 🪙</span>
           </button>
+          <button type="button" id="btn-open-login-reward" class="history-trigger-btn shop-shortcut-btn login-reward-trigger">
+            <span class="history-trigger-left">🎁 Награда за вход</span>
+            <span id="login-reward-lobby-pill" class="history-wl-counter">+10 🪙</span>
+          </button>
         </div>
       </section>
 
       <section class="hero-card">
-        <h1>Дуэль на знание испанского</h1>
-        <p id="hero-desc">У тебя и соперника по 5 000 HP. Ставка растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP!</p>
+        <div class="hero-card-head">
+          <h1 id="hero-title">Дуэль на знание испанского</h1>
+          <button type="button" id="btn-replay-onboarding" class="change-avatar-link" title="Пройти краткое обучение">
+            🎓 Гид
+          </button>
+        </div>
+        <p id="hero-desc">У тебя и соперника по 5 000 HP. Ставка растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP! А для спокойной практики есть соло-тренировка без HP на серию верных ответов.</p>
       </section>
+
+      <button type="button" id="btn-start-duel" class="primary-btn">
+        Начать дуэль
+      </button>
 
       <section>
         <div class="section-label">1. Режим игры</div>
@@ -5447,12 +5927,17 @@
           <button type="button" class="mode-card selected" data-mode="bot">
             <span class="mode-emoji">🤖</span>
             <span class="mode-title">Против бота</span>
-            <span class="mode-sub">Одиночная дуэль с ИИ</span>
+            <span class="mode-sub">Дуэль с ИИ на HP</span>
           </button>
           <button type="button" class="mode-card" data-mode="friend">
             <span class="mode-emoji">👥</span>
             <span class="mode-title">С другом</span>
-            <span class="mode-sub">Дуэль 1 на 1 по ссылке</span>
+            <span class="mode-sub">1 на 1 по ссылке</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="training">
+            <span class="mode-emoji">🏋️</span>
+            <span class="mode-title">Тренировка</span>
+            <span id="training-lobby-sub" class="mode-sub">Соло • Стрик: 0</span>
           </button>
         </div>
       </section>
@@ -5495,7 +5980,7 @@
         </div>
       </section>
 
-      <section>
+     <section id="lobby-timer-section">
         <div class="section-label">3. Время на раунд</div>
         <div class="timer-row">
           <button type="button" class="timer-pill-btn" data-timer="15">15 сек</button>
@@ -5549,21 +6034,18 @@
         </div>
       </details>
 
-      <button type="button" id="btn-start-duel" class="primary-btn">
-        Начать дуэль
-      </button>
       <footer class="seo-showcase" aria-label="Описание игры и частые вопросы">
         <article class="seo-card">
-          <h2 class="seo-heading">🇪🇸 Учи испанский в формате PvP-дуэли</h2>
+          <h2 class="seo-heading">🇪🇸 Учи испанский в дуэли или соло-тренировке</h2>
           <p class="seo-text">
-            <strong>LinguaDuel</strong> — бесплатная браузерная викторина и тренажёр испанского языка с игровой механикой дуэли.
-            Сражайся 1 на 1 против умного бота или приглашай друга по короткой ссылке без обязательной регистрации.
-            В начале матча у каждого по 5 000 HP, а ставка урона растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP.
+            <strong>LinguaDuel</strong> — бесплатная браузерная викторина и тренажёр испанского языка.
+            Выбирай <strong>PvP-дуэль</strong> 1 на 1 против бота или друга по короткой ссылке (по 5 000 HP, ставка растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP),
+            либо включай <strong>Тренировочный режим</strong> без жизней и таймера, где главная цель — набить максимальный стрик правильных ответов подряд.
           </p>
           <p class="seo-text">
             В базе собраны сотни заданий пяти форматов: перевод, грамматика, визуальные карточки, аудирование с носителями (TTS)
-            и конструктор испанских предложений. После каждого раунда незнакомые слова можно сохранить в личный словарь,
-            а ошибки автоматически попадают в тренажёр «Работа над ошибками».
+            и конструктор испанских предложений. После каждого вопроса незнакомые слова можно сохранить в личный словарь,
+            а ошибки из дуэлей автоматически попадают в тренажёр «Работа над ошибками».
           </p>
         </article>
 
@@ -5606,6 +6088,12 @@
               <div class="seo-faq-a">
                 «Дейлик дня» — ежедневный челлендж из 10 вопросов (2 A0, 4 A1, 4 A2–B1), одинаковых для всех игроков,
                 с учётом чистого времени и серии дней. В обычных дуэлях начисляется рейтинг ELO и монеты на титулы и рамки.
+              </div>
+            </details>
+            <details class="seo-faq-item">
+              <summary class="seo-faq-q">Как устроен тренировочный режим?</summary>
+              <div class="seo-faq-a">
+                В тренировке используется та же база вопросов (с учётом выбранного уровня и формата), но без HP, бота и таймера. За каждый верный ответ растёт счётчик стрика, при ошибке он сбрасывается в 0, а при выходе в меню в любой момент текущий стрик сохраняется.
               </div>
             </details>
             <details class="seo-faq-item">
@@ -6134,6 +6622,72 @@
       </div>
     </section>
     <!-- ======================================================================
+         SCREEN 5.5: SOLO TRAINING MODE (ENDLESS + STREAK COUNTER)
+         ====================================================================== -->
+    <section id="screen-training" class="screen">
+      <div class="duel-hud">
+        <div class="review-hud-row">
+          <span class="rank-pill">🏋️ Тренировка</span>
+          <span id="training-streak-pill" class="stake-badge">🔥 Стрик: 0</span>
+          <button type="button" id="btn-training-exit" class="review-back-pill">← В меню</button>
+        </div>
+        <div class="status-strip">
+          <span id="training-level-info" class="bot-live-indicator">Уровень A0 • Без HP</span>
+          <span id="training-best-text" class="timer-text">🏆 Рекорд: 0</span>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span id="training-q-badge" class="q-type-badge">Вопрос</span>
+        <div id="training-visual-stage" class="visual-stage"></div>
+
+        <div id="training-audio-stage" class="audio-stage">
+          <div class="audio-controls-row">
+            <button type="button" id="btn-training-audio-play" class="audio-play-btn">
+              🔊 Послушать фразу
+            </button>
+            <button type="button" id="btn-training-audio-slow" class="audio-slow-btn" title="Прослушать медленно (0.75x)">
+              🐢 Медленно
+            </button>
+          </div>
+          <details id="training-audio-spoiler" class="audio-fallback-spoiler">
+            <summary id="training-audio-spoiler-summary">📝 Показать текст фразы (если не слышно)</summary>
+            <div id="training-audio-fallback-text" class="audio-fallback-text"></div>
+          </details>
+        </div>
+
+        <div id="training-prompt" class="question-prompt">Загрузка вопроса...</div>
+        <div id="training-subprompt" class="question-subprompt" style="display:none;"></div>
+
+        <div id="training-options-list" class="options-list"></div>
+
+        <div id="training-builder-stage" class="builder-stage">
+          <div id="training-builder-answer-zone" class="builder-answer-zone"></div>
+          <div id="training-builder-feedback" class="builder-feedback"></div>
+          <div id="training-builder-word-bank" class="builder-word-bank"></div>
+        </div>
+
+        <button type="button" id="btn-training-submit" class="submit-answer-btn" disabled>
+          Проверить ответ
+        </button>
+
+        <div id="training-result-box" class="round-result-box">
+          <div class="outcome-header">
+            <span id="training-outcome-title" class="outcome-title">Результат</span>
+            <span id="training-outcome-pill" class="outcome-dmg-pill">🔥 0</span>
+          </div>
+          <p id="training-explanation-text" class="explanation-text"></p>
+          <div id="training-vocab-strip" class="vocab-round-strip" style="display: none;">
+            <span class="vocab-round-label">📖 Нажми на незнакомое слово, чтобы сохранить его в словарь с озвучкой:</span>
+            <div id="training-vocab-chips" class="vocab-chips-row"></div>
+          </div>
+          <button type="button" id="btn-training-next" class="primary-btn">
+            Следующий вопрос →
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- ======================================================================
          SCREEN 6: USEFUL MATERIALS (100 WORDS + READING WITH TTS)
          ====================================================================== -->
     <section id="screen-materials" class="screen">
@@ -6262,6 +6816,7 @@
     const ELO_STORAGE_KEY = "linguaduel_rank";
     const VOCAB_STORAGE_KEY = "linguaduel_vocab";
     const REVIEW_FIXED_STORAGE_KEY = "linguaduel_review_fixed";
+    const TRAINING_MISTAKES_STORAGE_KEY = "linguaduel_training_mistakes";
     const VOCAB_IGNORED_WORDS = new Set(["hp", "elo", "ai", "a0", "a1", "a2", "b1", "b2", "c1", "c2", "pvp", "svg"]);
 
     const ELO_RULES = {
@@ -6550,7 +7105,8 @@
       duel: document.getElementById("screen-duel"),
       gameover: document.getElementById("screen-gameover"),
       mistakesReview: document.getElementById("screen-mistakes-review"),
-      daily: document.getElementById("screen-daily")
+      daily: document.getElementById("screen-daily"),
+      training: document.getElementById("screen-training")
     };
 
     const el = {
@@ -6792,7 +7348,11 @@
       el.duelSettingsBadge.textContent = formatRulesSummary(state.duelSettings, true);
       const displayHp = isDuelActive() ? state.matchRules.maxHp : state.duelSettings.maxHp;
       el.brandSub.textContent = `Испанская дуэль • ${formatHpSpaced(displayHp)} HP`;
-      el.heroDesc.textContent = `У тебя и соперника по ${formatHpSpaced(state.duelSettings.maxHp)} HP. Ставка растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP (×${state.duelSettings.damageScale})!`;
+      if (state.gameMode === "training") {
+        el.heroDesc.textContent = "Соло-режим без HP и таймера по всей базе вопросов. Отвечай сколько хочешь, копи стрик верных ответов подряд (при ошибке сбрасывается) и выходи в любой момент с сохранением результата!";
+      } else {
+        el.heroDesc.textContent = `У тебя и соперника по ${formatHpSpaced(state.duelSettings.maxHp)} HP. Ставка растёт каждый раунд: 100 → 200 → 400 → 800 → 1200+ HP (×${state.duelSettings.damageScale})! Или выбери «Тренировку» без HP.`;
+      }
     }
 
     function updateRoomRulesDisplay() {
@@ -7259,37 +7819,89 @@ if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 
       } catch (e) {}
     }
 
+    function loadTrainingMistakes() {
+      try {
+        const raw = localStorage.getItem(TRAINING_MISTAKES_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTrainingMistake(q, correctAnswerText, yourAnswerText) {
+      if (!q) return;
+      const key = getMistakeUniqueKey(q);
+      if (!key) return;
+
+      const list = loadTrainingMistakes().filter(item => item && item.key !== key);
+      list.unshift({
+        key,
+        questionId: q.id !== undefined ? q.id : null,
+        prompt: q.prompt || "",
+        subprompt: q.subprompt || q.audioText || "",
+        correctAnswer: correctAnswerText || "",
+        yourAnswer: yourAnswerText || "",
+        timestamp: Date.now()
+      });
+
+      try {
+        localStorage.setItem(TRAINING_MISTAKES_STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
+      } catch (e) {}
+    }
+
     function collectReviewMistakesFromHistory() {
       const history = loadMatchHistory().slice(0, HISTORY_MAX_ITEMS);
-      if (history.length === 0) {
+      const trainingMistakes = loadTrainingMistakes();
+
+      if (history.length === 0 && trainingMistakes.length === 0) {
         return { hasMatches: false, totalMatches: 0, items: [] };
       }
 
       const fixedMap = loadFixedMistakesMap();
-      const seenQuestionIds = new Set();
-      const items = [];
+      const candidates = new Map();
+
+      function registerCandidate(m, timestamp, matchLevel, source) {
+        const q = findQuestionForMistake(m);
+        if (!q) return;
+        const uniqueKey = getMistakeUniqueKey(q);
+        if (!uniqueKey) return;
+
+        const prev = candidates.get(uniqueKey);
+        if (!prev || timestamp >= prev.timestamp) {
+          candidates.set(uniqueKey, {
+            question: q,
+            lastWrongAnswer: m.yourAnswer || "",
+            matchLevel: matchLevel || "",
+            source,
+            timestamp
+          });
+        }
+      }
 
       history.forEach(match => {
         const matchTime = Number(match && match.timestamp) || 0;
         const mistakes = Array.isArray(match && match.mistakes) ? match.mistakes : [];
         mistakes.forEach(m => {
-          const q = findQuestionForMistake(m);
-          if (!q) return;
-          const uniqueKey = getMistakeUniqueKey(q);
-          if (!uniqueKey || seenQuestionIds.has(uniqueKey)) return;
+          registerCandidate(m, matchTime, match.level || "", "match");
+        });
+      });
 
-          const fixedAt = Number(fixedMap[uniqueKey]) || 0;
-          if (fixedAt >= matchTime) {
-            seenQuestionIds.add(uniqueKey);
-            return;
-          }
+      trainingMistakes.forEach(m => {
+        const mTime = Number(m && m.timestamp) || 0;
+        registerCandidate(m, mTime, "", "training");
+      });
 
-          seenQuestionIds.add(uniqueKey);
-          items.push({
-            question: q,
-            lastWrongAnswer: m.yourAnswer || "",
-            matchLevel: match.level || ""
-          });
+      const items = [];
+      candidates.forEach((entry, uniqueKey) => {
+        const fixedAt = Number(fixedMap[uniqueKey]) || 0;
+        if (fixedAt >= entry.timestamp) return;
+        items.push({
+          question: entry.question,
+          lastWrongAnswer: entry.lastWrongAnswer,
+          matchLevel: entry.matchLevel,
+          source: entry.source
         });
       });
 
@@ -7319,10 +7931,10 @@ if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 
         el.btnClearHistory.disabled = history.length === 0;
       }
       if (el.mistakesReviewCounter) {
-        if (history.length === 0) {
+        const reviewData = collectReviewMistakesFromHistory();
+        if (!reviewData.hasMatches) {
           el.mistakesReviewCounter.textContent = "Нет игр";
         } else {
-          const reviewData = collectReviewMistakesFromHistory();
           el.mistakesReviewCounter.textContent = `${reviewData.items.length} ош.`;
         }
       }
@@ -7594,7 +8206,7 @@ if (mergedElo !== cloudElo || mergedXp !== cloudXp || (wins === 0 && losses === 
         tok.classList.toggle("saved", savedKeys.has(key));
       });
 
-      [el.vocabRoundChips, el.reviewVocabChips, document.getElementById("daily-vocab-chips")].forEach(chipsBox => {
+      [el.vocabRoundChips, el.reviewVocabChips, document.getElementById("daily-vocab-chips"), document.getElementById("training-vocab-chips")].forEach(chipsBox => {
         if (!chipsBox) return;
         chipsBox.querySelectorAll(".vocab-chip").forEach(chip => {
           const key = (chip.dataset.vocabKey || "").toLowerCase();
@@ -8156,6 +8768,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           target.id === "btn-sound-toggle" ||
           target.id === "btn-review-submit" ||
           target.id === "btn-daily-submit" ||
+          target.id === "btn-training-submit" ||
           target.id === "btn-audio-play" ||
           target.id === "btn-audio-slow" ||
           target.id === "btn-review-audio-play" ||
@@ -8164,6 +8777,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           target.id === "btn-daily-audio-slow" ||
           target.id === "btn-daily-reading-play" ||
           target.id === "btn-daily-reading-slow" ||
+          target.id === "btn-training-audio-play" ||
+          target.id === "btn-training-audio-slow" ||
           target.classList.contains("reaction-btn")
         ) {
           return;
@@ -8250,6 +8865,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       el.btnAudioSlow.classList.remove("speaking");
       if (el.btnReviewAudioPlay) el.btnReviewAudioPlay.classList.remove("speaking");
       if (el.btnReviewAudioSlow) el.btnReviewAudioSlow.classList.remove("speaking");
+      const trPlay = document.getElementById("btn-training-audio-play");
+      const trSlow = document.getElementById("btn-training-audio-slow");
+      if (trPlay) trPlay.classList.remove("speaking");
+      if (trSlow) trSlow.classList.remove("speaking");
       if ("speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
@@ -8773,12 +9392,30 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         btn.classList.toggle("selected", parseInt(btn.dataset.timer, 10) === state.selectedTimerSec);
       });
 
+      const timerSection = document.getElementById("lobby-timer-section");
+      const heroTitleEl = document.getElementById("hero-title");
+
       if (state.gameMode === "friend") {
+        if (timerSection) timerSection.style.display = "";
+        if (heroTitleEl) heroTitleEl.textContent = "Дуэль на знание испанского";
         el.diffSectionLabel.textContent = "2. Выбери уровень вопросов";
         el.btnStartDuel.textContent = "Создать комнату и получить ссылку";
+      } else if (state.gameMode === "training") {
+        if (timerSection) timerSection.style.display = "none";
+        if (heroTitleEl) heroTitleEl.textContent = "Тренировочный режим";
+        el.diffSectionLabel.textContent = "2. Выбери уровень вопросов";
+        const savedTr = typeof loadTrainingStats === "function" ? loadTrainingStats() : { streak: 0 };
+        el.btnStartDuel.textContent = savedTr.streak > 0
+          ? `Продолжить тренировку (стрик: ${savedTr.streak})`
+          : "Начать тренировку";
       } else {
+        if (timerSection) timerSection.style.display = "";
+        if (heroTitleEl) heroTitleEl.textContent = "Дуэль на знание испанского";
         el.diffSectionLabel.textContent = "2. Выбери сложность бота";
         el.btnStartDuel.textContent = "Начать дуэль";
+      }
+      if (typeof updateTrainingLobbyUI === "function") {
+        updateTrainingLobbyUI();
       }
       updateDuelSettingsUI();
     }
@@ -8865,7 +9502,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         updateProfileUI();
       }
 
-      if (state.gameMode === "friend") {
+      if (state.gameMode === "training") {
+        if (typeof window.startTrainingMode === "function") {
+          window.startTrainingMode();
+        }
+      } else if (state.gameMode === "friend") {
         clearTimers();
         state.matchStarted = false;
         state.gameOver = false;
@@ -10895,8 +11536,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           el.reviewEmptyIcon.textContent = "✨";
           el.reviewEmptyTitle.className = "gameover-title victory";
           el.reviewEmptyTitle.textContent = "Ошибок нет!";
-          el.reviewEmptyDesc.textContent =
-            `За последние ${totalMatches} матчей не найдено ни одной ошибки для повторения. Отличный результат!`;
+          el.reviewEmptyDesc.textContent = totalMatches > 0
+            ? `За последние ${totalMatches} матчей и тренировки не найдено ни одной ошибки для повторения. Отличный результат!`
+            : "Все ошибки из тренировок уже отработаны и исправлены. Отличный результат!";
         }
       }
 
@@ -11013,7 +11655,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         el.reviewNoteInput.value = "";
 
         el.reviewProgressPill.textContent = `Вопрос ${idx + 1} / ${total}`;
-        el.reviewSourceInfo.textContent = `Из последних ${reviewState.totalMatches} игр (${getTierLabel(q.tier)})`;
+        el.reviewSourceInfo.textContent = item.source === "training"
+          ? `Из тренировки (${getTierLabel(q.tier)})`
+          : `Из последних ${reviewState.totalMatches} игр (${getTierLabel(q.tier)})`;
         el.reviewScoreText.textContent = `Верно: ${reviewState.fixedCount}`;
         el.reviewProgressBar.style.width = `${((idx + 1) / total) * 100}%`;
 
@@ -13017,21 +13661,43 @@ loadDailyLeaderboard(dayKey, saveErr);
           icon: "🛠️",
           title: "Работа над собой",
           desc: "Исправь 10 ошибок в режиме «Работа над ошибками»."
+        },
+        {
+          id: "training_streak_10",
+          icon: "🏋️",
+          title: "Разминка чемпиона",
+          desc: "Набери стрик 10 верных ответов подряд в Тренировке.",
+          coins: 25
+        },
+        {
+          id: "training_streak_25",
+          icon: "🧠",
+          title: "Железная память",
+          desc: "Набери стрик 25 верных ответов подряд в Тренировке.",
+          coins: 50
+        },
+        {
+          id: "onboarding_complete",
+          icon: "👋",
+          title: "¡Bienvenido!",
+          desc: "Пройди гайд (гид) по игре.",
+          coins: 20
         }
       ];
 
       function loadAchStore() {
         try {
           const raw = localStorage.getItem(ACH_STORAGE_KEY);
-          if (!raw) return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0 };
+          if (!raw) return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0, guideCompleted: false };
           const p = JSON.parse(raw);
           return {
             unlocked: p && typeof p.unlocked === "object" && p.unlocked ? p.unlocked : {},
             winStreak: Math.max(0, Number(p.winStreak) || 0),
-            reviewFixedTotal: Math.max(0, Number(p.reviewFixedTotal) || 0)
+            reviewFixedTotal: Math.max(0, Number(p.reviewFixedTotal) || 0),
+            guideCompleted: Boolean(p && p.guideCompleted)
           };
         } catch (e) {
-          return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0 };
+          return { unlocked: {}, winStreak: 0, reviewFixedTotal: 0, guideCompleted: false };
         }
       }
 
@@ -13139,6 +13805,17 @@ loadDailyLeaderboard(dayKey, saveErr);
         if (vocab.length >= 25) toUnlock.push("vocab_25");
         if (store.reviewFixedTotal >= 10) toUnlock.push("review_10");
 
+        const trainingBest = typeof loadTrainingStats === "function"
+          ? loadTrainingStats().bestStreak
+          : 0;
+        const bestTr = Math.max(trainingBest, Number(extra.trainingBestStreak) || 0);
+        if (bestTr >= 10) toUnlock.push("training_streak_10");
+        if (bestTr >= 25) toUnlock.push("training_streak_25");
+
+        if (store.guideCompleted || extra.guideCompleted) {
+          toUnlock.push("onboarding_complete");
+        }
+
         unlockIds(store, toUnlock, silent);
       }
 
@@ -13158,6 +13835,26 @@ loadDailyLeaderboard(dayKey, saveErr);
         store.reviewFixedTotal += 1;
         saveAchStore(store);
         checkAllAchievements({}, false);
+      };
+
+      window.trackOnboardingAchievement = function () {
+        const store = loadAchStore();
+        store.guideCompleted = true;
+        saveAchStore(store);
+        checkAllAchievements({ guideCompleted: true }, false);
+      };
+
+      window.syncUnclaimedAchievementsToServer = async function () {
+        if (!state.authUser || typeof window.awardServerAchievementCoins !== "function") return;
+        const store = loadAchStore();
+        const claimed = new Set(state.economy.claimedAchievements || []);
+        const unlockedIds = Object.keys(store.unlocked || {});
+        for (let i = 0; i < unlockedIds.length; i++) {
+          const id = unlockedIds[i];
+          if (!claimed.has(id)) {
+            await window.awardServerAchievementCoins(id);
+          }
+        }
       };
 
       const modal = document.getElementById("achievements-modal");
@@ -13209,7 +13906,8 @@ loadDailyLeaderboard(dayKey, saveErr);
 
           const desc = document.createElement("div");
           desc.className = "ach-desc";
-          desc.textContent = ach.desc;
+          const coinReward = Number(ach.coins) || 15;
+          desc.textContent = `${ach.desc} (+${coinReward} 🪙)`;
 
           info.appendChild(titleRow);
           info.appendChild(desc);
@@ -13254,7 +13952,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         { id: "title_conquistador", label: "Конкистадор", price: 200, rarity: "rare", desc: "Редкий титул" },
         { id: "title_subjuntivo", label: "Мастер сослагательного", price: 300, rarity: "rare", desc: "Редкий титул" },
         { id: "title_grande", label: "Гранд Испании", price: 400, rarity: "rare", desc: "Редкий титул" },
-        { id: "title_ach_legend", label: "Повелитель ачивок", price: 0, rarity: "special", desc: "Особый • Открой 12/12 ачивок (не продаётся)" }
+        { id: "title_ach_legend", label: "Повелитель ачивок", price: 0, rarity: "special", desc: "Особый • Открой 15/15 ачивок (не продаётся)" }
       ],
       frames: [
         { id: "frame_bronze", label: "Бронзовая рамка", price: 80, desc: "Тёплый бронзовый блеск" },
@@ -13499,6 +14197,9 @@ loadDailyLeaderboard(dayKey, saveErr);
        botDailyLimit: 50, claimedAchievements: []
      };
         updateEconomyUI();
+        if (typeof window.refreshDailyLoginReward === "function") {
+          window.refreshDailyLoginReward(false);
+        }
         return;
       }
 
@@ -13544,6 +14245,12 @@ loadDailyLeaderboard(dayKey, saveErr);
         }
 
         updateEconomyUI();
+        if (typeof window.syncUnclaimedAchievementsToServer === "function") {
+          window.syncUnclaimedAchievementsToServer();
+        }
+        if (typeof window.refreshDailyLoginReward === "function") {
+          window.refreshDailyLoginReward(true);
+        }
       } catch (e) {}
     }
 
@@ -13692,7 +14399,7 @@ loadDailyLeaderboard(dayKey, saveErr);
 
         list.forEach(item => {
           const isSpecial = item.rarity === "special";
-          const achUnlocked = (state.economy.claimedAchievements || []).length >= 12;
+          const achUnlocked = (state.economy.claimedAchievements || []).length >= 15;
           const isOwned = isSpecial ? achUnlocked : state.economy.ownedItems.includes(item.id);
           const isEquipped = activeTab === "titles"
             ? state.economy.equippedTitle === item.id
@@ -13821,6 +14528,1275 @@ loadDailyLeaderboard(dayKey, saveErr);
 
       updateEconomyUI();
     })();
+    /* ==========================================================================
+       9.10. SOLO TRAINING MODE (NO HP, NO TIMER, PERSISTENT STREAK)
+       ========================================================================== */
+    const TRAINING_STORAGE_KEY = "linguaduel_training_stats";
+
+    function loadTrainingStats() {
+      try {
+        const raw = localStorage.getItem(TRAINING_STORAGE_KEY);
+        if (!raw) return { streak: 0, bestStreak: 0 };
+        const p = JSON.parse(raw);
+        const streak = Math.max(0, Number(p.streak) || 0);
+        const bestStreak = Math.max(streak, Number(p.bestStreak) || 0);
+        return { streak, bestStreak };
+      } catch (e) {
+        return { streak: 0, bestStreak: 0 };
+      }
+    }
+
+    function saveTrainingStats(streak, bestStreak) {
+      const cleanStreak = Math.max(0, Math.floor(Number(streak) || 0));
+      const cleanBest = Math.max(cleanStreak, Math.floor(Number(bestStreak) || 0));
+      try {
+        localStorage.setItem(TRAINING_STORAGE_KEY, JSON.stringify({
+          streak: cleanStreak,
+          bestStreak: cleanBest
+        }));
+      } catch (e) {}
+      return { streak: cleanStreak, bestStreak: cleanBest };
+    }
+
+    function updateTrainingLobbyUI() {
+      const subEl = document.getElementById("training-lobby-sub");
+      if (subEl) {
+        const stats = loadTrainingStats();
+        subEl.textContent = `Соло • Стрик: ${stats.streak}`;
+      }
+    }
+
+    (function initTrainingMode() {
+      const tEl = {
+        streakPill: document.getElementById("training-streak-pill"),
+        btnExit: document.getElementById("btn-training-exit"),
+        levelInfo: document.getElementById("training-level-info"),
+        bestText: document.getElementById("training-best-text"),
+        qBadge: document.getElementById("training-q-badge"),
+        visualStage: document.getElementById("training-visual-stage"),
+        audioStage: document.getElementById("training-audio-stage"),
+        btnAudioPlay: document.getElementById("btn-training-audio-play"),
+        btnAudioSlow: document.getElementById("btn-training-audio-slow"),
+        audioSpoiler: document.getElementById("training-audio-spoiler"),
+        audioSpoilerSummary: document.getElementById("training-audio-spoiler-summary"),
+        audioFallbackText: document.getElementById("training-audio-fallback-text"),
+        prompt: document.getElementById("training-prompt"),
+        subprompt: document.getElementById("training-subprompt"),
+        optionsList: document.getElementById("training-options-list"),
+        builderStage: document.getElementById("training-builder-stage"),
+        builderAnswerZone: document.getElementById("training-builder-answer-zone"),
+        builderFeedback: document.getElementById("training-builder-feedback"),
+        builderWordBank: document.getElementById("training-builder-word-bank"),
+        btnSubmit: document.getElementById("btn-training-submit"),
+        resultBox: document.getElementById("training-result-box"),
+        outcomeTitle: document.getElementById("training-outcome-title"),
+        outcomePill: document.getElementById("training-outcome-pill"),
+        explanationText: document.getElementById("training-explanation-text"),
+        vocabStrip: document.getElementById("training-vocab-strip"),
+        vocabChips: document.getElementById("training-vocab-chips"),
+        btnNext: document.getElementById("btn-training-next")
+      };
+
+      const trainingAudioUi = {
+        stage: tEl.audioStage,
+        playBtn: tEl.btnAudioPlay,
+        slowBtn: tEl.btnAudioSlow,
+        spoiler: tEl.audioSpoiler,
+        summary: tEl.audioSpoilerSummary,
+        text: tEl.audioFallbackText
+      };
+
+      const tState = {
+        streak: 0,
+        bestStreak: 0,
+        currentQuestion: null,
+        shuffledOptions: [],
+        correctOptionIndex: 0,
+        draftChoice: null,
+        builderBankWords: [],
+        builderSelectedIndices: [],
+        resolved: false,
+        usedIds: new Set()
+      };
+
+      function getTargetTierForTraining() {
+        if (state.selectedDiff === "novato") return 1;
+        if (state.selectedDiff === "conocedor") return 2;
+        return 0;
+      }
+
+      function updateTrainingHud() {
+        tEl.streakPill.textContent = `🔥 Стрик: ${tState.streak}`;
+        tEl.bestText.textContent = `🏆 Рекорд: ${tState.bestStreak}`;
+        const tier = getTargetTierForTraining();
+        const modeLabel = getQuestionModeLabel(sanitizeQuestionMode(state.duelSettings.questionMode), true);
+        tEl.levelInfo.textContent = `${getTierLabel(tier)} • ${modeLabel}`;
+      }
+
+      function pickTrainingQuestion() {
+        const targetTier = getTargetTierForTraining();
+        const qMode = sanitizeQuestionMode(state.duelSettings.questionMode);
+        const tierPool = getTierPoolIndices(targetTier, qMode).map(idx => QUESTION_BANK[idx]).filter(Boolean);
+
+        let pool = tierPool.filter(q => !tState.usedIds.has(q.id));
+        if (pool.length === 0 && tierPool.length > 0) {
+          tierPool.forEach(q => tState.usedIds.delete(q.id));
+          pool = tierPool;
+        }
+        if (pool.length === 0) {
+          pool = QUESTION_BANK.filter(q => q.type !== "reading" && !tState.usedIds.has(q.id));
+        }
+        if (pool.length === 0) {
+          tState.usedIds.clear();
+          pool = QUESTION_BANK.filter(q => q.type !== "reading");
+        }
+
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        if (chosen) tState.usedIds.add(chosen.id);
+        return chosen;
+      }
+
+      function hasTrainingDraft() {
+        if (!tState.currentQuestion) return false;
+        if (tState.currentQuestion.type === "builder") {
+          return tState.builderSelectedIndices.length > 0;
+        }
+        return tState.draftChoice !== null;
+      }
+
+      function updateTrainingSubmitBtn() {
+        if (tState.resolved) {
+          tEl.btnSubmit.style.display = "none";
+          return;
+        }
+        tEl.btnSubmit.style.display = "block";
+        tEl.btnSubmit.disabled = !hasTrainingDraft();
+        tEl.btnSubmit.textContent = "Проверить ответ";
+      }
+
+      function renderTrainingBuilderUI() {
+        const locked = tState.resolved;
+        const usedSet = new Set(tState.builderSelectedIndices);
+
+        tEl.builderAnswerZone.innerHTML = "";
+        tEl.builderAnswerZone.classList.toggle(
+          "has-words",
+          tState.builderSelectedIndices.length > 0 && !locked
+        );
+
+        if (tState.builderSelectedIndices.length === 0) {
+          const hint = document.createElement("span");
+          hint.className = "builder-empty-hint";
+          hint.textContent = locked
+            ? "Предложение не было собрано"
+            : "Нажимай на слова ниже, чтобы собрать предложение...";
+          tEl.builderAnswerZone.appendChild(hint);
+        } else {
+          tState.builderSelectedIndices.forEach((bankIdx, pos) => {
+            const word = tState.builderBankWords[bankIdx];
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "word-chip in-answer";
+            chip.textContent = word;
+            if (!locked) {
+              chip.addEventListener("click", () => {
+                if (tState.resolved) return;
+                tState.builderSelectedIndices.splice(pos, 1);
+                renderTrainingBuilderUI();
+                updateTrainingSubmitBtn();
+              });
+            } else {
+              chip.title = "Нажми, чтобы сохранить в словарь и озвучить";
+              chip.addEventListener("click", () => {
+                saveVocabWord(word, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+              });
+            }
+            tEl.builderAnswerZone.appendChild(chip);
+          });
+        }
+
+        tEl.builderWordBank.innerHTML = "";
+        tState.builderBankWords.forEach((word, bankIdx) => {
+          const isUsed = usedSet.has(bankIdx);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = isUsed ? "word-chip used" : "word-chip";
+          chip.textContent = word;
+          chip.disabled = isUsed;
+          if (isUsed) {
+            chip.setAttribute("aria-hidden", "true");
+            chip.tabIndex = -1;
+          } else if (!locked) {
+            chip.addEventListener("click", () => {
+              if (tState.resolved) return;
+              tState.builderSelectedIndices.push(bankIdx);
+              renderTrainingBuilderUI();
+              updateTrainingSubmitBtn();
+            });
+          } else {
+            chip.title = "Нажми, чтобы сохранить в словарь и озвучить";
+            chip.addEventListener("click", () => {
+              saveVocabWord(word, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+            });
+          }
+          tEl.builderWordBank.appendChild(chip);
+        });
+      }
+
+      function prepareTrainingVocabTools(q, correctAnswerText) {
+        if (!q) return;
+        state.currentRoundVocabContext = buildRoundVocabContext(q, correctAnswerText);
+        state.currentRoundVocabLevel = getTierLabel(q.tier).replace("Уровень ", "");
+
+        if (tEl.subprompt.style.display !== "none") {
+          tokenizeSpanishWordsIntoElement(tEl.subprompt);
+        }
+        if (typeof q.audioText === "string" && q.audioText.trim()) {
+          tokenizeSpanishWordsIntoElement(tEl.audioFallbackText);
+        }
+        tokenizeSpanishWordsIntoElement(tEl.prompt);
+        tokenizeSpanishWordsIntoElement(tEl.explanationText);
+
+        if (q.type === "builder") {
+          tokenizeSpanishWordsIntoElement(tEl.builderFeedback);
+        } else {
+          tEl.optionsList.querySelectorAll(".option-left span:last-child").forEach(span => {
+            tokenizeSpanishWordsIntoElement(span);
+          });
+        }
+
+        const wordsMap = new Map();
+        extractSpanishWordsFromText(q.subprompt, wordsMap);
+        extractSpanishWordsFromText(q.audioText, wordsMap);
+        if (q.type === "builder") {
+          (q.answer || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
+          (q.words || []).forEach(w => extractSpanishWordsFromText(w, wordsMap));
+        } else {
+          extractSpanishWordsFromText(correctAnswerText, wordsMap);
+          tEl.optionsList.querySelectorAll(".option-left span:last-child").forEach(span => {
+            extractSpanishWordsFromText(span.textContent, wordsMap);
+          });
+        }
+        extractSpanishWordsFromText(q.prompt, wordsMap);
+        extractSpanishWordsFromText(q.explanation, wordsMap);
+
+        tEl.vocabChips.innerHTML = "";
+        if (wordsMap.size > 0) {
+          tEl.vocabStrip.style.display = "flex";
+          wordsMap.forEach((cleanWord, key) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            const saved = isWordInVocab(cleanWord);
+            chip.className = saved ? "vocab-chip saved" : "vocab-chip";
+            chip.dataset.vocabWord = cleanWord;
+            chip.dataset.vocabKey = key;
+            chip.textContent = saved ? `✓ ${cleanWord}` : `+ ${cleanWord}`;
+            chip.addEventListener("click", () => {
+              saveVocabWord(cleanWord, state.currentRoundVocabContext, state.currentRoundVocabLevel);
+            });
+            tEl.vocabChips.appendChild(chip);
+          });
+        } else {
+          tEl.vocabStrip.style.display = "none";
+        }
+      }
+
+      function renderNextTrainingQuestion() {
+        stopSpanishSpeech();
+        const q = pickTrainingQuestion();
+        if (!q) return;
+
+        tState.currentQuestion = q;
+        tState.resolved = false;
+        tState.draftChoice = null;
+        tState.shuffledOptions = [];
+        tState.correctOptionIndex = 0;
+        tState.builderBankWords = [];
+        tState.builderSelectedIndices = [];
+
+        tEl.vocabStrip.style.display = "none";
+        tEl.vocabChips.innerHTML = "";
+
+        updateTrainingHud();
+
+        tEl.qBadge.textContent = q.typeLabel || (q.type === "builder" ? "Конструктор" : "Вопрос");
+        tEl.qBadge.className = `q-type-badge ${q.type || ""}`;
+
+        if (q.svg) {
+          tEl.visualStage.style.display = "flex";
+          tEl.visualStage.innerHTML = q.svg;
+        } else {
+          tEl.visualStage.style.display = "none";
+          tEl.visualStage.innerHTML = "";
+        }
+
+        tEl.audioSpoiler.classList.remove("visible");
+        tEl.audioSpoiler.open = false;
+        tEl.audioFallbackText.textContent = "";
+
+        if (typeof q.audioText === "string" && q.audioText.trim()) {
+          const phrase = q.audioText.trim();
+          tEl.audioStage.classList.add("visible");
+          tEl.audioFallbackText.textContent = phrase;
+          state.autoSpeakTimeout = setTimeout(() => {
+            state.autoSpeakTimeout = null;
+            if (!tState.resolved && screens.training && screens.training.classList.contains("active")) {
+              speakSpanish(phrase, 1.0, trainingAudioUi);
+            }
+          }, 260);
+        } else {
+          tEl.audioStage.classList.remove("visible");
+        }
+
+        tEl.prompt.textContent = q.prompt;
+        if (q.subprompt) {
+          tEl.subprompt.style.display = "block";
+          tEl.subprompt.textContent = q.subprompt;
+        } else {
+          tEl.subprompt.style.display = "none";
+        }
+
+        tEl.resultBox.classList.remove("visible");
+        tEl.optionsList.innerHTML = "";
+        tEl.builderAnswerZone.className = "builder-answer-zone";
+        tEl.builderFeedback.classList.remove("visible");
+        tEl.builderFeedback.innerHTML = "";
+
+        if (q.type === "builder") {
+          tEl.optionsList.style.display = "none";
+          tEl.builderStage.classList.add("visible");
+          tState.builderBankWords = shuffleArray(Array.isArray(q.words) ? q.words : []);
+          renderTrainingBuilderUI();
+        } else {
+          tEl.builderStage.classList.remove("visible");
+          tEl.optionsList.style.display = "flex";
+
+          const indexedOptions = shuffleArray(
+            (q.options || []).map((text, optIdx) => ({
+              text,
+              isCorrect: optIdx === q.correct
+            }))
+          );
+          tState.shuffledOptions = indexedOptions;
+          tState.correctOptionIndex = indexedOptions.findIndex(o => o.isCorrect);
+
+          const keys = ["A", "B", "C", "D"];
+          indexedOptions.forEach((opt, optIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.innerHTML = `
+              <div class="option-left">
+                <span class="option-key">${keys[optIdx]}</span>
+                <span>${opt.text}</span>
+              </div>
+              <div class="choice-badges"></div>
+            `;
+            btn.addEventListener("click", () => {
+              if (tState.resolved) return;
+              tState.draftChoice = optIdx;
+              tEl.optionsList.querySelectorAll(".option-btn").forEach((b, bIdx) => {
+                b.classList.toggle("selected-pending", bIdx === optIdx);
+              });
+              updateTrainingSubmitBtn();
+            });
+            tEl.optionsList.appendChild(btn);
+          });
+        }
+
+        updateTrainingSubmitBtn();
+      }
+
+     function submitTrainingAnswer() {
+        if (tState.resolved || !hasTrainingDraft()) return;
+        const q = tState.currentQuestion;
+        if (!q) return;
+
+        const isBuilder = q.type === "builder";
+        tState.resolved = true;
+        updateTrainingSubmitBtn();
+
+        const correctAnswerText = isBuilder
+          ? (Array.isArray(q.answer) ? q.answer.join(" ") : "")
+          : (tState.shuffledOptions[tState.correctOptionIndex]
+              ? tState.shuffledOptions[tState.correctOptionIndex].text
+              : (q.options ? q.options[q.correct] : ""));
+
+        let isCorrect = false;
+        let yourAnswerText = "";
+
+        if (isBuilder) {
+          const assembledWords = tState.builderSelectedIndices.map(idx => tState.builderBankWords[idx]);
+          yourAnswerText = assembledWords.join(" ");
+          isCorrect = isBuilderAnswerCorrect(assembledWords, q.answer);
+          renderTrainingBuilderUI();
+          tEl.builderAnswerZone.classList.remove("has-words");
+          tEl.builderAnswerZone.classList.add(isCorrect ? "correct" : "wrong");
+
+          tEl.builderFeedback.innerHTML = "";
+          const line = document.createElement("div");
+          line.className = "builder-correct-line";
+          line.textContent = isCorrect
+            ? `✓ Верно собрано: ${correctAnswerText}`
+            : `✓ Правильный порядок: ${correctAnswerText}`;
+          tEl.builderFeedback.appendChild(line);
+          tEl.builderFeedback.classList.add("visible");
+        } else {
+          yourAnswerText = tState.shuffledOptions[tState.draftChoice]
+            ? tState.shuffledOptions[tState.draftChoice].text
+            : "";
+          isCorrect = tState.draftChoice === tState.correctOptionIndex;
+          tEl.optionsList.querySelectorAll(".option-btn").forEach((btn, idx) => {
+            btn.disabled = false;
+            btn.classList.add("resolved");
+            btn.setAttribute("aria-disabled", "true");
+            btn.classList.remove("selected-pending");
+            if (idx === tState.correctOptionIndex) {
+              btn.classList.add("correct");
+            } else if (idx === tState.draftChoice) {
+              btn.classList.add("wrong");
+            }
+          });
+        }
+
+        if (isCorrect) {
+          tState.streak += 1;
+          tState.bestStreak = Math.max(tState.bestStreak, tState.streak);
+          saveTrainingStats(tState.streak, tState.bestStreak);
+          if (typeof window.checkAllAchievements === "function") {
+            window.checkAllAchievements({ trainingBestStreak: tState.bestStreak });
+          }
+
+          soundFX.correct();
+          if (typeof playEquippedAnswerEffect === "function") playEquippedAnswerEffect(tEl.prompt);
+          if (isBuilder && state.soundEnabled && Array.isArray(q.answer)) {
+            speakSpanish(q.answer.join(" "), 1.0, trainingAudioUi);
+          }
+
+          tEl.outcomeTitle.className = "outcome-title win";
+          tEl.outcomeTitle.textContent = "✓ Верно! +1 к стрику";
+          tEl.outcomePill.textContent = `🔥 ${tState.streak}`;
+        } else {
+          const prevStreak = tState.streak;
+          tState.streak = 0;
+          saveTrainingStats(0, tState.bestStreak);
+
+          saveTrainingMistake(q, correctAnswerText, yourAnswerText);
+          updateHistorySummaryUI();
+
+          soundFX.wrong();
+          tEl.outcomeTitle.className = "outcome-title lose";
+          tEl.outcomeTitle.textContent = prevStreak > 0
+            ? `✗ Ошибка! Стрик ${prevStreak} сброшен`
+            : "✗ Ошибка! Стрик: 0";
+          tEl.outcomePill.textContent = "🔥 0";
+        }
+
+        updateTrainingHud();
+        updateTrainingLobbyUI();
+
+        tEl.explanationText.innerHTML = `<strong>Пояснение:</strong> ${q.explanation}`;
+        prepareTrainingVocabTools(q, correctAnswerText);
+
+        tEl.resultBox.classList.add("visible");
+        tEl.resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function exitTrainingToLobby() {
+        stopSpanishSpeech();
+        updateLobbyUI();
+        switchScreen("lobby");
+      }
+
+      window.startTrainingMode = function () {
+        stopSpanishSpeech();
+        clearTimers();
+        leaveSupabaseRoom();
+        state.matchStarted = false;
+        state.gameOver = false;
+        updateResumeDuelBanner();
+
+        const saved = loadTrainingStats();
+        tState.streak = saved.streak;
+        tState.bestStreak = saved.bestStreak;
+        tState.usedIds.clear();
+
+        switchScreen("training");
+        renderNextTrainingQuestion();
+      };
+
+      tEl.btnExit.addEventListener("click", exitTrainingToLobby);
+      tEl.btnSubmit.addEventListener("click", submitTrainingAnswer);
+      tEl.btnNext.addEventListener("click", renderNextTrainingQuestion);
+
+      tEl.btnAudioPlay.addEventListener("click", () => {
+        if (tState.currentQuestion && tState.currentQuestion.audioText) {
+          speakSpanish(tState.currentQuestion.audioText, 1.0, trainingAudioUi);
+        }
+      });
+
+      tEl.btnAudioSlow.addEventListener("click", () => {
+        if (tState.currentQuestion && tState.currentQuestion.audioText) {
+          speakSpanish(tState.currentQuestion.audioText, 0.75, trainingAudioUi);
+        }
+      });
+
+      updateTrainingLobbyUI();
+    })();
+    /* ==========================================================================
+       9.11. ONBOARDING: RULES, SPOTLIGHT INTERFACE TOUR & OPTIONAL TRIAL ROUND
+       ========================================================================== */
+    (function initOnboarding() {
+      const ONB_DONE_KEY = "linguaduel_onboarding_done";
+
+      const welcomeModal = document.getElementById("onb-welcome-modal");
+      const btnReplay = document.getElementById("btn-replay-onboarding");
+      const btnWelcomeClose = document.getElementById("btn-onb-welcome-close");
+      const btnStartTour = document.getElementById("btn-onb-start-tour");
+      const btnOpenTrial = document.getElementById("btn-onb-open-trial");
+      const btnSkipAll = document.getElementById("btn-onb-skip-all");
+
+      const tourLayer = document.getElementById("onb-tour-layer");
+      const spotlightEl = document.getElementById("onb-spotlight");
+      const tooltipEl = document.getElementById("onb-tooltip");
+      const stepPillEl = document.getElementById("onb-step-pill");
+      const tooltipTitleEl = document.getElementById("onb-tooltip-title");
+      const tooltipTextEl = document.getElementById("onb-tooltip-text");
+      const btnTourSkip = document.getElementById("btn-onb-tour-skip");
+      const btnPrev = document.getElementById("btn-onb-prev");
+      const btnNext = document.getElementById("btn-onb-next");
+
+      const trialModal = document.getElementById("onb-trial-modal");
+      const btnTrialClose = document.getElementById("btn-onb-trial-close");
+      const trialHud = document.getElementById("onb-trial-hud");
+      const trialPlayerBox = document.getElementById("onb-trial-player-box");
+      const trialBotBox = document.getElementById("onb-trial-bot-box");
+      const trialPlayerHpEl = document.getElementById("onb-trial-player-hp");
+      const trialBotHpEl = document.getElementById("onb-trial-bot-hp");
+      const trialPlayerBar = document.getElementById("onb-trial-player-bar");
+      const trialBotBar = document.getElementById("onb-trial-bot-bar");
+      const trialBotStatus = document.getElementById("onb-trial-bot-status");
+      const trialTimerText = document.getElementById("onb-trial-timer-text");
+      const trialTimerBar = document.getElementById("onb-trial-timer-bar");
+      const trialPreemptNote = document.getElementById("onb-trial-preempt-note");
+      const trialOptionsEl = document.getElementById("onb-trial-options");
+      const btnTrialSubmit = document.getElementById("btn-onb-trial-submit");
+      const trialResultBox = document.getElementById("onb-trial-result");
+      const trialOutcomeTitle = document.getElementById("onb-trial-outcome-title");
+      const trialOutcomePill = document.getElementById("onb-trial-outcome-pill");
+      const trialExplainEl = document.getElementById("onb-trial-explain");
+      const btnTrialRetry = document.getElementById("btn-onb-trial-retry");
+      const btnTrialFinish = document.getElementById("btn-onb-trial-finish");
+
+      if (!welcomeModal || !tourLayer || !trialModal) return;
+
+      const TOUR_STEPS = [
+        {
+          selector: "#btn-start-duel",
+          title: "🚀 Кнопка старта",
+          text: "Главная кнопка теперь наверху! Запускает дуэль с ботом, создаёт комнату для друга или открывает тренировку — в зависимости от выбранного режима."
+        },
+        {
+          selector: ".mode-grid",
+          title: "⚔️ Режимы игры",
+          text: "«Против бота» и «С другом» — дуэли на 5 000 HP со ставками. «Тренировка» — соло-режим без HP и таймера, где копится стрик правильных ответов."
+        },
+        {
+          selector: ".diff-grid",
+          title: "🌱 Уровни сложности (A0–B1)",
+          text: "Выбирай уровень вопросов: от самых базовых слов (A0) до продвинутой грамматики и времён (A2–B1). Чем выше уровень, тем больше награда ELO и XP."
+        },
+        {
+          selector: "#lobby-timer-section",
+          title: "⏱️ Время на раунд",
+          text: "В дуэли можно задать от 15 секунд до бесконечности. Помни: когда один отвечает, у второго остаётся максимум 10 секунд!"
+        },
+        {
+          selector: "#duel-settings-card",
+          title: "⚙️ Настройки дуэли",
+          text: "Раскрой, чтобы поменять стартовое HP (2500–15000), множитель урона (x0.5–x3) или фильтр вопросов (все, текст, аудио, конструктор)."
+        },
+        {
+          selector: ".profile-card",
+          title: "🦊 Твой профиль, ELO и уровень",
+          text: "Меняй ник и аватарку (можно загрузить своё фото). Здесь отображаются твой ранг ELO, серия в Дейлике и шкала уровня XP."
+        },
+        {
+          selector: "#btn-open-daily",
+          title: "🔥 Дейлик дня",
+          text: "Ежедневные 10 вопросов, одинаковых для всех игроков (включая текст на чтение). Обновление в 00:00 МСК — соревнуйся в Топе дня!"
+        },
+        {
+          selector: "#btn-open-history",
+          title: "📜 История игр",
+          text: "Хранит последние 30 дуэлей: счёт по HP, изменение ELO и подробный список допущенных ошибок."
+        },
+        {
+          selector: "#btn-open-mistakes-review",
+          title: "🎯 Работа над ошибками",
+          text: "Все промахи из дуэлей и тренировки автоматически попадают сюда. Проходи их повторно и оставляй личные заметки!"
+        },
+        {
+          selector: "#btn-open-vocab",
+          title: "📖 Личный словарь",
+          text: "После любого вопроса нажимай на незнакомые испанские слова — они сохранятся в словарь с контекстом и голосовой озвучкой."
+        },
+        {
+          selector: "#btn-open-leaderboard",
+          title: "🏆 Таблица лидеров",
+          text: "Топ-20 игроков по рейтингу ELO. Нажми на любого игрока в списке, чтобы открыть его карточку профиля."
+        },
+        {
+          selector: "#btn-open-achievements",
+          title: "🏅 Ачивки и 🔐 Аккаунт",
+          text: "Выполняй 12 достижений за победы, серии и словарь. А во вкладке «Аккаунт» можно войти через почту или Telegram, чтобы прогресс не пропал."
+        },
+        {
+          selector: "#btn-open-materials",
+          title: "📚 Материалы",
+          text: "Шпаргалка из 100 самых частых испанских слов и тексты с озвучкой (включая медленный темп 0.75x) и тестами на понимание."
+        },
+        {
+          selector: "#btn-open-shop",
+          title: "🛒 Магазин",
+          text: "Трать монеты за дуэли, дейлики и ачивки на титулы, анимированные рамки аватара, эффекты при верном ответе и заморозку серии."
+        },
+        {
+          selector: ".header-actions",
+          title: "🎨 Темы, фон, снег и звук",
+          text: "Переключай 5 цветовых тем, загружай свой фон, включай/выключай снег и звуковые эффекты."
+        }
+      ];
+
+      let currentStepIdx = 0;
+      let tourActive = false;
+      let repositionTimers = [];
+
+      function markOnboardingDone() {
+        try {
+          localStorage.setItem(ONB_DONE_KEY, "1");
+        } catch (e) {}
+      }
+
+      function closeAllOnboarding() {
+        welcomeModal.classList.remove("open");
+        stopTour();
+        stopTrialRound();
+        trialModal.classList.remove("open");
+      }
+
+      function clearRepositionTimers() {
+        repositionTimers.forEach(t => clearTimeout(t));
+        repositionTimers = [];
+      }
+
+      function getVisibleStepTarget(step) {
+        if (!step) return null;
+        const node = document.querySelector(step.selector);
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return null;
+        return node;
+      }
+
+      function positionSpotlightAndTooltip() {
+        if (!tourActive) return;
+        const step = TOUR_STEPS[currentStepIdx];
+        const target = getVisibleStepTarget(step);
+        if (!target) return;
+
+        const rect = target.getBoundingClientRect();
+        const pad = 6;
+        const top = Math.max(4, rect.top - pad);
+        const left = Math.max(4, rect.left - pad);
+        const width = Math.min(window.innerWidth - left - 4, rect.width + pad * 2);
+        const height = rect.height + pad * 2;
+
+        spotlightEl.style.top = `${top}px`;
+        spotlightEl.style.left = `${left}px`;
+        spotlightEl.style.width = `${width}px`;
+        spotlightEl.style.height = `${height}px`;
+
+        const tooltipH = tooltipEl.offsetHeight || 190;
+        const spaceBelow = window.innerHeight - (top + height) - 12;
+        const spaceAbove = top - 12;
+
+        let tooltipTop;
+        if (spaceBelow >= tooltipH || spaceBelow >= spaceAbove) {
+          tooltipTop = Math.min(window.innerHeight - tooltipH - 12, top + height + 12);
+        } else {
+          tooltipTop = Math.max(12, top - tooltipH - 12);
+        }
+        tooltipEl.style.top = `${Math.max(10, tooltipTop)}px`;
+      }
+
+      function renderTourStep(direction = 1) {
+        // Пропускаем скрытые элементы (например, таймер если включена тренировка)
+        while (
+          currentStepIdx >= 0 &&
+          currentStepIdx < TOUR_STEPS.length &&
+          !getVisibleStepTarget(TOUR_STEPS[currentStepIdx])
+        ) {
+          currentStepIdx += direction;
+        }
+
+        if (currentStepIdx < 0) currentStepIdx = 0;
+        if (currentStepIdx >= TOUR_STEPS.length) {
+          finishTourAndOfferTrial();
+          return;
+        }
+
+        const step = TOUR_STEPS[currentStepIdx];
+        const target = getVisibleStepTarget(step);
+        if (!target) return;
+
+        stepPillEl.textContent = `Шаг ${currentStepIdx + 1} / ${TOUR_STEPS.length}`;
+        tooltipTitleEl.textContent = step.title;
+        tooltipTextEl.textContent = step.text;
+        btnPrev.disabled = currentStepIdx === 0;
+        btnNext.textContent = currentStepIdx === TOUR_STEPS.length - 1
+          ? "К пробному раунду ⚡"
+          : "Далее →";
+
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        positionSpotlightAndTooltip();
+
+        clearRepositionTimers();
+        [100, 240, 420].forEach(ms => {
+          repositionTimers.push(setTimeout(positionSpotlightAndTooltip, ms));
+        });
+      }
+
+      function startTour() {
+        welcomeModal.classList.remove("open");
+        trialModal.classList.remove("open");
+        if (!screens.lobby.classList.contains("active")) {
+          switchScreen("lobby");
+        }
+        currentStepIdx = 0;
+        tourActive = true;
+        tourLayer.classList.add("open");
+        renderTourStep(1);
+      }
+
+      function stopTour() {
+        tourActive = false;
+        clearRepositionTimers();
+        tourLayer.classList.remove("open");
+      }
+
+      function finishTourAndOfferTrial() {
+        stopTour();
+        markOnboardingDone();
+        if (typeof window.trackOnboardingAchievement === "function") {
+          window.trackOnboardingAchievement();
+        }
+        openTrialRound();
+      }
+
+      window.addEventListener("scroll", positionSpotlightAndTooltip, { passive: true });
+      window.addEventListener("resize", positionSpotlightAndTooltip, { passive: true });
+
+      btnPrev.addEventListener("click", () => {
+        if (currentStepIdx <= 0) return;
+        currentStepIdx -= 1;
+        renderTourStep(-1);
+      });
+
+      btnNext.addEventListener("click", () => {
+        currentStepIdx += 1;
+        renderTourStep(1);
+      });
+
+      btnTourSkip.addEventListener("click", () => {
+        stopTour();
+        markOnboardingDone();
+      });
+
+      /* ---------------- ПРОБНЫЙ РАУНД ---------------- */
+      const TRIAL_OPTIONS = [
+        { text: "Спасибо", isCorrect: true },
+        { text: "Пожалуйста", isCorrect: false },
+        { text: "Извините", isCorrect: false },
+        { text: "До свидания", isCorrect: false }
+      ];
+
+      let trialOptionsShuffled = [];
+      let trialDraft = null;
+      let trialResolved = false;
+      let trialBotChoice = null;
+      let trialTimerInterval = null;
+      let trialBotTimeout = null;
+      let trialDeadlineAt = 0;
+
+      function stopTrialRound() {
+        if (trialTimerInterval) {
+          clearInterval(trialTimerInterval);
+          trialTimerInterval = null;
+        }
+        if (trialBotTimeout) {
+          clearTimeout(trialBotTimeout);
+          trialBotTimeout = null;
+        }
+      }
+
+      function showTrialDamagePopup(targetBox, amount) {
+        trialHud.classList.remove("shake-hit");
+        void trialHud.offsetWidth;
+        trialHud.classList.add("shake-hit");
+
+        const popup = document.createElement("div");
+        popup.className = "damage-popup";
+        popup.textContent = `-${amount} HP`;
+        targetBox.appendChild(popup);
+        setTimeout(() => {
+          if (popup.parentNode) popup.parentNode.removeChild(popup);
+        }, 1350);
+      }
+
+      function resolveTrialRound(fromTimeout = false) {
+        if (trialResolved) return;
+        trialResolved = true;
+        stopTrialRound();
+        btnTrialSubmit.style.display = "none";
+
+        const playerCorrect = !fromTimeout && trialDraft !== null && Boolean(trialOptionsShuffled[trialDraft]?.isCorrect);
+
+        trialOptionsEl.querySelectorAll(".option-btn").forEach((btn, idx) => {
+          btn.disabled = false;
+          btn.classList.add("resolved");
+          btn.setAttribute("aria-disabled", "true");
+          btn.classList.remove("selected-pending");
+
+          if (trialOptionsShuffled[idx].isCorrect) {
+            btn.classList.add("correct");
+          } else if (idx === trialDraft || idx === trialBotChoice) {
+            btn.classList.add("wrong");
+          }
+        });
+
+        // В демо-раунде бот-тренер отвечает с ошибкой, чтобы показать механику нанесения урона
+        if (playerCorrect) {
+          soundFX.correct();
+          trialBotHpEl.textContent = "4900";
+          trialBotBar.style.width = "98%";
+          showTrialDamagePopup(trialBotBox, 100);
+
+          trialOutcomeTitle.className = "outcome-title win";
+          trialOutcomeTitle.textContent = "🎯 Отлично! Ты нанёс урон!";
+          trialOutcomePill.textContent = "Бот -100 HP";
+          trialExplainEl.textContent =
+            "«¡Gracias!» значит «Спасибо». Бот ошибся и потерял 100 HP. В реальной дуэли в следующем раунде на кону было бы уже 200 HP, затем 400 → 800 → 1200+ HP!";
+        } else {
+          soundFX.wrong();
+          trialPlayerHpEl.textContent = "4900";
+          trialPlayerBar.style.width = "98%";
+          showTrialDamagePopup(trialPlayerBox, 100);
+
+          trialOutcomeTitle.className = "outcome-title lose";
+          trialOutcomeTitle.textContent = fromTimeout ? "⏱️ Время вышло!" : "💥 Промах!";
+          trialOutcomePill.textContent = "Ты -100 HP";
+          trialExplainEl.textContent =
+            "Правильный ответ — «Спасибо» («¡Gracias!»). Если бы это был настоящий матч, в следующем раунде ставка выросла бы до 200 HP!";
+        }
+
+        trialResultBox.classList.add("visible");
+      }
+
+      function openTrialRound() {
+        welcomeModal.classList.remove("open");
+        stopTour();
+        stopTrialRound();
+
+        trialDraft = null;
+        trialResolved = false;
+        trialBotChoice = null;
+        trialOptionsShuffled = shuffleArray(TRIAL_OPTIONS);
+
+        trialPlayerHpEl.textContent = "5000";
+        trialBotHpEl.textContent = "5000";
+        trialPlayerBar.style.width = "100%";
+        trialBotBar.style.width = "100%";
+        trialBotStatus.className = "bot-live-indicator";
+        trialBotStatus.textContent = "Бот-тренер думает...";
+        trialPreemptNote.classList.remove("visible");
+        trialResultBox.classList.remove("visible");
+
+        trialTimerText.classList.remove("urgent");
+        trialTimerText.textContent = "⏱️ 20.0s";
+        trialTimerBar.style.width = "100%";
+
+        btnTrialSubmit.style.display = "block";
+        btnTrialSubmit.disabled = true;
+
+        trialOptionsEl.innerHTML = "";
+        const keys = ["A", "B", "C", "D"];
+        trialOptionsShuffled.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <div class="option-left">
+              <span class="option-key">${keys[idx]}</span>
+              <span>${opt.text}</span>
+            </div>
+            <div class="choice-badges"></div>
+          `;
+          btn.addEventListener("click", () => {
+            if (trialResolved) return;
+            trialDraft = idx;
+            trialOptionsEl.querySelectorAll(".option-btn").forEach((b, bIdx) => {
+              b.classList.toggle("selected-pending", bIdx === idx);
+            });
+            btnTrialSubmit.disabled = false;
+          });
+          trialOptionsEl.appendChild(btn);
+        });
+
+        trialModal.classList.add("open");
+
+        const totalMs = 20000;
+        trialDeadlineAt = Date.now() + totalMs;
+
+        trialTimerInterval = setInterval(() => {
+          if (trialResolved) return;
+          const remMs = Math.max(0, trialDeadlineAt - Date.now());
+          const sec = remMs / 1000;
+          trialTimerText.textContent = `⏱️ ${sec.toFixed(1)}s`;
+          trialTimerBar.style.width = `${(remMs / totalMs) * 100}%`;
+          if (sec <= 5.0 && remMs > 0) trialTimerText.classList.add("urgent");
+          if (remMs <= 0) {
+            resolveTrialRound(true);
+          }
+        }, 100);
+
+        // Через 3.2 сек бот отвечает первым — наглядно показываем сокращение таймера до 10 сек!
+        trialBotTimeout = setTimeout(() => {
+          if (trialResolved || !trialModal.classList.contains("open")) return;
+          const wrongIndices = trialOptionsShuffled
+            .map((o, i) => (!o.isCorrect ? i : -1))
+            .filter(i => i !== -1);
+          trialBotChoice = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+
+          trialBotStatus.className = "bot-live-indicator locked";
+          trialBotStatus.textContent = "Бот-тренер ответил ✓";
+
+          const remMs = trialDeadlineAt - Date.now();
+          if (remMs > 10000) {
+            trialDeadlineAt = Date.now() + 10000;
+            trialTimerText.textContent = "⏱️ 10.0s";
+            trialTimerBar.style.width = "50%";
+          }
+          trialPreemptNote.classList.add("visible");
+
+          el.preemptOverlay.classList.remove("active");
+          void el.preemptOverlay.offsetWidth;
+          el.preemptOverlay.classList.add("active");
+          soundFX.preempt();
+          setTimeout(() => el.preemptOverlay.classList.remove("active"), 1000);
+        }, 3200);
+      }
+
+      btnTrialSubmit.addEventListener("click", () => {
+        if (trialResolved || trialDraft === null) return;
+        resolveTrialRound(false);
+      });
+
+      btnTrialRetry.addEventListener("click", openTrialRound);
+      btnTrialFinish.addEventListener("click", () => {
+        markOnboardingDone();
+        closeAllOnboarding();
+      });
+      btnTrialClose.addEventListener("click", () => {
+        markOnboardingDone();
+        closeAllOnboarding();
+      });
+      trialModal.addEventListener("click", e => {
+        if (e.target === trialModal) {
+          markOnboardingDone();
+          closeAllOnboarding();
+        }
+      });
+
+      btnStartTour.addEventListener("click", startTour);
+      btnOpenTrial.addEventListener("click", () => {
+        markOnboardingDone();
+        openTrialRound();
+      });
+      btnSkipAll.addEventListener("click", () => {
+        markOnboardingDone();
+        closeAllOnboarding();
+      });
+      btnWelcomeClose.addEventListener("click", () => {
+        markOnboardingDone();
+        closeAllOnboarding();
+      });
+      welcomeModal.addEventListener("click", e => {
+        if (e.target === welcomeModal) {
+          markOnboardingDone();
+          closeAllOnboarding();
+        }
+      });
+
+      if (btnReplay) {
+        btnReplay.addEventListener("click", () => {
+          welcomeModal.classList.add("open");
+        });
+      }
+
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        if (tourActive) {
+          stopTour();
+          markOnboardingDone();
+        } else if (trialModal.classList.contains("open")) {
+          markOnboardingDone();
+          closeAllOnboarding();
+        } else if (welcomeModal.classList.contains("open")) {
+          markOnboardingDone();
+          closeAllOnboarding();
+        }
+      });
+
+      window.maybeStartOnboardingForNewPlayer = function () {
+        try {
+          if (localStorage.getItem(ONB_DONE_KEY) === "1") return;
+          const hasOldProgress =
+            loadMatchHistory().length > 0 ||
+            loadVocabList().length > 0 ||
+            (typeof loadTrainingStats === "function" && loadTrainingStats().bestStreak > 0);
+          if (hasOldProgress) {
+            markOnboardingDone();
+            return;
+          }
+        } catch (e) {}
+        setTimeout(() => {
+          if (screens.lobby.classList.contains("active")) {
+            welcomeModal.classList.add("open");
+          }
+        }, 350);
+      };
+    })();
+    /* ==========================================================================
+       9.12. DAILY LOGIN REWARD (10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 70...)
+       ========================================================================== */
+    (function initDailyLoginReward() {
+      const LOGIN_POPUP_SEEN_PREFIX = "linguaduel_login_popup_seen_";
+      const REWARDS_BY_DAY = [10, 20, 30, 40, 50, 60, 70];
+
+      const modal = document.getElementById("login-reward-modal");
+      const btnOpen = document.getElementById("btn-open-login-reward");
+      const btnClose = document.getElementById("btn-close-login-reward-modal");
+      const lobbyPill = document.getElementById("login-reward-lobby-pill");
+      const streakLabel = document.getElementById("login-reward-streak-label");
+      const todayPill = document.getElementById("login-reward-today-pill");
+      const daysGrid = document.getElementById("login-reward-days-grid");
+      const guestNote = document.getElementById("login-reward-guest-note");
+      const btnAuth = document.getElementById("btn-login-reward-auth");
+      const btnClaim = document.getElementById("btn-claim-login-reward");
+
+      if (!modal || !btnOpen) return;
+
+      const loginState = {
+        streak: 0,
+        claimedToday: false,
+        nextReward: 10,
+        todayMsk: getDailyDayKey(0),
+        claiming: false
+      };
+
+      function renderLoginRewardUI() {
+        const isLoggedIn = Boolean(state.authUser);
+
+        if (btnOpen) {
+          btnOpen.classList.toggle("ready", isLoggedIn && !loginState.claimedToday);
+        }
+
+        if (lobbyPill) {
+          if (!isLoggedIn) {
+            lobbyPill.textContent = "Войди";
+          } else if (loginState.claimedToday) {
+            lobbyPill.textContent = `✓ День ${loginState.streak}`;
+          } else {
+            lobbyPill.textContent = `Забрать +${loginState.nextReward} 🪙`;
+          }
+        }
+
+        streakLabel.textContent = `🔥 Входов подряд: ${loginState.streak} дн.`;
+        todayPill.textContent = loginState.claimedToday
+          ? `✓ Получено: +${loginState.nextReward} 🪙`
+          : `Сегодня: +${loginState.nextReward} 🪙`;
+
+        daysGrid.innerHTML = "";
+        const activeDayIndex = loginState.claimedToday
+          ? Math.min(7, Math.max(1, loginState.streak))
+          : Math.min(7, loginState.streak + 1);
+
+        REWARDS_BY_DAY.forEach((coinsVal, idx) => {
+          const dayNum = idx + 1;
+          const card = document.createElement("div");
+          let statusClass = "";
+          let statusText = "Ожидает";
+
+          if (loginState.claimedToday) {
+            if (dayNum <= activeDayIndex) {
+              statusClass = "claimed";
+              statusText = "✓ Взято";
+            }
+          } else {
+            if (dayNum < activeDayIndex) {
+              statusClass = "claimed";
+              statusText = "✓ Взято";
+            } else if (dayNum === activeDayIndex) {
+              statusClass = "current";
+              statusText = "Сегодня!";
+            }
+          }
+
+          card.className = `login-day-card${dayNum === 7 ? " day-7" : ""}${statusClass ? " " + statusClass : ""}`;
+          card.innerHTML = `
+            <span class="login-day-label">${dayNum === 7 ? "День 7+" : "День " + dayNum}</span>
+            <span class="login-day-coin">+${coinsVal} 🪙</span>
+            <span class="login-day-status">${statusText}</span>
+          `;
+          daysGrid.appendChild(card);
+        });
+
+        if (!isLoggedIn) {
+          guestNote.style.display = "flex";
+          btnClaim.style.display = "none";
+        } else {
+          guestNote.style.display = "none";
+          btnClaim.style.display = "block";
+          if (loginState.claimedToday) {
+            btnClaim.disabled = true;
+            btnClaim.textContent = "✓ Награда за сегодня получена";
+          } else {
+            btnClaim.disabled = loginState.claiming;
+            btnClaim.textContent = loginState.claiming
+              ? "⏳ Начисляем..."
+              : `🎁 Забрать +${loginState.nextReward} 🪙`;
+          }
+        }
+      }
+
+      async function fetchDailyLoginStatus(allowAutoPopup = false) {
+        if (!state.authUser) {
+          loginState.streak = 0;
+          loginState.claimedToday = false;
+          loginState.nextReward = 10;
+          renderLoginRewardUI();
+          return;
+        }
+
+        const client = ensureSupabaseClient();
+        if (!client) return;
+
+        try {
+          const { data, error } = await client.rpc("get_daily_login_status");
+          if (error || !data) return;
+
+          loginState.streak = Number(data.streak) || 0;
+          loginState.claimedToday = Boolean(data.claimed_today);
+          loginState.nextReward = Number(data.next_reward) || 10;
+          loginState.todayMsk = data.today_msk || getDailyDayKey(0);
+          renderLoginRewardUI();
+
+          if (allowAutoPopup && !loginState.claimedToday) {
+            const seenKey = LOGIN_POPUP_SEEN_PREFIX + loginState.todayMsk;
+            let alreadyShownToday = false;
+            try {
+              alreadyShownToday = localStorage.getItem(seenKey) === "1";
+            } catch (e) {}
+
+            const welcomeOpen = document.getElementById("onb-welcome-modal")?.classList.contains("open");
+            const tourOpen = document.getElementById("onb-tour-layer")?.classList.contains("open");
+            const trialOpen = document.getElementById("onb-trial-modal")?.classList.contains("open");
+
+            if (!alreadyShownToday && screens.lobby.classList.contains("active") && !welcomeOpen && !tourOpen && !trialOpen) {
+              try {
+                localStorage.setItem(seenKey, "1");
+              } catch (e) {}
+              modal.classList.add("open");
+            }
+          }
+        } catch (e) {}
+      }
+
+      async function claimReward() {
+        if (!state.authUser || loginState.claimedToday || loginState.claiming) return;
+        const client = ensureSupabaseClient();
+        if (!client) return;
+
+        loginState.claiming = true;
+        renderLoginRewardUI();
+
+        try {
+          const { data, error } = await client.rpc("claim_daily_login_reward");
+          if (error) {
+            alert(error.message || "Не удалось получить награду за вход.");
+            loginState.claiming = false;
+            renderLoginRewardUI();
+            return;
+          }
+
+          if (data) {
+            loginState.claimedToday = true;
+            loginState.streak = Number(data.streak) || (loginState.streak + 1);
+            loginState.nextReward = Number(data.awarded) || loginState.nextReward;
+
+            if (typeof data.coins === "number") {
+              state.economy.coins = data.coins;
+              updateEconomyUI();
+            } else {
+              await loadMyEconomy();
+            }
+
+            if (data.awarded > 0) {
+              soundFX.victory();
+              if (typeof playEquippedAnswerEffect === "function") {
+                playEquippedAnswerEffect(btnClaim);
+              }
+              showCoinToast(data.awarded, `Награда за вход (День ${loginState.streak})!`);
+            }
+          }
+        } catch (e) {
+          alert("Ошибка сети при получении награды.");
+        } finally {
+          loginState.claiming = false;
+          renderLoginRewardUI();
+        }
+      }
+
+      btnOpen.addEventListener("click", () => {
+        renderLoginRewardUI();
+        modal.classList.add("open");
+        fetchDailyLoginStatus(false);
+      });
+
+      btnClose.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      if (btnAuth) {
+        btnAuth.addEventListener("click", () => {
+          modal.classList.remove("open");
+          document.getElementById("btn-open-auth")?.click();
+        });
+      }
+
+      btnClaim.addEventListener("click", claimReward);
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          modal.classList.remove("open");
+        }
+      });
+
+      window.refreshDailyLoginReward = fetchDailyLoginStatus;
+      renderLoginRewardUI();
+    })();
    /* ==========================================================================
        10. BOOTSTRAP: CHECK URL FOR ?room=... | ?level=... | ?player=...
        ========================================================================== */
@@ -13872,6 +15848,8 @@ loadDailyLeaderboard(dayKey, saveErr);
         openPlayerProfileModal({ id: playerParam.trim() });
       } else if (params.get("daily") === "1" && typeof window.openDailyScreen === "function") {
         window.openDailyScreen();
+      } else if (typeof window.maybeStartOnboardingForNewPlayer === "function") {
+        window.maybeStartOnboardingForNewPlayer();
       }
     })();
   </script>
