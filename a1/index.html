@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Испанский уровень A1 (Новичок) — Тренажёр и PvP-викторина | LinguaDuel</title>
-  <meta name="description" content="Практикуй испанский язык уровня A1 (Новичок) в онлайн-дуэли: спряжение глаголов, Ser и Estar, погода, время на часах, кафе, покупки и диалоги в городе." />
+  <title>Испанский и французский уровень A1 (Новичок) — Тренажёр и PvP-викторина | LinguaDuel</title>
+  <meta name="description" content="Практикуй испанский и французский языки уровня A1 (Новичок) в онлайн-дуэли: спряжение глаголов, погода, время на часах, кафе, покупки и диалоги в городе." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://linguaduel.ru/a1/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LinguaDuel" />
-  <meta property="og:title" content="Испанский уровень A1 (Новичок) — Дуэль онлайн | LinguaDuel" />
-  <meta property="og:description" content="Закрепляй грамматику и лексику A1 в бою: глаголы, время, погода, кафе, транспорт и конструктор предложений." />
+  <meta property="og:title" content="Испанский и французский уровень A1 (Новичок) — Дуэль онлайн | LinguaDuel" />
+  <meta property="og:description" content="Закрепляй грамматику и лексику A1 на испанском и французском в бою: глаголы, время, погода, кафе, транспорт и конструктор предложений." />
   <meta property="og:url" content="https://linguaduel.ru/a1/" />
   <meta property="og:image" content="https://linguaduel.ru/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="LinguaDuel" />
-<link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="LinguaDuel" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -30,11 +30,11 @@
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "Испанский язык: уровень A1 (Новичок) — LinguaDuel",
-      "description": "Онлайн-викторина и PvP-дуэль по испанскому языку уровня A1: спряжение глаголов, предлоги, путешествия и бытовые диалоги.",
+      "name": "Испанский и французский языки: уровень A1 (Новичок) — LinguaDuel",
+      "description": "Онлайн-викторина и PvP-дуэль по испанскому и французскому языкам уровня A1: спряжение глаголов, предлоги, путешествия и бытовые диалоги.",
       "provider": { "@type": "Organization", "name": "LinguaDuel", "url": "https://linguaduel.ru/" },
       "educationalLevel": "A1 (Elementary)",
-      "inLanguage": ["ru", "es"],
+      "inLanguage": ["ru", "es", "fr"],
       "isAccessibleForFree": true
     }
   </script>
@@ -63,7 +63,7 @@
   </script>
 
   <style>
-   :root,
+    :root,
     [data-theme="espana"] {
       --bg-outer: #2a1c15;
       --bg-primary: #f6ecdb;
@@ -190,12 +190,20 @@
       font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
       background: var(--accent-soft); border: 1.5px solid var(--accent-color); color: var(--accent-text);
     }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 460px) {
+      .cta-grid { grid-template-columns: 1fr; }
+    }
     .cta-btn {
       display: block; text-align: center; text-decoration: none;
-      padding: 14px 18px; border-radius: 14px;
+      padding: 13px 14px; border-radius: 14px;
       background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
       border: 2px solid var(--accent-shadow); box-shadow: 0 5px 0 var(--accent-shadow);
-      color: #fffaf2; font-size: 16px; font-weight: 900;
+      color: var(--accent-on); font-size: 15px; font-weight: 900;
     }
     .cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-shadow); }
     .nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -220,38 +228,45 @@
       <div class="pill-row">
         <span class="pill">🧭 Новичок</span>
         <span class="pill">Уровень A1</span>
+        <span class="pill">🇪🇸 ES &amp; 🇫🇷 FR</span>
         <span class="pill">+10 / -10 ELO</span>
       </div>
-      <h1>Испанский язык: уровень A1 в онлайн-дуэли</h1>
+      <h1>Испанский и французский: уровень A1 в онлайн-дуэли</h1>
       <p>
-        Уровень A1 закрепляет уверенное общение в типовых жизненных ситуациях: заказ в кафе, ориентирование
-        в городе, покупки, распорядок дня, погода и ближайшие планы. Вопросы чередуют грамматику, аудирование
-        и сборку предложений.
+        Уровень A1 закрепляет уверенное общение в типовых жизненных ситуациях на испанском и французском:
+        заказ в кафе, ориентирование в городе, покупки, распорядок дня, погода и ближайшие планы. Вопросы чередуют
+        грамматику, аудирование и сборку предложений.
       </p>
-      <a href="/?level=a1" class="cta-btn">⚔️ Начать дуэль на уровне A1</a>
+      <div class="cta-grid">
+        <a href="/?level=a1&amp;lang=es" class="cta-btn">🇪🇸 Начать Испанский A1</a>
+        <a href="/?level=a1&amp;lang=fr" class="cta-btn">🇫🇷 Начать Французский A1</a>
+      </div>
     </section>
 
     <section class="card">
       <h2>Что входит в программу A1</h2>
       <ul>
-        <li><strong>Глаголы в настоящем времени:</strong> правильные (-ar/-er/-ir), отклоняющиеся (<em>poder, querer, dormir, empezar</em>) и возвратные (<em>levantarse, ducharse</em>).</li>
-        <li><strong>Конструкции и предлоги:</strong> <em>ir a + инфинитив</em>, <em>tener que</em>, <em>hay vs estar</em>, слияния <em>al / del</em>, <em>muy vs mucho</em>.</li>
-        <li><strong>Бытовые ситуации:</strong> отель, вокзал, магазин одежды, аптека, вывески и знаки в городе.</li>
-        <li><strong>Время и календарь:</strong> месяцы, числительные до 1000, определение времени на циферблате (<em>y cuarto, y media, menos cuarto</em>).</li>
-        <li><strong>Сравнения и предпочтения:</strong> <em>gustar / encantar</em>, <em>mejor / peor</em>, <em>tan ... como</em>.</li>
+        <li><strong>Глаголы в настоящем времени:</strong> <em>poder, querer, dormir, levantarse</em> (ES) и <em>aller, faire, prendre, vouloir, pouvoir</em> (FR).</li>
+        <li><strong>Конструкции и артикли:</strong> <em>ir a + инфинитив, hay vs estar, al / del</em> (ES) и <em>il y a, du / de la / de l', au, chez, aller + инфинитив</em> (FR).</li>
+        <li><strong>Бытовые ситуации:</strong> отель, вокзал, булочная, магазин одежды, аптека, вывески и знаки в городе.</li>
+        <li><strong>Время и календарь:</strong> месяцы, числительные до 1000, определение времени на циферблате (<em>y cuarto / et quart, y media / et demie</em>).</li>
+        <li><strong>Ощущения и предпочтения:</strong> <em>gustar / encantar</em> (ES), <em>j'ai faim / j'ai soif / j'ai mal à la tête</em> (FR).</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Примеры заданий уровня A1</h2>
       <div class="example-box">
-        📐 Грамматика: «Ahora mismo estoy _____ español» → estudiando (герундий).
+        🇪🇸 Грамматика: «Ahora mismo estoy _____ español» → estudiando (герундий).
       </div>
       <div class="example-box">
-        🧩 Конструктор: «По понедельникам у меня урок гитары» → Los lunes tengo clase de guitarra.
+        🇫🇷 Грамматика: «Je bois _____ eau froide» → de l' (частичный артикль перед гласной).
       </div>
       <div class="example-box">
-        🔊 Аудирование: «La farmacia está enfrente del banco» → Аптека напротив банка.
+        🧩 Конструктор: «По понедельникам у меня урок гитары» (ES) → Los lunes tengo clase de guitarra. | «Завтра мы идём в кино» (FR) → Demain nous allons aller au cinéma.
+      </div>
+      <div class="example-box">
+        🔊 Аудирование: «La farmacia está enfrente del banco» / «Allez tout droit, puis tournez à droite» → ориентирование в городе.
       </div>
     </section>
 

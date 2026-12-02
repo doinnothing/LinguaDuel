@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Испанский с нуля (A0) — Онлайн-дуэль и тренажёр | LinguaDuel</title>
-  <meta name="description" content="Изучай испанский язык с нуля (уровень A0) в игровой PvP-дуэли: приветствия, цифры от 0 до 20, цвета, семья, еда, базовые глаголы и аудирование." />
+  <title>Испанский и французский с нуля (A0) — Онлайн-дуэль и тренажёр | LinguaDuel</title>
+  <meta name="description" content="Изучай испанский и французский языки с нуля (уровень A0) в игровой PvP-дуэли: приветствия, цифры от 0 до 20, цвета, семья, еда, базовые глаголы и аудирование." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://linguaduel.ru/a0/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LinguaDuel" />
-  <meta property="og:title" content="Испанский с нуля (A0) — Викторина и дуэль | LinguaDuel" />
-  <meta property="og:description" content="Первые слова и фразы на испанском: приветствия, счёт, цвета, еда и семья. Начни дуэль против бота или друга бесплатно!" />
+  <meta property="og:title" content="Испанский и французский с нуля (A0) — Викторина и дуэль | LinguaDuel" />
+  <meta property="og:description" content="Первые слова и фразы на испанском и французском: приветствия, счёт, цвета, еда и семья. Начни дуэль против бота или друга бесплатно!" />
   <meta property="og:url" content="https://linguaduel.ru/a0/" />
   <meta property="og:image" content="https://linguaduel.ru/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="LinguaDuel" />
-<link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="LinguaDuel" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -30,11 +30,11 @@
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "Испанский с нуля (A0) — LinguaDuel",
-      "description": "Интерактивный тренажёр и PvP-дуэль для уровня A0: базовая лексика, счёт, цвета, артикли и простые фразы.",
+      "name": "Испанский и французский с нуля (A0) — LinguaDuel",
+      "description": "Интерактивный тренажёр и PvP-дуэль для уровня A0 по испанскому и французскому языкам: базовая лексика, счёт, цвета, артикли и простые фразы.",
       "provider": { "@type": "Organization", "name": "LinguaDuel", "url": "https://linguaduel.ru/" },
       "educationalLevel": "A0 (Beginner)",
-      "inLanguage": ["ru", "es"],
+      "inLanguage": ["ru", "es", "fr"],
       "isAccessibleForFree": true
     }
   </script>
@@ -63,7 +63,7 @@
   </script>
 
   <style>
- :root,
+    :root,
     [data-theme="espana"] {
       --bg-outer: #2a1c15;
       --bg-primary: #f6ecdb;
@@ -190,12 +190,20 @@
       font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
       background: var(--accent-soft); border: 1.5px solid var(--accent-color); color: var(--accent-text);
     }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 460px) {
+      .cta-grid { grid-template-columns: 1fr; }
+    }
     .cta-btn {
       display: block; text-align: center; text-decoration: none;
-      padding: 14px 18px; border-radius: 14px;
+      padding: 13px 14px; border-radius: 14px;
       background: linear-gradient(180deg, var(--accent-color), var(--accent-deep));
       border: 2px solid var(--accent-shadow); box-shadow: 0 5px 0 var(--accent-shadow);
-      color: var(--accent-on); font-size: 16px; font-weight: 900;
+      color: var(--accent-on); font-size: 15px; font-weight: 900;
     }
     .cta-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-shadow); }
     .nav-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -220,38 +228,44 @@
       <div class="pill-row">
         <span class="pill">🌱 Старт с нуля</span>
         <span class="pill">Уровень A0</span>
-        <span class="pill">Бесплатно</span>
+        <span class="pill">🇪🇸 ES &amp; 🇫🇷 FR</span>
       </div>
-      <h1>Испанский с нуля (уровень A0) в формате дуэли</h1>
+      <h1>Испанский и французский с нуля (A0) в формате дуэли</h1>
       <p>
-        Уровень A0 создан для тех, кто только знакомится с испанским языком. Никакой скучной зубрёжки —
-        ты учишь базовые слова и выражения в коротких PvP-раундах против бота или друга, слышишь живое
-        произношение и сразу применяешь знания в конструкторе фраз.
+        Уровень A0 создан для тех, кто только начинает учить испанский или французский язык. Никакой скучной зубрёжки —
+        ты осваиваешь базовые слова и выражения в коротких PvP-раундах против бота или друга, слышишь живое
+        произношение и сразу собираешь фразы в конструкторе.
       </p>
-      <a href="/?level=a0" class="cta-btn">⚔️ Начать дуэль на уровне A0</a>
+      <div class="cta-grid">
+        <a href="/?level=a0&amp;lang=es" class="cta-btn">🇪🇸 Начать Испанский A0</a>
+        <a href="/?level=a0&amp;lang=fr" class="cta-btn">🇫🇷 Начать Французский A0</a>
+      </div>
     </section>
 
     <section class="card">
       <h2>Что входит в программу A0</h2>
       <ul>
-        <li><strong>Приветствия и вежливость:</strong> Hola, Buenos días, Gracias, Por favor, Perdón.</li>
-        <li><strong>Цифры и счёт:</strong> числа от 0 (cero) до 20 (veinte) на слух и в задачах.</li>
+        <li><strong>Приветствия и вежливость:</strong> <em>Hola / Gracias / Por favor</em> (ES) и <em>Bonjour / Merci / S'il vous plaît</em> (FR).</li>
+        <li><strong>Цифры и счёт:</strong> числа от 0 до 20 на слух и в задачах.</li>
         <li><strong>Повседневная лексика:</strong> цвета, дни недели, семья, еда, напитки, животные, дом и одежда.</li>
-        <li><strong>Базовая грамматика:</strong> артикли <em>el / la / un / una</em>, род существительных, множественное число и глаголы <em>ser, estar, tener</em>.</li>
-        <li><strong>Визуальные карточки и аудирование:</strong> сопоставление картинок с испанскими словами и понимание коротких фраз на слух.</li>
+        <li><strong>Базовая грамматика:</strong> артикли (<em>el / la</em> и <em>le / la / l'</em>), род существительных, отрицание и главные глаголы (<em>ser, estar, tener</em> и <em>être, avoir</em>).</li>
+        <li><strong>Визуальные карточки и аудирование:</strong> сопоставление картинок со словами и понимание коротких фраз на слух.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Примеры заданий уровня A0</h2>
       <div class="example-box">
-        💬 Перевод: «Как по-испански попросить кофе с молоком?» → Un café con leche, por favor.
+        🇪🇸 Перевод: «Как попросить кофе с молоком?» → Un café con leche, por favor.
       </div>
       <div class="example-box">
-        🧩 Конструктор: Собери «Я хочу пить воду» → Yo quiero beber agua.
+        🇫🇷 Перевод: «Как попросить кофе с молоком?» → Un café au lait, s'il vous plaît.
       </div>
       <div class="example-box">
-        🔊 Аудирование: Послушай «Mi hermana tiene diez años» → Моей сестре 10 лет.
+        🧩 Конструктор: «Я хочу пить воду» (ES) → Yo quiero beber agua. | «У меня есть чёрный кот» (FR) → J'ai un chat noir.
+      </div>
+      <div class="example-box">
+        🔊 Аудирование: «Mi hermana tiene diez años» / «Ma sœur a douze ans» → возраст и семья на слух.
       </div>
     </section>
 
