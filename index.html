@@ -4245,7 +4245,11 @@
     .avatar-circle.frame_winter,
     .avatar-circle.frame_fire,
     .avatar-circle.frame_neon,
-    .avatar-circle.frame_reindeer_lights {
+    .avatar-circle.frame_reindeer_lights,
+    .avatar-circle.frame_sombrero,
+    .avatar-circle.frame_beret,
+    .avatar-circle.frame_laurel,
+    .avatar-circle.frame_crown {
       position: relative;
       overflow: visible !important;
     }
@@ -4254,7 +4258,11 @@
     .avatar-circle.frame_winter::after,
     .avatar-circle.frame_fire::after,
     .avatar-circle.frame_neon::after,
-    .avatar-circle.frame_reindeer_lights::after {
+    .avatar-circle.frame_reindeer_lights::after,
+    .avatar-circle.frame_sombrero::after,
+    .avatar-circle.frame_beret::after,
+    .avatar-circle.frame_laurel::after,
+    .avatar-circle.frame_crown::after {
       content: "";
       position: absolute;
       inset: -3px;
@@ -4333,6 +4341,102 @@
       background-position: center;
       background-size: contain;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 62'%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28 46 C22 32 14 22 12 8 M20 28 C12 25 8 20 6 14 M24 22 C28 16 32 12 33 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%238b5a2b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M92 46 C98 32 106 22 108 8 M100 28 C108 25 112 20 114 14 M96 22 C92 16 88 12 87 6' fill='none' stroke='%23d29963' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M18 46 Q60 30 102 46' fill='none' stroke='%23166534' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='43' r='4' fill='%23ef4444' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%23facc15' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='60' cy='36' r='4.2' fill='%2322c55e' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='78' cy='38' r='4' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='96' cy='43' r='4' fill='%23ec4899' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    /* Объёмная рамка 1: Мексиканское сомбреро */
+    .avatar-circle.frame_sombrero {
+      border: 3px solid #f59e0b !important;
+      box-shadow: 0 0 0 2px #b91c1c;
+    }
+    .avatar-circle.frame_sombrero::after {
+      box-shadow: 0 0 14px 3px rgba(245, 158, 11, 0.9);
+      animation-duration: 2s;
+    }
+    .avatar-circle.frame_sombrero::before {
+      content: "";
+      position: absolute;
+      width: 146%;
+      height: 76%;
+      top: -40%;
+      left: -23%;
+      z-index: 3;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 72'%3E%3Cdefs%3E%3ClinearGradient id='sb' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3ClinearGradient id='sc' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='55%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='70' cy='53' rx='63' ry='14' fill='%2378350f' opacity='0.85'/%3E%3Cellipse cx='70' cy='50' rx='61' ry='13' fill='url(%23sb)' stroke='%2378350f' stroke-width='2'/%3E%3Cellipse cx='70' cy='49' rx='51' ry='9' fill='none' stroke='%23dc2626' stroke-width='2.3' stroke-dasharray='5 4'/%3E%3Cpath d='M43 47 C45 14 56 8 70 8 C84 8 95 14 97 47 Z' fill='url(%23sc)' stroke='%2378350f' stroke-width='2'/%3E%3Cpath d='M44 41 Q70 47 96 41 L97 47 Q70 53 43 47 Z' fill='%23dc2626'/%3E%3Cpolyline points='47,44 53,41 59,45 65,42 71,46 77,42 83,45 89,41 94,44' fill='none' stroke='%23fef08a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M57 16 C54 24 53 31 54 37' fill='none' stroke='%23fef9c3' stroke-width='2.6' stroke-linecap='round' opacity='0.7'/%3E%3Ccircle cx='18' cy='55' r='3' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='61' r='3' fill='%2322c55e'/%3E%3Ccircle cx='70' cy='63' r='3.2' fill='%23fef08a'/%3E%3Ccircle cx='98' cy='61' r='3' fill='%2322c55e'/%3E%3Ccircle cx='122' cy='55' r='3' fill='%23ef4444'/%3E%3C/svg%3E");
+    }
+
+    /* Объёмная рамка 2: Парижский берет */
+    .avatar-circle.frame_beret {
+      border: 3px solid #e11d48 !important;
+      box-shadow: 0 0 0 2px #1d4ed8;
+    }
+    .avatar-circle.frame_beret::after {
+      box-shadow: 0 0 14px 3px rgba(244, 63, 94, 0.85);
+      animation-duration: 2.3s;
+    }
+    .avatar-circle.frame_beret::before {
+      content: "";
+      position: absolute;
+      width: 132%;
+      height: 68%;
+      top: -35%;
+      left: -16%;
+      z-index: 3;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 70'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fb7185'/%3E%3Cstop offset='45%25' stop-color='%23be123c'/%3E%3Cstop offset='100%25' stop-color='%23881337'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M67 13 Q70 5 75 5' stroke='%234c0519' stroke-width='3.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 46 C12 24 36 10 70 11 C104 12 119 25 113 43 C96 36 42 36 16 46 Z' fill='url(%23bg)' stroke='%234c0519' stroke-width='2'/%3E%3Cpath d='M22 44 Q66 34 108 42 L105 49 Q65 41 25 50 Z' fill='%231e293b' stroke='%230f172a' stroke-width='1.5'/%3E%3Cpath d='M36 22 Q58 15 84 18' stroke='%23fecdd3' stroke-width='3' stroke-linecap='round' fill='none' opacity='0.65'/%3E%3Crect x='90' y='28' width='5' height='10' rx='1' transform='rotate(12 92 33)' fill='%232563eb'/%3E%3Crect x='95' y='29' width='5' height='10' rx='1' transform='rotate(12 97 34)' fill='%23ffffff'/%3E%3Crect x='100' y='30' width='5' height='10' rx='1' transform='rotate(12 102 35)' fill='%23ef4444'/%3E%3C/svg%3E");
+    }
+
+    /* Объёмная рамка 3: Лавровый венок */
+    .avatar-circle.frame_laurel {
+      border: 3px solid #eab308 !important;
+      box-shadow: 0 0 0 2px #15803d;
+    }
+    .avatar-circle.frame_laurel::after {
+      box-shadow: 0 0 15px 3px rgba(132, 204, 22, 0.9);
+      animation-duration: 2.1s;
+    }
+    .avatar-circle.frame_laurel::before {
+      content: "";
+      position: absolute;
+      width: 146%;
+      height: 134%;
+      top: -17%;
+      left: -23%;
+      z-index: 3;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 130'%3E%3Cdefs%3E%3ClinearGradient id='lg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23bef264'/%3E%3Cstop offset='50%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2315803d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23lg)' stroke='%2314532d' stroke-width='1.5'%3E%3Cellipse cx='26' cy='34' rx='9' ry='4.5' transform='rotate(-35 26 34)'/%3E%3Cellipse cx='19' cy='52' rx='10' ry='4.8' transform='rotate(-15 19 52)'/%3E%3Cellipse cx='18' cy='72' rx='10' ry='4.8' transform='rotate(12 18 72)'/%3E%3Cellipse cx='25' cy='92' rx='10' ry='4.8' transform='rotate(35 25 92)'/%3E%3Cellipse cx='42' cy='108' rx='10' ry='4.8' transform='rotate(20 42 108)'/%3E%3Cellipse cx='114' cy='34' rx='9' ry='4.5' transform='rotate(35 114 34)'/%3E%3Cellipse cx='121' cy='52' rx='10' ry='4.8' transform='rotate(15 121 52)'/%3E%3Cellipse cx='122' cy='72' rx='10' ry='4.8' transform='rotate(-12 122 72)'/%3E%3Cellipse cx='115' cy='92' rx='10' ry='4.8' transform='rotate(-35 115 92)'/%3E%3Cellipse cx='98' cy='108' rx='10' ry='4.8' transform='rotate(-20 98 108)'/%3E%3C/g%3E%3Ccircle cx='70' cy='113' r='8.5' fill='%23facc15' stroke='%2392400e' stroke-width='2'/%3E%3Cpath d='M70 107 L72 111 L76 111 L73 114 L74 118 L70 116 L66 118 L67 114 L64 111 L68 111 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+    }
+
+    /* Объёмная рамка 4: Корона Идальго */
+    .avatar-circle.frame_crown {
+      border: 3px solid #fbbf24 !important;
+      box-shadow: 0 0 0 2px #78350f;
+    }
+    .avatar-circle.frame_crown::after {
+      box-shadow: 0 0 16px 3px rgba(251, 191, 36, 0.95);
+      animation-duration: 1.8s;
+    }
+    .avatar-circle.frame_crown::before {
+      content: "";
+      position: absolute;
+      width: 126%;
+      height: 66%;
+      top: -39%;
+      left: -13%;
+      z-index: 3;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 68'%3E%3Cdefs%3E%3ClinearGradient id='cg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M22 50 L16 20 L38 34 L60 10 L82 34 L104 20 L98 50 Z' fill='%2378350f'/%3E%3Cpath d='M20 52 L14 22 L38 36 L60 12 L82 36 L106 22 L100 52 Q60 60 20 52 Z' fill='url(%23cg)' stroke='%2378350f' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M20 48 Q60 56 100 48 L100 55 Q60 63 20 55 Z' fill='%23b45309' stroke='%2378350f' stroke-width='1.5'/%3E%3Ccircle cx='14' cy='21' r='4.2' fill='%23fef08a' stroke='%2392400e' stroke-width='1.4'/%3E%3Ccircle cx='60' cy='11' r='4.8' fill='%23fef08a' stroke='%2392400e' stroke-width='1.4'/%3E%3Ccircle cx='106' cy='21' r='4.2' fill='%23fef08a' stroke='%2392400e' stroke-width='1.4'/%3E%3Ccircle cx='60' cy='41' r='6' fill='%23ef4444' stroke='%23ffffff' stroke-width='1.3'/%3E%3Ccircle cx='38' cy='43' r='4' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1.1'/%3E%3Ccircle cx='82' cy='43' r='4' fill='%2322c55e' stroke='%23ffffff' stroke-width='1.1'/%3E%3C/svg%3E");
     }
 
     .cosmetic-title-tag {
@@ -16048,7 +16152,11 @@ loadDailyLeaderboard(dayKey, saveErr);
         { id: "frame_gold", label: "Золотая рамка", price: 180, desc: "Анимированное золотое сияние" },
         { id: "frame_neon", label: "Неоновый импульс", price: 220, desc: "Яркое кибер-свечение бирюзы и пурпура" },
         { id: "frame_winter", label: "Новогодняя рамка", price: 240, desc: "Сезонная • Ледяное свечение" },
-        { id: "frame_fire", label: "Огненная рамка", price: 360, desc: "Редкая • Пылающая анимация" }
+       { id: "frame_fire", label: "Огненная рамка", price: 360, desc: "Редкая • Пылающая анимация" },
+        { id: "frame_sombrero", label: "Мексиканское сомбреро", price: 150, desc: "Объёмная • Шляпа мариачи с вышивкой" },
+        { id: "frame_beret", label: "Парижский берет", price: 150, desc: "Объёмная • Французский стиль и триколор" },
+        { id: "frame_laurel", label: "Лавровый венок", price: 280, desc: "Объёмная • Венок победителя вокруг аватара" },
+        { id: "frame_crown", label: "Корона Идальго", price: 320, desc: "Объёмная • Золотая корона с самоцветами" }
       ],
       effects: [
         { id: "effect_sparks", icon: "✨", label: "Золотые искры", price: 90, desc: "Вспышка золотых искр при верном ответе" },
@@ -16056,7 +16164,10 @@ loadDailyLeaderboard(dayKey, saveErr);
         { id: "effect_confetti", icon: "🎉", label: "Испанское конфетти", price: 160, desc: "Праздничный салют из лент конфетти" },
         { id: "effect_snowstorm", icon: "❄️", label: "Зимняя метель", price: 200, desc: "Ледяное кольцо и вихрь снежинок при успехе" },
         { id: "effect_lightning", icon: "⚡", label: "Разряд молнии", price: 240, desc: "Энергетический импульс и разряды тока" },
-        { id: "effect_fireworks", icon: "🎆", label: "Салют Фиесты", price: 350, desc: "Двойной фейерверк из звёзд при успехе" }
+        { id: "effect_fireworks", icon: "🎆", label: "Салют Фиесты", price: 350, desc: "Двойной фейерверк из звёзд при успехе" },
+        { id: "effect_flamenco", icon: "💃", label: "Танец фламенко", price: 150, desc: "Алое кольцо и вихрь из роз и искр" },
+        { id: "effect_taco_fiesta", icon: "🌮", label: "Фиеста и тако", price: 190, desc: "Весёлый залп из тако, перчиков и гитар" },
+        { id: "effect_galaxy", icon: "🪐", label: "Галактический взрыв", price: 290, desc: "Неоновая волна и россыпь планет и комет" }
       ],
       banners: [
         { id: "banner_winter", icon: "❄️", label: "Зимняя сказка", price: 120, desc: "Ледяное небо, снежинки и заснеженные холмы" },
@@ -16068,7 +16179,7 @@ loadDailyLeaderboard(dayKey, saveErr);
       ]
     };
 
-    const FRAME_CLASSES = ["frame_reindeer_lights", "frame_bronze", "frame_gold", "frame_neon", "frame_winter", "frame_fire"];
+    const FRAME_CLASSES = ["frame_reindeer_lights", "frame_bronze", "frame_gold", "frame_neon", "frame_winter", "frame_fire", "frame_sombrero", "frame_beret", "frame_laurel", "frame_crown"];
     const BANNER_CLASSES = ["banner_winter", "banner_spain", "banner_night", "banner_lavender", "banner_aurora", "banner_cosmos"];
 
     function playAnswerEffect(effectId, anchorEl = null) {
@@ -16209,6 +16320,72 @@ loadDailyLeaderboard(dayKey, saveErr);
           p.style.setProperty("--fs", `${14 + Math.random() * 10}px`);
           p.style.setProperty("--col", colors[i % colors.length]);
           p.style.setProperty("--dur", `${760 + Math.floor(Math.random() * 300)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_flamenco") {
+        const ring = document.createElement("div");
+        ring.className = "fx-bolt-ring";
+        ring.style.borderColor = "#fb7185";
+        ring.style.boxShadow = "0 0 24px #e11d48, inset 0 0 16px #fda4af";
+        ring.style.left = `${cx}px`;
+        ring.style.top = `${cy}px`;
+        layer.appendChild(ring);
+        setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 560);
+
+        const icons = ["🌹", "💃", "🔥", "✦"];
+        const colors = ["#e11d48", "#fb7185", "#f59e0b", "#fda4af"];
+        spawnBurst(cx, cy, 22, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = icons[i % icons.length];
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.3;
+          const dist = 60 + Math.random() * 115;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist - 10}px`);
+          p.style.setProperty("--fs", `${15 + Math.random() * 9}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${780 + Math.floor(Math.random() * 280)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_taco_fiesta") {
+        const icons = ["🌮", "🌶️", "🎸", "🍋", "🎉"];
+        const colors = ["#facc15", "#22c55e", "#ef4444", "#fb923c"];
+        spawnBurst(cx, cy, 24, (i) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = icons[i % icons.length];
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
+          const dist = 70 + Math.random() * 125;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          p.style.setProperty("--fs", `${16 + Math.random() * 9}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${840 + Math.floor(Math.random() * 300)}ms`);
+          return p;
+        });
+      } else if (effectId === "effect_galaxy") {
+        const ring = document.createElement("div");
+        ring.className = "fx-bolt-ring";
+        ring.style.borderColor = "#c084fc";
+        ring.style.boxShadow = "0 0 28px #a855f7, inset 0 0 18px #38bdf8";
+        ring.style.left = `${cx}px`;
+        ring.style.top = `${cy}px`;
+        layer.appendChild(ring);
+        setTimeout(() => { if (ring.parentNode) ring.parentNode.removeChild(ring); }, 560);
+
+        const icons = ["🪐", "🌟", "☄️", "✨", "💫"];
+        const colors = ["#c084fc", "#38bdf8", "#fde047", "#f472b6"];
+        spawnBurst(cx, cy, 26, (i, n) => {
+          const p = document.createElement("div");
+          p.className = "fx-particle fx-star";
+          p.textContent = icons[i % icons.length];
+          const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.25;
+          const dist = 65 + Math.random() * 125;
+          p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+          p.style.setProperty("--fs", `${14 + Math.random() * 10}px`);
+          p.style.setProperty("--col", colors[i % colors.length]);
+          p.style.setProperty("--dur", `${820 + Math.floor(Math.random() * 300)}ms`);
           return p;
         });
       }
