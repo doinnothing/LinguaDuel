@@ -4082,6 +4082,640 @@ const QUESTIONS_DB_FR = [
     ],
     correct: 0,
     explanation: "«Dans le salon, mon grand-père écoute la radio» — В гостиной мой дедушка слушает радио."
+  },
+  /* ========================================================================
+     НОВЫЕ 25 ВОПРОСОВ: ФРАНЦУЗСКИЙ A0 (tier: 0)
+     9 translate + 6 grammar + 3 visual + 4 audio + 2 builder + 1 reading
+     ======================================================================== */
+  {
+    id: "fr_a0_123",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цифры",
+    prompt: "Как по-французски будет число «13»?",
+    options: ["Treize", "Trente", "Trois", "Douze"],
+    correct: 0,
+    explanation: "«Treize» (трез) — тринадцать (13)."
+  },
+  {
+    id: "fr_a0_124",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Семья",
+    prompt: "Что означает слово «La tante»?",
+    options: ["Сестра", "Тётя", "Бабушка", "Двоюродная сестра"],
+    correct: 1,
+    explanation: "«La tante» (ла тант) — тётя, «l'oncle» — дядя."
+  },
+  {
+    id: "fr_a0_125",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-французски называется «Корова»?",
+    options: ["Le cheval", "Le canard", "La vache", "Le lapin"],
+    correct: 2,
+    explanation: "«La vache» (ла ваш) — корова."
+  },
+  {
+    id: "fr_a0_126",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Что означает слово «La glace» в меню десертов?",
+    options: ["Пирог", "Печенье", "Шоколад", "Мороженое"],
+    correct: 3,
+    explanation: "«La glace» (ла глас) — мороженое (а также лёд)."
+  },
+  {
+    id: "fr_a0_127",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Как по-французски будет «Ухо»?",
+    options: ["L'oreille", "La bouche", "La dent", "Le bras"],
+    correct: 0,
+    explanation: "«L'oreille» (лоре́й, ж. р.) — ухо."
+  },
+  {
+    id: "fr_a0_128",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Что означает слово «La jupe»?",
+    options: ["Платье", "Юбка", "Рубашка", "Шарф"],
+    correct: 1,
+    explanation: "«La jupe» (ла жюп) — юбка, «la robe» — платье."
+  },
+  {
+    id: "fr_a0_129",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Посуда",
+    prompt: "Как по-французски называется «Ложка»?",
+    options: ["La fourchette", "Le couteau", "La cuillère", "L'assiette"],
+    correct: 2,
+    explanation: "«La cuillère» (ла кюйе́р) — ложка, «la fourchette» — вилка, «le couteau» — нож."
+  },
+  {
+    id: "fr_a0_130",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Что означает прилагательное «Triste»?",
+    options: ["Весёлый", "Быстрый", "Сильный", "Грустный"],
+    correct: 3,
+    explanation: "«Triste» — грустный (одинаковая форма для мужского и женского рода)."
+  },
+  {
+    id: "fr_a0_131",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Глаголы",
+    prompt: "Как по-французски будет глагол «Плавать»?",
+    options: ["Nager", "Courir", "Danser", "Chanter"],
+    correct: 0,
+    explanation: "«Nager» (наже́) — плавать."
+  },
+  {
+    id: "fr_a0_132",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глаголы на -er",
+    prompt: "Вставь правильную форму глагола «chanter» (петь) для «elles»:",
+    subprompt: "Elles _____ une chanson française.",
+    options: ["chante", "chantent", "chantons", "chantez"],
+    correct: 1,
+    explanation: "Для 3-го лица множественного числа («ils / elles») глаголы на -er получают окончание «-ent»: «chantent»."
+  },
+  {
+    id: "fr_a0_133",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Manger",
+    prompt: "Выбери правильную форму глагола «manger» для «nous» (сохраняется буква «e»):",
+    subprompt: "Nous _____ une pomme rouge.",
+    options: ["mangons", "mangez", "mangeons", "mangent"],
+    correct: 2,
+    explanation: "В глаголах на «-ger» для «nous» после «g» сохраняется немая «e», чтобы «g» читалось как [ж]: «mangeons»."
+  },
+  {
+    id: "fr_a0_134",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Артикли с глаголом Aimer",
+    prompt: "Какой артикль ставится после глаголов вкуса («aimer / adorer / préférer»)?",
+    subprompt: "J'aime beaucoup _____ musique classique.",
+    options: ["de la", "du", "une", "la"],
+    correct: 3,
+    explanation: "После глаголов «aimer, adorer, préférer, détester» всегда ставится определённый артикль («le / la / l' / les»): «la musique»."
+  },
+  {
+    id: "fr_a0_135",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Род прилагательных",
+    prompt: "Выбери форму женского рода от прилагательного «blanc» (белый):",
+    subprompt: "C'est une robe _____.",
+    options: ["blanche", "blanc", "blancs", "blanches"],
+    correct: 0,
+    explanation: "Прилагательное «blanc» в женском роде единственного числа имеет особую форму «blanche»."
+  },
+  {
+    id: "fr_a0_136",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Указательные",
+    prompt: "Выбери указательное прилагательное для множественного числа («эти книги»):",
+    subprompt: "_____ livres sont très faciles.",
+    options: ["Ce", "Ces", "Cette", "Cet"],
+    correct: 1,
+    explanation: "Во множественном числе для обоих родов используется «ces»."
+  },
+  {
+    id: "fr_a0_137",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Aller",
+    prompt: "Вставь правильную форму глагола «aller» (идти / ехать) для 3-го лица:",
+    subprompt: "Mon père _____ au bureau en voiture.",
+    options: ["vais", "vas", "va", "vont"],
+    correct: 2,
+    explanation: "Для 3-го лица единственного числа («il / elle / mon père») форма глагола «aller» — «va»."
+  },
+  {
+    id: "fr_a0_138",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Фрукты",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <ellipse cx="65" cy="48" rx="30" ry="20" fill="#fde047"/>
+            <circle cx="34" cy="48" r="5" fill="#fde047"/>
+            <circle cx="96" cy="48" r="5" fill="#fde047"/>
+            <ellipse cx="72" cy="24" rx="10" ry="5" fill="#22c55e" transform="rotate(-20 72 24)"/>
+          </svg>`,
+    prompt: "Какой фрукт изображён на картинке?",
+    options: ["Le citron", "La fraise", "La banane", "La carotte"],
+    correct: 0,
+    explanation: "Жёлтый лимон по-французски — «le citron»."
+  },
+  {
+    id: "fr_a0_139",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Природа",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <polygon points="18,74 58,20 98,74" fill="#64748b"/>
+            <polygon points="58,20 45,38 54,34 62,40 71,38" fill="#f8fafc"/>
+            <polygon points="62,74 92,32 118,74" fill="#475569"/>
+            <polygon points="92,32 82,46 92,43 101,46" fill="#f8fafc"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["La mer", "La montagne", "La ville", "La forêt"],
+    correct: 1,
+    explanation: "Гора по-французски — «la montagne»."
+  },
+  {
+    id: "fr_a0_140",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Животные",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <path d="M35 58 A26 24 0 0 1 87 58 Z" fill="#15803d"/>
+            <circle cx="96" cy="52" r="9" fill="#84cc16"/>
+            <circle cx="99" cy="50" r="2" fill="#0f172a"/>
+            <rect x="40" y="58" width="9" height="12" rx="3" fill="#84cc16"/>
+            <rect x="73" y="58" width="9" height="12" rx="3" fill="#84cc16"/>
+            <path d="M27 54 L35 58" stroke="#84cc16" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Кто изображён на картинке?",
+    options: ["Le lapin", "Le cheval", "La tortue", "Le canard"],
+    correct: 2,
+    explanation: "Черепаха по-французски — «la tortue»."
+  },
+  {
+    id: "fr_a0_audio_39",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Послушай фразу и выбери правильный перевод:",
+    audioText: "Le lapin blanc saute dans l'herbe verte.",
+    options: [
+      "Белый кролик прыгает по зелёной траве.",
+      "Маленькая утка плавает в синем озере.",
+      "Большая корова стоит на жёлтом поле.",
+      "Чёрный кот спит под деревом в саду."
+    ],
+    correct: 0,
+    explanation: "«Le lapin blanc saute dans l'herbe verte» — Белый кролик прыгает по зелёной траве."
+  },
+  {
+    id: "fr_a0_audio_40",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Одежда",
+    prompt: "Что надевает человек и почему?",
+    audioText: "Je mets une écharpe rouge parce qu'il fait froid.",
+    options: [
+      "Надевает летнюю шляпу, потому что светит солнце.",
+      "Надевает синюю куртку, потому что идёт дождь.",
+      "Надевает чёрные ботинки, потому что спешит.",
+      "Надевает красный шарф, потому что холодно."
+    ],
+    correct: 3,
+    explanation: "«Je mets une écharpe rouge parce qu'il fait froid» — Я надеваю красный шарф, потому что холодно."
+  },
+  {
+    id: "fr_a0_audio_41",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Дом",
+    prompt: "Что находится на кухне?",
+    audioText: "Dans la cuisine, il y a une table et quatre chaises.",
+    options: [
+      "Диван и два кресла",
+      "Стол и четыре стула",
+      "Большое окно и зелёная лампа",
+      "Холодильник и белая дверь"
+    ],
+    correct: 1,
+    explanation: "«Une table et quatre chaises» — стол и четыре стула."
+  },
+  {
+    id: "fr_a0_audio_42",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Напитки",
+    prompt: "Что предлагает собеседник?",
+    audioText: "Tu veux du miel avec ton thé chaud ?",
+    options: [
+      "Ты хочешь сахара в свой кофе?",
+      "Ты любишь пить молоко перед сном?",
+      "Ты хочешь мёд к своему горячему чаю?",
+      "Ты будешь пить сок со льдом?"
+    ],
+    correct: 2,
+    explanation: "«Tu veux du miel avec ton thé chaud ?» — Ты хочешь мёд с твоим горячим чаем?"
+  },
+  {
+    id: "fr_a0_build_25",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Природа",
+    prompt: "Собери на французском: «Эта гора очень высокая (большая)»",
+    words: ["grande", "Cette", "est", "montagne", "très", "beaucoup", "Ce"],
+    answer: ["Cette", "montagne", "est", "très", "grande"],
+    explanation: "«Cette montagne est très grande» — «montagne» женского рода («cette», «grande»)."
+  },
+  {
+    id: "fr_a0_build_26",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Животные",
+    prompt: "Собери на французском: «Утка плавает в синем озере»",
+    words: ["bleu", "Le", "dans", "nage", "lac", "canard", "le", "bleue", "sur"],
+    answer: ["Le", "canard", "nage", "dans", "le", "lac", "bleu"],
+    explanation: "«Le canard nage dans le lac bleu» — «le lac» мужского рода («bleu»)."
+  },
+  {
+    id: "fr_read_vf_a0_7",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Vrai ou Faux",
+    readingTitle: "Le pique-nique dans le parc",
+    readingText: "Aujourd'hui c'est dimanche et il y a du soleil. Je fais un pique-nique dans le parc avec ma tante Julie et mon cousin Léo. Nous avons du pain, du fromage, des carottes et deux bouteilles d'eau froide. Après le repas, Léo joue avec son ballon rouge sur l'herbe.",
+    readingTranslation: "Сегодня воскресенье и светит солнце. Я устраиваю пикник в парке со своей тётей Жюли и двоюродным братом Лео. У нас есть хлеб, сыр, морковь и две бутылки холодной воды. После еды Лео играет со своим красным мячом на траве.",
+    prompt: "Vrai ou Faux — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Пикник проходит в воскресенье в солнечную погоду.", isTrue: true },
+      { text: "Герой пошёл в парк только со своими родителями.", isTrue: false },
+      { text: "Среди еды у них есть хлеб, сыр и морковь.", isTrue: true },
+      { text: "После еды Лео читает книгу на скамейке.", isTrue: false }
+    ],
+    explanation: "Воскресенье, солнечно; герой отдыхает с тётей Жюли и кузеном Лео; они взяли хлеб, сыр, морковь и воду, а после еды Лео играет с красным мячом на траве."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 25 ВОПРОСОВ: ФРАНЦУЗСКИЙ A1 (tier: 1)
+     9 translate + 7 grammar + 2 visual + 4 audio + 2 builder + 1 reading
+     ======================================================================== */
+  {
+    id: "fr_a1_56",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Числительные",
+    prompt: "Какое число во французском языке обозначает «Soixante-dix»?",
+    options: ["70", "60", "17", "600"],
+    correct: 0,
+    explanation: "Во французском 70 строится как «60 + 10» — «soixante-dix»."
+  },
+  {
+    id: "fr_a1_57",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Числительные",
+    prompt: "Какое число означает словосочетание «Quatre-vingts»?",
+    options: ["40", "80", "24", "90"],
+    correct: 1,
+    explanation: "80 по-французски — «quatre-vingts» (дословно «четыре раза по двадцать»)."
+  },
+  {
+    id: "fr_a1_58",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Время",
+    prompt: "Что означает слово «Après-demain»?",
+    options: ["Позавчера", "На прошлой неделе", "Послезавтра", "Вчера вечером"],
+    correct: 2,
+    explanation: "«Après-demain» — послезавтра, «avant-hier» — позавчера."
+  },
+  {
+    id: "fr_a1_59",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Здания",
+    prompt: "Как по-французски называется «Лифт»?",
+    options: ["L'escalier", "Le couloir", "Le sous-sol", "L'ascenseur"],
+    correct: 3,
+    explanation: "«L'ascenseur» (ласансёр, м. р.) — лифт."
+  },
+  {
+    id: "fr_a1_60",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Здания",
+    prompt: "Что означает выражение «Le rez-de-chaussée» во французском доме или отеле?",
+    options: [
+      "Первый (нижний) этаж на уровне улицы",
+      "Последний этаж под крышей",
+      "Подземная парковка",
+      "Запасной выход во двор"
+    ],
+    correct: 0,
+    explanation: "Во Франции «le rez-de-chaussée» — нижний этаж на уровне земли, а «le premier étage» — этаж над ним."
+  },
+  {
+    id: "fr_a1_61",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Состояние",
+    prompt: "Как сказать «Я боюсь / мне страшно»?",
+    options: ["J'ai raison", "J'ai peur", "J'ai chaud", "J'ai besoin"],
+    correct: 1,
+    explanation: "«Avoir peur» — бояться («j'ai peur»)."
+  },
+  {
+    id: "fr_a1_62",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Выражения с Avoir",
+    prompt: "Что означает фраза «Tu as raison»?",
+    options: ["Ты устал", "Ты спешишь", "Ты прав", "Тебе повезло"],
+    correct: 2,
+    explanation: "«Avoir raison» — быть правым; «avoir tort» — ошибаться."
+  },
+  {
+    id: "fr_a1_63",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Магазин",
+    prompt: "Что означает вывеска «Les soldes» на витрине магазина?",
+    options: ["Магазин закрыт", "Только наличные", "Новая коллекция", "Сезонная распродажа"],
+    correct: 3,
+    explanation: "«Les soldes» (м. р., мн. ч.) — сезонная распродажа / скидки."
+  },
+  {
+    id: "fr_a1_64",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто такой «Le pompier»?",
+    options: ["Пожарный", "Полицейский", "Строитель", "Врач"],
+    correct: 0,
+    explanation: "«Le pompier» (лё помпье́) — пожарный."
+  },
+  {
+    id: "fr_a1_65",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Предлоги со странами",
+    prompt: "Выбери правильный предлог перед страной женского рода («во Франции»):",
+    subprompt: "J'habite _____ France depuis un an.",
+    options: ["au", "en", "dans", "à la"],
+    correct: 1,
+    explanation: "Перед странами женского рода (оканчиваются на -e, как «la France», «l'Espagne») ставится предлог «en»."
+  },
+  {
+    id: "fr_a1_66",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Предлоги со странами",
+    prompt: "Выбери правильный предлог перед страной мужского рода («в Японии / в Японию»):",
+    subprompt: "Mon frère voyage _____ Japon cet été.",
+    options: ["en", "à", "au", "du"],
+    correct: 2,
+    explanation: "Перед странами мужского рода, начинающимися с согласной («le Japon», «le Canada»), используется «au»."
+  },
+  {
+    id: "fr_a1_67",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Venir",
+    prompt: "Выбери правильную форму глагола «venir» (приходить / приезжать) для «они»:",
+    subprompt: "Mes cousins _____ à Lyon ce week-end.",
+    options: ["venons", "venez", "vient", "viennent"],
+    correct: 3,
+    explanation: "Для 3-го лица множественного числа («ils / elles») глагол «venir» имеет форму «viennent»."
+  },
+  {
+    id: "fr_a1_68",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Sortir",
+    prompt: "Выбери правильную форму глагола «sortir» (выходить) для «je»:",
+    subprompt: "Je _____ de la maison à huit heures.",
+    options: ["sors", "sort", "sorte", "sortons"],
+    correct: 0,
+    explanation: "Спряжение «sortir»: je sors, tu sors, il/elle sort."
+  },
+  {
+    id: "fr_a1_69",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Действие прямо сейчас",
+    prompt: "Выбери правильную конструкцию для действия в момент речи («Я сейчас готовлю ужин»):",
+    subprompt: "Je suis _____ préparer le dîner.",
+    options: ["en train", "en train de", "train de", "en cours"],
+    correct: 1,
+    explanation: "Конструкция «être en train de + инфинитив» передаёт действие, происходящее прямо сейчас."
+  },
+  {
+    id: "fr_a1_70",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Согласие с отрицанием",
+    prompt: "Как согласиться с отрицанием («Я тоже не ем мясо»)?",
+    subprompt: "Je ne mange pas de viande. — Moi _____.",
+    options: ["aussi", "non", "non plus", "pas aussi"],
+    correct: 2,
+    explanation: "«Moi aussi» = я тоже (в утверждении), а в отрицании используется «Moi non plus»."
+  },
+  {
+    id: "fr_a1_71",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Предлоги места",
+    prompt: "Выбери правильную стяжённую форму («рядом с кинотеатром»):",
+    subprompt: "Le café est à côté _____ cinéma.",
+    options: ["de le", "au", "des", "du"],
+    correct: 3,
+    explanation: "Предлог «de» и артикль мужского рода «le» всегда сливаются в «du»: «à côté du cinéma»."
+  },
+  {
+    id: "fr_a1_72",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="36" y2="38" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="29" y2="50" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Il est dix heures moins le quart",
+      "Il est neuf heures et quart",
+      "Il est neuf heures et demie",
+      "Il est dix heures pile"
+    ],
+    correct: 0,
+    explanation: "Часовая стрелка почти на 10, минутная на 9 (без четверти десять) — «Il est dix heures moins le quart»."
+  },
+  {
+    id: "fr_a1_73",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Дверь",
+    svg: `<svg width="210" height="90" viewBox="0 0 210 90">
+            <rect x="10" y="10" width="190" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="105" y="42" fill="#fbbf24" font-size="16" font-weight="bold" text-anchor="middle">POUSSEZ</text>
+            <text x="105" y="63" fill="#94a3b8" font-size="11" text-anchor="middle">Porte d'entrée</text>
+          </svg>`,
+    prompt: "Что нужно сделать с дверью, на которой написано «POUSSEZ»?",
+    options: [
+      "Потянуть дверь на себя",
+      "Толкнуть дверь от себя",
+      "Позвонить в звонок",
+      "Подождать открытия"
+    ],
+    correct: 1,
+    explanation: "«Pousser» — толкать («POUSSEZ» = От себя), а «tirer» — тянуть («TIREZ» = На себя)."
+  },
+  {
+    id: "fr_a1_audio_14",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Здания",
+    prompt: "Что случилось в здании?",
+    audioText: "L'ascenseur est en panne, nous prenons l'escalier.",
+    options: [
+      "Лестница закрыта на ремонт.",
+      "Лифт работает только до пятого этажа.",
+      "Лифт сломан, они идут по лестнице.",
+      "Нужно подождать лифт пять минут."
+    ],
+    correct: 2,
+    explanation: "«Être en panne» — сломаться, выйти из строя; «l'escalier» — лестница."
+  },
+  {
+    id: "fr_a1_audio_15",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Транспорт",
+    prompt: "Что необходимо сделать пассажирам?",
+    audioText: "Il faut acheter des billets avant de monter dans le train.",
+    options: [
+      "Купить билеты до посадки в поезд.",
+      "Показать паспорт при выходе из вагона.",
+      "Сдать большой багаж в камеру хранения.",
+      "Проверить номер платформы на табло."
+    ],
+    correct: 0,
+    explanation: "«Avant de monter dans le train» — до того, как сесть в поезд."
+  },
+  {
+    id: "fr_a1_audio_16",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Погода",
+    prompt: "Какая погода в Альпах в феврале?",
+    audioText: "En février, il neige souvent dans les Alpes.",
+    options: [
+      "Дует тёплый ветер с юга.",
+      "По утрам стоит густой туман.",
+      "Каждый день идёт сильный дождь.",
+      "Часто идёт снег."
+    ],
+    correct: 3,
+    explanation: "«En février, il neige souvent dans les Alpes» — В феврале в Альпах часто идёт снег."
+  },
+  {
+    id: "fr_a1_audio_17",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Город",
+    prompt: "Когда закрыта городская библиотека?",
+    audioText: "La bibliothèque municipale est fermée le lundi.",
+    options: [
+      "По воскресеньям",
+      "По понедельникам",
+      "По вторникам",
+      "По пятницам"
+    ],
+    correct: 1,
+    explanation: "«Le lundi» в расписании означает «по понедельникам»."
+  },
+  {
+    id: "fr_a1_build_13",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Действие сейчас",
+    prompt: "Собери на французском: «Я прямо сейчас читаю французскую газету»",
+    words: ["français", "Je", "de", "suis", "lire", "en", "train", "journal", "un", "à"],
+    answer: ["Je", "suis", "en", "train", "de", "lire", "un", "journal", "français"],
+    explanation: "«Je suis en train de lire un journal français» — конструкция «être en train de» обозначает действие в момент речи."
+  },
+  {
+    id: "fr_a1_build_14",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Город",
+    prompt: "Собери на французском: «Почта находится между банком и музеем»",
+    words: ["musée", "La", "et", "est", "poste", "banque", "entre", "la", "le", "dans"],
+    answer: ["La", "poste", "est", "entre", "la", "banque", "et", "le", "musée"],
+    explanation: "«La poste est entre la banque et le musée» — «entre A et B» переводится как «между А и Б»."
+  },
+  {
+    id: "fr_read_vf_a1_8",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Vrai ou Faux",
+    readingTitle: "Un week-end au bord du lac d'Annecy",
+    readingText: "Samedi dernier, nous sommes allés à Annecy pour le week-end. La ville est très jolie avec ses canaux et ses maisons fleuries. L'après-midi, nous avons loué un petit bateau pour faire un tour sur le lac bleu. Le soir, nous avons dîné dans un restaurant chaleureux et goûté une fondue au fromage.",
+    readingTranslation: "В прошлую субботу мы поехали в Анси на выходные. Город очень красивый, с каналами и домами в цветах. Днём мы арендовали маленькую лодку, чтобы прокатиться по синему озеру. Вечером мы поужинали в уютном ресторане и попробовали сырное фондю.",
+    prompt: "Vrai ou Faux — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Друзья поехали в Анси в прошлую субботу на выходные.", isTrue: true },
+      { text: "В городе Анси совсем нет каналов и цветов на домах.", isTrue: false },
+      { text: "Днём они арендовали маленькую лодку на озере.", isTrue: true },
+      { text: "На ужин в ресторане они заказали пиццу с морепродуктами.", isTrue: false }
+    ],
+    explanation: "Они поехали в Анси на выходные в субботу, в городе есть каналы и дома в цветах («ses canaux et ses maisons fleuries»), днём катались на лодке по озеру, а вечером пробовали сырное фондю («une fondue au fromage»)."
   }
 ];
 
