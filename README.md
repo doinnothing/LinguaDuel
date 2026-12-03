@@ -6,14 +6,14 @@ P.S. [Донат](https://www.donationalerts.com/r/enjoyer47) (с пожелан
 
 ![Lingua Duel](og-cover.png)
 ГЕЙМПЛЕЙ И ВНЕШНИЙ ВИД САЙТА: (разные цветовые темы на скринах , есть еще несколько , они не показаны)
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/b59da284-1506-4579-b7c3-14fd64bfa184" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/e45e2edf-26d4-42e5-815b-d33fa17516fc" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/1fb819ad-9df7-45e3-b499-da4eb42111f7" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/321cfed6-05ce-4459-b999-c3ed25a935d3" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/a4f7f671-d781-45ac-8153-bf14fbbb466a" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/aac3e01b-0be7-440a-bbd2-5ffe8cb54138" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/eb729cdb-083a-4f81-af84-47dfdae295a9" />
-<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/51c48bdd-b6f2-46b3-8c04-76d52bf3a1a4" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/3662f0df-9941-4bcf-9177-ac2b8e03c7e2" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/09e54f45-656a-48e8-a69e-73545c6ec5c7" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/44de2011-8c5d-4f16-9a6a-bd2a2a998206" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/d4589ce2-ff59-4677-ba46-e9846e37a47a" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/8a7ef144-5dfb-4266-8d82-3422cfa1bc8c" />
+<img width="2555" height="1435" alt="image" src="https://github.com/user-attachments/assets/e3bc897a-033d-4dd8-bfa4-0cb37347be72" />
+<img width="2559" height="1439" alt="image" src="https://github.com/user-attachments/assets/6ea2b6d7-cd1c-42da-b1bd-cf0e065cd36b" />
+
 
 
 
