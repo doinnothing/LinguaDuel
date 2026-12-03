@@ -3270,6 +3270,818 @@ const QUESTIONS_DB_FR = [
     words: ["demain", "dit", "Il", "viendrait", "m'a", "qu'il", "viendra", "a"],
     answer: ["Il", "m'a", "dit", "qu'il", "viendrait", "demain"],
     explanation: "«Il m'a dit qu'il viendrait demain» — при согласовании времён в прошлом будущее переходит в Conditionnel («viendrait»)."
+  },
+  /* ========================================================================
+     ДОПОЛНЕНИЕ: TIER 0 — A0 (+65 НОВЫХ ВОПРОСОВ)
+     ======================================================================== */
+  {
+    id: "fr_a0_79",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цифры",
+    prompt: "Как по-французски будет число «11»?",
+    options: ["Onze", "Douze", "Dix", "Un"],
+    correct: 0,
+    explanation: "«Onze» (онз) — одиннадцать (11)."
+  },
+  {
+    id: "fr_a0_80",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цифры",
+    prompt: "Какое число означает слово «Quatorze»?",
+    options: ["14", "4", "40", "15"],
+    correct: 0,
+    explanation: "«Quatorze» (като́рз) — четырнадцать (14)."
+  },
+  {
+    id: "fr_a0_81",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цифры",
+    prompt: "Как по-французски будет число «30»?",
+    options: ["Trente", "Treize", "Trois", "Vingt"],
+    correct: 0,
+    explanation: "«Trente» (трант) — тридцать (30), а «treize» — тринадцать (13)."
+  },
+  {
+    id: "fr_a0_82",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цифры",
+    prompt: "Какое число означает слово «Cent»?",
+    options: ["100", "50", "10", "1000"],
+    correct: 0,
+    explanation: "«Cent» (сан) — сто (100)."
+  },
+  {
+    id: "fr_a0_83",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цвета",
+    prompt: "Как по-французски сказать «Розовый»?",
+    options: ["Rose", "Rouge", "Violet", "Orange"],
+    correct: 0,
+    explanation: "«Rose» (роз) — розовый цвет (а также цветок роза)."
+  },
+  {
+    id: "fr_a0_84",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цвета",
+    prompt: "Что означает цвет «Violet»?",
+    options: ["Фиолетовый", "Коричневый", "Голубой", "Жёлтый"],
+    correct: 0,
+    explanation: "«Violet» (вьоле́) — фиолетовый (женский род — «violette»)."
+  },
+  {
+    id: "fr_a0_85",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Цвета",
+    prompt: "Как по-французски будет «Коричневый»?",
+    options: ["Marron", "Gris", "Noir", "Blanc"],
+    correct: 0,
+    explanation: "«Marron» (маро́н) — коричневый цвет (неизменяемое прилагательное)."
+  },
+  {
+    id: "fr_a0_86",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дни недели",
+    prompt: "Какой день недели по-французски называется «Mardi»?",
+    options: ["Вторник", "Среда", "Четверг", "Пятница"],
+    correct: 0,
+    explanation: "«Mardi» (марди́) — вторник."
+  },
+  {
+    id: "fr_a0_87",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дни недели",
+    prompt: "Как по-французски будет «Среда»?",
+    options: ["Mercredi", "Jeudi", "Lundi", "Dimanche"],
+    correct: 0,
+    explanation: "«Mercredi» (меркрёди́) — среда."
+  },
+  {
+    id: "fr_a0_88",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Дни недели",
+    prompt: "Какой день недели называется «Jeudi»?",
+    options: ["Четверг", "Вторник", "Суббота", "Понедельник"],
+    correct: 0,
+    explanation: "«Jeudi» (жёди́) — четверг."
+  },
+  {
+    id: "fr_a0_89",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Что означает слово «La main»?",
+    options: ["Рука (кисть)", "Нога", "Голова", "Ухо"],
+    correct: 0,
+    explanation: "«La main» (ла мэн) — рука (кисть руки), «le pied» — нога (стопа)."
+  },
+  {
+    id: "fr_a0_90",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Как по-французски сказать «Глаза»?",
+    options: ["Les yeux", "Les oreilles", "Les dents", "Les cheveux"],
+    correct: 0,
+    explanation: "Один глаз — «un œil» (лёй), во множественном числе — «les yeux» (ле зьё)."
+  },
+  {
+    id: "fr_a0_91",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Что означает слово «La bouche»?",
+    options: ["Рот", "Нос", "Щека", "Шея"],
+    correct: 0,
+    explanation: "«La bouche» (ла буш) — рот."
+  },
+  {
+    id: "fr_a0_92",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Как по-французски называется «Нос»?",
+    options: ["Le nez", "Le bras", "Le dos", "Le pied"],
+    correct: 0,
+    explanation: "«Le nez» (лё не) — нос."
+  },
+  {
+    id: "fr_a0_93",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Что означает слово «Le beurre»?",
+    options: ["Сливочное масло", "Сыр", "Молоко", "Хлеб"],
+    correct: 0,
+    explanation: "«Le beurre» (лё бёр) — сливочное масло."
+  },
+  {
+    id: "fr_a0_94",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Как по-французски будет «Соль»?",
+    options: ["Le sel", "Le sucre", "Le poivre", "Le miel"],
+    correct: 0,
+    explanation: "«Le sel» (лё сель) — соль, «le poivre» — перец."
+  },
+  {
+    id: "fr_a0_95",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Еда",
+    prompt: "Что означает слово «Le gâteau»?",
+    options: ["Торт / пирожное", "Суп", "Салат", "Бутерброд"],
+    correct: 0,
+    explanation: "«Le gâteau» (лё гато́) — торт, кекс или пирожное."
+  },
+  {
+    id: "fr_a0_96",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Овощи",
+    prompt: "Как по-французски называется «Морковь»?",
+    options: ["La carotte", "La tomate", "La pomme", "La cerise"],
+    correct: 0,
+    explanation: "«La carotte» — морковь."
+  },
+  {
+    id: "fr_a0_97",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Что означает слово «Le chapeau»?",
+    options: ["Шляпа", "Пальто", "Шарф", "Юбка"],
+    correct: 0,
+    explanation: "«Le chapeau» (лё шапо́) — шляпа."
+  },
+  {
+    id: "fr_a0_98",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Как по-французски называются «Брюки»?",
+    options: ["Le pantalon", "La jupe", "La robe", "Le pull"],
+    correct: 0,
+    explanation: "«Le pantalon» — брюки (во французском употребляется в единственном числе)."
+  },
+  {
+    id: "fr_a0_99",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Предметы",
+    prompt: "Что означает слово «Les lunettes»?",
+    options: ["Очки", "Часы", "Ключи", "Перчатки"],
+    correct: 0,
+    explanation: "«Les lunettes» (ле люне́т) — очки."
+  },
+  {
+    id: "fr_a0_100",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Школа",
+    prompt: "Как по-французски называется «Карандаш»?",
+    options: ["Le crayon", "Le stylo", "Le cahier", "La gomme"],
+    correct: 0,
+    explanation: "«Le crayon» — карандаш, «le stylo» — ручка, «le cahier» — тетрадь."
+  },
+  {
+    id: "fr_a0_101",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Что означает прилагательное «Content»?",
+    options: ["Довольный / радостный", "Грустный", "Злой", "Уставший"],
+    correct: 0,
+    explanation: "«Content / contente» — довольный, радостный."
+  },
+  {
+    id: "fr_a0_102",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Как по-французски сказать «Лёгкий / простой»?",
+    options: ["Facile", "Difficile", "Lourd", "Long"],
+    correct: 0,
+    explanation: "«Facile» (фаси́ль) — лёгкий, простой; «difficile» — трудный."
+  },
+  {
+    id: "fr_a0_103",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Être",
+    prompt: "Вставь правильную форму глагола «être» для «elles»:",
+    subprompt: "Elles _____ très sympathiques.",
+    options: ["sont", "sommes", "êtes", "est"],
+    correct: 0,
+    explanation: "Для 3-го лица множественного числа («ils / elles») форма «être» — «sont»."
+  },
+  {
+    id: "fr_a0_104",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Être",
+    prompt: "Вставь правильную форму глагола «être» для «il / elle»:",
+    subprompt: "Mon ami _____ professeur de musique.",
+    options: ["est", "es", "suis", "sont"],
+    correct: 0,
+    explanation: "Для 3-го лица единственного числа («il / elle / mon ami») форма «être» — «est»."
+  },
+  {
+    id: "fr_a0_105",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Avoir",
+    prompt: "Вставь правильную форму глагола «avoir» для «elle»:",
+    subprompt: "Elle _____ les yeux bleus.",
+    options: ["a", "as", "ai", "ont"],
+    correct: 0,
+    explanation: "Для «il / elle» форма глагола «avoir» — «a» (без ударения)."
+  },
+  {
+    id: "fr_a0_106",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Avoir",
+    prompt: "Вставь правильную форму глагола «avoir» для «vous»:",
+    subprompt: "Vous _____ l'heure, s'il vous plaît ?",
+    options: ["avez", "avons", "ont", "as"],
+    correct: 0,
+    explanation: "Для «vous» форма глагола «avoir» — «avez» (ву заве́)."
+  },
+  {
+    id: "fr_a0_107",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глаголы на -er",
+    prompt: "Вставь правильную форму глагола «travailler» (работать) для «ils»:",
+    subprompt: "Ils _____ ensemble à Paris.",
+    options: ["travaillent", "travaille", "travaillez", "travaillons"],
+    correct: 0,
+    explanation: "Для «ils / elles» глаголы на -er получают окончание «-ent» (не произносится): «travaillent»."
+  },
+  {
+    id: "fr_a0_108",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глаголы на -er",
+    prompt: "Вставь правильную форму глагола «regarder» (смотреть) для «vous»:",
+    subprompt: "Vous _____ la télévision le soir ?",
+    options: ["regardez", "regardes", "regardons", "regardent"],
+    correct: 0,
+    explanation: "Для «vous» глаголы на -er имеют окончание «-ez»: «regardez»."
+  },
+  {
+    id: "fr_a0_109",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Определённый артикль",
+    prompt: "Выбери определённый артикль для слова мужского рода («солнце светит»):",
+    subprompt: "_____ soleil brille dans le ciel.",
+    options: ["Le", "La", "Les", "Une"],
+    correct: 0,
+    explanation: "«Soleil» — существительное мужского рода единственного числа, поэтому «Le soleil»."
+  },
+  {
+    id: "fr_a0_110",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Притяжательные",
+    prompt: "Выбери правильное слово перед существительным женского рода («моя сестра»):",
+    subprompt: "_____ sœur adore le chocolat.",
+    options: ["Ma", "Mon", "Mes", "Le"],
+    correct: 0,
+    explanation: "Перед словами женского рода, начинающимися с согласной («sœur»), ставится «ma»."
+  },
+  {
+    id: "fr_a0_111",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Притяжательные",
+    prompt: "Выбери правильное слово перед существительным мужского рода («твой брат»):",
+    subprompt: "Comment s'appelle _____ frère ?",
+    options: ["ton", "ta", "tes", "ma"],
+    correct: 0,
+    explanation: "«Frère» — слово мужского рода единственного числа, поэтому «ton frère»."
+  },
+  {
+    id: "fr_a0_112",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Оборот C'est / Ce sont",
+    prompt: "Выбери правильный оборот перед множественным числом («Это мои друзья»):",
+    subprompt: "_____ mes meilleurs amis.",
+    options: ["Ce sont", "C'est", "Il est", "Elle est"],
+    correct: 0,
+    explanation: "Для указания на несколько предметов или людей используется «Ce sont»."
+  },
+  {
+    id: "fr_a0_113",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Вопросительные слова",
+    prompt: "Выбери правильное вопросительное слово («Как тебя зовут?»):",
+    subprompt: "_____ t'appelles-tu ?",
+    options: ["Comment", "Où", "Quand", "Qui"],
+    correct: 0,
+    explanation: "«Comment» означает «Как»; «Comment t'appelles-tu ?» — Как тебя зовут?"
+  },
+  {
+    id: "fr_a0_114",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Вопросительные слова",
+    prompt: "Выбери правильное вопросительное слово («Где ты живёшь?»):",
+    subprompt: "_____ habites-tu ?",
+    options: ["Où", "Qui", "Combien", "Pourquoi"],
+    correct: 0,
+    explanation: "«Où» означает «Где / Куда»."
+  },
+  {
+    id: "fr_a0_115",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <circle cx="38" cy="60" r="16" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <circle cx="92" cy="60" r="16" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <polyline points="38,60 56,38 78,38 92,60" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="56" y1="38" x2="64" y2="60" stroke="#fbbf24" stroke-width="4"/>
+            <line x1="38" y1="60" x2="64" y2="60" stroke="#fbbf24" stroke-width="4"/>
+            <line x1="78" y1="38" x2="74" y2="28" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="32" x2="60" y2="32" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Какой транспорт изображён на картинке?",
+    options: ["Le vélo", "La voiture", "Le bus", "Le bateau"],
+    correct: 0,
+    explanation: "«Le vélo» (лё вело́) — велосипед."
+  },
+  {
+    id: "fr_a0_116",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <line x1="65" y1="44" x2="65" y2="82" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="65" cy="24" r="9" fill="#f472b6"/>
+            <circle cx="51" cy="34" r="9" fill="#f472b6"/>
+            <circle cx="79" cy="34" r="9" fill="#f472b6"/>
+            <circle cx="56" cy="48" r="9" fill="#f472b6"/>
+            <circle cx="74" cy="48" r="9" fill="#f472b6"/>
+            <circle cx="65" cy="37" r="7" fill="#fbbf24"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["La fleur", "L'arbre", "La pomme", "L'étoile"],
+    correct: 0,
+    explanation: "«La fleur» (ла флёр) — цветок."
+  },
+  {
+    id: "fr_a0_117",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <path d="M28 48 A37 32 0 0 1 102 48 Z" fill="#38bdf8"/>
+            <line x1="65" y1="16" x2="65" y2="70" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M65 70 A7 7 0 0 0 78 70" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["Le parapluie", "Le chapeau", "La lampe", "Le sac"],
+    correct: 0,
+    explanation: "«Le parapluie» (лё параплюи́) — зонт (буквально «против дождя»)."
+  },
+  {
+    id: "fr_a0_118",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <circle cx="40" cy="45" r="14" fill="none" stroke="#fbbf24" stroke-width="5"/>
+            <line x1="54" y1="45" x2="100" y2="45" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+            <line x1="84" y1="45" x2="84" y2="57" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="96" y1="45" x2="96" y2="57" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Какой предмет нарисован на картинке?",
+    options: ["La clé", "Le stylo", "Le livre", "La table"],
+    correct: 0,
+    explanation: "«La clé» (ла кле) — ключ."
+  },
+  {
+    id: "fr_a0_119",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="26" y="42" width="78" height="14" rx="7" fill="#e2e8f0"/>
+            <polygon points="52,42 66,18 76,18 68,42" fill="#38bdf8"/>
+            <polygon points="52,56 66,76 76,76 68,56" fill="#38bdf8"/>
+            <polygon points="26,45 16,30 24,30 34,45" fill="#fb7185"/>
+          </svg>`,
+    prompt: "Что летит на картинке?",
+    options: ["L'avion", "Le train", "Le vélo", "L'oiseau"],
+    correct: 0,
+    explanation: "«L'avion» (лавио́н, м. р.) — самолёт."
+  },
+  {
+    id: "fr_a0_120",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <circle cx="65" cy="45" r="24" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+            <polygon points="65,33 76,41 72,54 58,54 54,41" fill="#0f172a"/>
+            <line x1="65" y1="21" x2="65" y2="33" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="76" y1="41" x2="88" y2="38" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="54" y1="41" x2="42" y2="38" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="72" y1="54" x2="79" y2="65" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="58" y1="54" x2="51" y2="65" stroke="#0f172a" stroke-width="2.5"/>
+          </svg>`,
+    prompt: "Что это за спортивный предмет?",
+    options: ["Le ballon", "La chaise", "La pomme", "Le chapeau"],
+    correct: 0,
+    explanation: "«Le ballon» — большой мяч (например, футбольный)."
+  },
+  {
+    id: "fr_a0_121",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Часы",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="67" y2="70" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="23" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: ["Il est cinq heures", "Il est deux heures", "Il est huit heures", "Il est onze heures"],
+    correct: 0,
+    explanation: "Короткая стрелка на 5, длинная на 12 — ровно 5:00: «Il est cinq heures»."
+  },
+  {
+    id: "fr_a0_122",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Часы",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="36" y2="37" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="23" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: ["Il est dix heures", "Il est quatre heures", "Il est sept heures", "Il est midi"],
+    correct: 0,
+    explanation: "Короткая стрелка на 10, длинная на 12 — ровно 10:00: «Il est dix heures»."
+  },
+  {
+    id: "fr_a0_audio_29",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Дни недели",
+    prompt: "Что говорит диктор о сегодняшнем дне?",
+    audioText: "Aujourd'hui c'est mercredi et il fait beau.",
+    options: [
+      "Сегодня среда и хорошая погода.",
+      "Сегодня вторник и идёт дождь.",
+      "Сегодня пятница и очень холодно.",
+      "Сегодня воскресенье и светит луна."
+    ],
+    correct: 0,
+    explanation: "«Aujourd'hui c'est mercredi et il fait beau» — Сегодня среда и хорошая погода."
+  },
+  {
+    id: "fr_a0_audio_30",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Семья",
+    prompt: "Сколько детей в семье?",
+    audioText: "J'ai un frère et deux sœurs.",
+    options: [
+      "Один брат и две сестры",
+      "Два брата и одна сестра",
+      "Три брата и две сестры",
+      "Один брат и три сестры"
+    ],
+    correct: 0,
+    explanation: "«J'ai un frère et deux sœurs» — У меня один брат и две сестры."
+  },
+  {
+    id: "fr_a0_audio_31",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Одежда",
+    prompt: "Что носит мальчик?",
+    audioText: "Le garçon porte un pantalon gris et des chaussures noires.",
+    options: [
+      "Серые брюки и чёрную обувь.",
+      "Синие джинсы и белую рубашку.",
+      "Чёрное пальто и красную шапку.",
+      "Жёлтый свитер и серые носки."
+    ],
+    correct: 0,
+    explanation: "«Un pantalon gris et des chaussures noires» — серые брюки и чёрные туфли/ботинки."
+  },
+  {
+    id: "fr_a0_audio_32",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Школа",
+    prompt: "Что находится в рюкзаке?",
+    audioText: "Dans mon sac, il y a trois cahiers et un crayon rouge.",
+    options: [
+      "Три тетради и красный карандаш.",
+      "Две книги и синяя ручка.",
+      "Четыре тетради и зелёный карандаш.",
+      "Яблоко, вода и маленькие ключи."
+    ],
+    correct: 0,
+    explanation: "«Trois cahiers et un crayon rouge» — три тетради и один красный карандаш."
+  },
+  {
+    id: "fr_a0_audio_33",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Еда",
+    prompt: "Что любит девочка?",
+    audioText: "Ma petite fille aime beaucoup les fraises et les bananes.",
+    options: [
+      "Клубнику и бананы",
+      "Яблоки и груши",
+      "Сыр и свежий хлеб",
+      "Шоколадный торт и молоко"
+    ],
+    correct: 0,
+    explanation: "«Les fraises et les bananes» — клубнику и бананы."
+  },
+  {
+    id: "fr_a0_audio_34",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Какая собака у соседа?",
+    audioText: "Notre voisin a un grand chien marron.",
+    options: [
+      "Большая коричневая собака",
+      "Маленький серый кот",
+      "Большая белая лошадь",
+      "Маленькая чёрная собака"
+    ],
+    correct: 0,
+    explanation: "«Un grand chien marron» — большая коричневая собака."
+  },
+  {
+    id: "fr_a0_audio_35",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Внешность",
+    prompt: "Как выглядит Мария?",
+    audioText: "Marie a les yeux verts et les cheveux longs.",
+    options: [
+      "У неё зелёные глаза и длинные волосы.",
+      "У неё голубые глаза и короткие волосы.",
+      "У неё карие глаза и светлые волосы.",
+      "Она носит очки и жёлтую шляпу."
+    ],
+    correct: 0,
+    explanation: "«Les yeux verts et les cheveux longs» — зелёные глаза и длинные волосы."
+  },
+  {
+    id: "fr_a0_audio_36",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Дом",
+    prompt: "Что делает бабушка сейчас?",
+    audioText: "Maintenant, ma grand-mère regarde une fleur dans le jardin.",
+    options: [
+      "Смотрит на цветок в саду.",
+      "Спит в комнате на диване.",
+      "Пьёт чай на кухне.",
+      "Читает книгу у окна."
+    ],
+    correct: 0,
+    explanation: "«Regarde une fleur dans le jardin» — смотрит на цветок в саду."
+  },
+  {
+    id: "fr_a0_audio_37",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Досуг",
+    prompt: "Что мальчики делают после школы?",
+    audioText: "Après l'école, les garçons jouent au football dans le parc.",
+    options: [
+      "Играют в футбол в парке.",
+      "Делают уроки дома.",
+      "Едут на велосипеде к морю.",
+      "Слушают музыку в комнате."
+    ],
+    correct: 0,
+    explanation: "«Jouent au football dans le parc» — играют в футбол в парке."
+  },
+  {
+    id: "fr_a0_audio_38",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Просьба",
+    prompt: "Что просит собеседник?",
+    audioText: "Un verre d'eau et un peu de sel, s'il vous plaît.",
+    options: [
+      "Стакан воды и немного соли, пожалуйста.",
+      "Чашку кофе и немного сахара, пожалуйста.",
+      "Бутылку сока и кусок хлеба, пожалуйста.",
+      "Тарелку супа и вилку, пожалуйста."
+    ],
+    correct: 0,
+    explanation: "«Un verre d'eau et un peu de sel» — стакан воды и немного соли."
+  },
+  {
+    id: "fr_a0_build_17",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Хобби",
+    prompt: "Собери на французском: «Она слушает французскую музыку»",
+    words: ["musique", "Elle", "française", "écoute", "la", "de", "français", "du"],
+    answer: ["Elle", "écoute", "de", "la", "musique", "française"],
+    explanation: "«Elle écoute de la musique française» — «musique» женского рода («de la», «française»)."
+  },
+  {
+    id: "fr_a0_build_18",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Дом",
+    prompt: "Собери на французском: «Мы смотрим фильм дома»",
+    words: ["maison", "un", "Nous", "film", "à", "regardons", "la", "une", "dans"],
+    answer: ["Nous", "regardons", "un", "film", "à", "la", "maison"],
+    explanation: "«Nous regardons un film à la maison» — «дома» переводится как «à la maison»."
+  },
+  {
+    id: "fr_a0_build_19",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Семья и спорт",
+    prompt: "Собери на французском: «Мой брат играет в футбол»",
+    words: ["football", "joue", "Mon", "au", "frère", "Ma", "le"],
+    answer: ["Mon", "frère", "joue", "au", "football"],
+    explanation: "«Mon frère joue au football» — с играми и спортом после «jouer» ставится предлог «à» («au»)."
+  },
+  {
+    id: "fr_a0_build_20",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Вкусы",
+    prompt: "Собери на французском: «Ты любишь зелёный чай»",
+    words: ["vert", "Tu", "thé", "aimes", "le", "verte", "la"],
+    answer: ["Tu", "aimes", "le", "thé", "vert"],
+    explanation: "«Tu aimes le thé vert» — «le thé» мужского рода, поэтому прилагательное «vert»."
+  },
+  {
+    id: "fr_a0_build_21",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Еда",
+    prompt: "Собери на французском: «Дети едят шоколадный торт»",
+    words: ["chocolat", "Les", "gâteau", "mangent", "enfants", "un", "au", "mange"],
+    answer: ["Les", "enfants", "mangent", "un", "gâteau", "au", "chocolat"],
+    explanation: "«Les enfants mangent un gâteau au chocolat» — для мн. ч. форма глагола «mangent»."
+  },
+  {
+    id: "fr_a0_build_22",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Семья",
+    prompt: "Собери на французском: «Его отец — учитель в школе»",
+    words: ["école", "est", "Son", "professeur", "père", "une", "dans", "un"],
+    answer: ["Son", "père", "est", "professeur", "dans", "une", "école"],
+    explanation: "«Son père est professeur dans une école» — перед профессией после «être» артикль обычно опускается."
+  },
+  {
+    id: "fr_a0_build_23",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Одежда",
+    prompt: "Собери на французском: «Я надеваю тёплое пальто»",
+    words: ["chaud", "un", "Je", "manteau", "mets", "chaude", "une"],
+    answer: ["Je", "mets", "un", "manteau", "chaud"],
+    explanation: "«Je mets un manteau chaud» — от глагола «mettre» (класть / надевать)."
+  },
+  {
+    id: "fr_a0_build_24",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Вопрос",
+    prompt: "Собери вопрос на французском: «Сколько у тебя карандашей?»",
+    words: ["as-tu", "Combien", "crayons", "de", "des", "es-tu"],
+    answer: ["Combien", "de", "crayons", "as-tu"],
+    explanation: "«Combien de crayons as-tu ?» — после «combien de» артикль не ставится."
+  },
+  {
+    id: "fr_read_a0_4",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Мой день",
+    readingTitle: "Le matin de Nicolas",
+    readingText: "Je m'appelle Nicolas et j'ai dix ans. Le mardi matin, je mets mon manteau bleu et je prends mon sac jaune. Je vais à l'école à vélo avec mon frère Luc. À midi, nous mangeons du poulet, des carottes et une banane.",
+    readingTranslation: "Меня зовут Николя, и мне десять лет. Во вторник утром я надеваю своё синее пальто и беру свой жёлтый рюкзак. Я еду в школу на велосипеде со своим братом Люком. В полдень мы едим курицу, морковь и банан.",
+    prompt: "Как Nicolas добирается до школы во вторник?",
+    options: [
+      "На велосипеде с братом Люком",
+      "На синем автобусе с мамой",
+      "Пешком с двумя друзьями",
+      "На машине с отцом"
+    ],
+    correct: 0,
+    explanation: "«Je vais à l'école à vélo avec mon frère Luc» — Я еду в школу на велосипеде со своим братом Люком."
+  },
+  {
+    id: "fr_read_vf_a0_5",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Vrai ou Faux",
+    readingTitle: "La famille de Claire",
+    readingText: "Claire habite dans une maison blanche avec un petit jardin. Elle a un chat noir et un poisson rouge. Son père travaille dans un hôpital et sa mère est professeur de français. Le dimanche, toute la famille boit du thé et mange un gâteau au chocolat.",
+    readingTranslation: "Клэр живёт в белом доме с маленьким садом. У неё есть чёрный кот и красная рыбка. Её отец работает в больнице, а мама — учительница французского языка. В воскресенье вся семья пьёт чай и ест шоколадный торт.",
+    prompt: "Vrai ou Faux — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Клэр живёт в белом доме, где есть маленький сад.", isTrue: true },
+      { text: "У Клэр есть большая собака и две птицы.", isTrue: false },
+      { text: "Мама Клэр преподаёт французский язык.", isTrue: true },
+      { text: "По воскресеньям вся семья ест рыбный суп.", isTrue: false }
+    ],
+    explanation: "У Клэр чёрный кот и рыбка (собаки и птиц нет), мама — учительница французского, а по воскресеньям они пьют чай с шоколадным тортом."
+  },
+  {
+    id: "fr_read_a0_6",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Вечер дома",
+    readingTitle: "Un soir calme à la maison",
+    readingText: "Il est huit heures du soir. Dehors, la lune et les étoiles brillent dans le ciel noir. Dans le salon, mon grand-père écoute la radio sur une chaise confortable. Moi, je lis un livre facile avec ma sœur Emma.",
+    readingTranslation: "Сейчас восемь часов вечера. На улице луна и звёзды сияют на чёрном небе. В гостиной мой дедушка слушает радио на удобном стуле. А я читаю лёгкую книгу со своей сестрой Эммой.",
+    prompt: "Что делает дедушка в восемь часов вечера?",
+    options: [
+      "Слушает радио в гостиной",
+      "Спит в спальне на кровати",
+      "Читает газету в саду",
+      "Готовит ужин на кухне"
+    ],
+    correct: 0,
+    explanation: "«Dans le salon, mon grand-père écoute la radio» — В гостиной мой дедушка слушает радио."
   }
 ];
 

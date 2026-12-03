@@ -4566,13 +4566,15 @@
     }
 
     .shop-tabs-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 7px;
       flex-shrink: 0;
     }
 
     .shop-tab-btn {
+      flex: 1 1 calc(33.333% - 7px);
+      min-width: 92px;
       background: var(--bg-surface);
       border: 2px solid var(--border-color);
       box-shadow: 0 3px 0 var(--shadow-color);
@@ -4814,6 +4816,147 @@
       background-color: #09061a !important;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23030712'/%3E%3Cstop offset='50%25' stop-color='%231e1b4b'/%3E%3Cstop offset='100%25' stop-color='%234c1d95'/%3E%3C/linearGradient%3E%3CradialGradient id='neb' cx='30%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ec4899' stop-opacity='0.35'/%3E%3Cstop offset='60%25' stop-color='%2338bdf8' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='320' height='120' fill='url(%23g)'/%3E%3Crect width='320' height='120' fill='url(%23neb)'/%3E%3Ccircle cx='258' cy='48' r='18' fill='%23c084fc'/%3E%3Ccircle cx='253' cy='43' r='16' fill='%23818cf8' opacity='0.55'/%3E%3Cellipse cx='258' cy='49' rx='32' ry='7' transform='rotate(-18 258 49)' fill='none' stroke='%23fde047' stroke-width='2.6' opacity='0.88'/%3E%3Cpath d='M52 24 L86 38' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' opacity='0.8'/%3E%3Ccircle cx='86' cy='38' r='2' fill='%23ffffff'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='22' r='1.5'/%3E%3Ccircle cx='120' cy='18' r='1.8'/%3E%3Ccircle cx='178' cy='32' r='1.3' opacity='0.8'/%3E%3Ccircle cx='206' cy='82' r='1.6'/%3E%3Ccircle cx='138' cy='88' r='1.2' opacity='0.75'/%3E%3Ccircle cx='66' cy='76' r='1.5'/%3E%3Ccircle cx='298' cy='88' r='1.4'/%3E%3C/g%3E%3C/svg%3E") !important;
+    }
+    /* ==========================================================================
+       12.6. NICKNAME HIGHLIGHTS & GRADIENTS
+       ========================================================================== */
+    @keyframes nickShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .nick-glow:not(input) {
+      width: fit-content;
+      max-width: 100%;
+      padding: 1px 3px;
+      margin: -1px -3px;
+      background-clip: text !important;
+      -webkit-background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+      font-weight: 900;
+      background-size: 240% 100%;
+      animation: nickShimmer 4.5s ease-in-out infinite;
+    }
+
+    .has-banner .nick-glow:not(input) {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
+    }
+
+    /* 1. Молочная терракота */
+    .nick_terracotta:not(input) {
+      background-image: linear-gradient(110deg, #fff5eb 0%, #fdba74 35%, #ea580c 68%, #fff5eb 100%);
+      filter: drop-shadow(0 0 6px rgba(234, 88, 12, 0.72)) drop-shadow(0 1px 1.5px rgba(28, 14, 6, 0.55));
+    }
+    input.nickname-input.nick_terracotta {
+      color: #ea580c;
+      border-color: #fb923c;
+      text-shadow: 0 0 8px rgba(251, 146, 60, 0.55);
+    }
+
+    /* 2. Лазурный перелив */
+    .nick_ocean_wave:not(input) {
+      background-image: linear-gradient(90deg, #38bdf8, #2dd4bf, #818cf8, #38bdf8);
+      filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.78)) drop-shadow(0 1px 1.5px rgba(10, 20, 40, 0.55));
+    }
+    input.nickname-input.nick_ocean_wave {
+      color: #0ea5e9;
+      border-color: #38bdf8;
+      text-shadow: 0 0 9px rgba(56, 189, 248, 0.6);
+    }
+
+    /* 3. Испанский градиент */
+    .nick_spain:not(input) {
+      background-image: linear-gradient(90deg, #ef4444 0%, #facc15 50%, #ef4444 100%);
+      filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.72)) drop-shadow(0 1px 1.5px rgba(69, 10, 10, 0.6));
+    }
+    input.nickname-input.nick_spain {
+      color: #dc2626;
+      border-color: #f59e0b;
+      text-shadow: 0 0 9px rgba(250, 204, 21, 0.75);
+    }
+
+    /* 4. Парижский триколор */
+    .nick_france:not(input) {
+      background-image: linear-gradient(90deg, #3b82f6 0%, #f8fafc 48%, #f43f5e 100%);
+      filter: drop-shadow(0 0 7px rgba(96, 165, 250, 0.75)) drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.62));
+    }
+    input.nickname-input.nick_france {
+      color: #2563eb;
+      border-color: #60a5fa;
+      text-shadow: 0 0 9px rgba(244, 63, 94, 0.5);
+    }
+
+    /* 5. Изумрудная волна */
+    .nick_emerald_pulse:not(input) {
+      background-image: linear-gradient(90deg, #10b981, #a3e635, #34d399, #10b981);
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.82)) drop-shadow(0 1px 1.5px rgba(4, 30, 20, 0.58));
+    }
+    input.nickname-input.nick_emerald_pulse {
+      color: #10b981;
+      border-color: #34d399;
+      text-shadow: 0 0 9px rgba(16, 185, 129, 0.6);
+    }
+
+    /* 6. Золото Кастилии */
+    .nick_sunset_gold:not(input) {
+      background-image: linear-gradient(110deg, #fef08a 0%, #f59e0b 35%, #fffbeb 50%, #d97706 72%, #fef08a 100%);
+      filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.85)) drop-shadow(0 1px 1.5px rgba(69, 26, 3, 0.62));
+    }
+    input.nickname-input.nick_sunset_gold {
+      color: #d97706;
+      border-color: #fbbf24;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
+    }
+
+    /* 7. Кибер-аметист */
+    .nick_cyber_neon:not(input) {
+      background-image: linear-gradient(90deg, #f472b6, #a855f7, #22d3ee, #f472b6);
+      filter: drop-shadow(0 0 9px rgba(192, 132, 252, 0.88)) drop-shadow(0 1px 1.5px rgba(24, 10, 46, 0.55));
+    }
+    input.nickname-input.nick_cyber_neon {
+      color: #a855f7;
+      border-color: #c084fc;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+    }
+
+    /* 8. Радужная фиеста */
+    .nick_rainbow:not(input) {
+      background-image: linear-gradient(90deg, #ff4d4d, #ffa64d, #ffe44d, #4dff88, #4dd2ff, #a64dff, #ff4da6, #ff4d4d);
+      background-size: 300% 100%;
+      animation: nickShimmer 5.5s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55)) drop-shadow(0 1px 1.5px rgba(15, 10, 20, 0.62));
+    }
+    input.nickname-input.nick_rainbow {
+      color: #ec4899;
+      border-color: #f472b6;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+    }
+
+    .shop-nick-preview-box {
+      min-width: 64px;
+      max-width: 96px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .shop-nick-preview-sample {
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     /* ==========================================================================
        13. ANSWER EFFECTS LAYER (SPARKS, CONFETTI, LIGHTNING, FIREWORKS)
@@ -6220,6 +6363,10 @@
           <span class="player-cosmetic-label">🎨 Баннер</span>
           <span id="pp-cosmetic-banner" class="player-cosmetic-val empty">Обычный</span>
         </div>
+        <div class="player-cosmetic-row">
+          <span class="player-cosmetic-label">🌟 Подсветка ника</span>
+          <span id="pp-cosmetic-nickname" class="player-cosmetic-val empty">Обычный</span>
+        </div>
       </div>
 
       <div id="pp-guest-note" class="history-summary-pill" style="text-align:center; display:none;">
@@ -6333,12 +6480,13 @@
         <button type="button" id="btn-buy-freeze" class="shop-btn-mini buy">50 🪙</button>
       </div>
 
-      <!-- 4 вкладки: Титулы / Рамки / Эффекты / Баннеры -->
+      <!-- 5 вкладок: Титулы / Рамки / Эффекты / Баннеры / Ники -->
       <div class="shop-tabs-row" id="shop-tabs-row">
         <button type="button" class="shop-tab-btn selected" data-shoptab="titles">🏷️ Титулы</button>
         <button type="button" class="shop-tab-btn" data-shoptab="frames">🖼️ Рамки</button>
         <button type="button" class="shop-tab-btn" data-shoptab="effects">✨ Эффекты</button>
         <button type="button" class="shop-tab-btn" data-shoptab="banners">🎨 Баннеры</button>
+        <button type="button" class="shop-tab-btn" data-shoptab="nicknames">🌟 Ники</button>
       </div>
 
       <div id="shop-items-list" class="history-list"></div>
@@ -10200,7 +10348,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         avatarData: state.profile.avatarData,
         equippedTitle: state.economy ? state.economy.equippedTitle : null,
         equippedFrame: state.economy ? state.economy.equippedFrame : null,
-        equippedBanner: state.economy ? state.economy.equippedBanner : null
+        equippedBanner: state.economy ? state.economy.equippedBanner : null,
+        equippedNickname: state.economy ? state.economy.equippedNickname : null
       };
     }
     function saveProfileToStorage() {
@@ -11074,10 +11223,12 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
       if (state.isHost) {
         el.slotHostTitle.textContent = myProf.nickname;
+        if (typeof applyNicknameClass === "function") applyNicknameClass(el.slotHostTitle, myProf.equippedNickname);
         renderAvatarInto(el.slotHostAvatar, myProf.avatarType, myProf.avatarData, "👑");
         el.slotHostState.textContent = hostOnline ? "Ты (Хост) ✓" : "Подключение...";
 
         el.slotGuestTitle.textContent = guestOnline ? oppProf.nickname : "Друг (Гость)";
+        if (typeof applyNicknameClass === "function") applyNicknameClass(el.slotGuestTitle, guestOnline ? oppProf.equippedNickname : null);
         renderAvatarInto(
           el.slotGuestAvatar,
           guestOnline ? oppProf.avatarType : "emoji",
@@ -11093,6 +11244,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
       } else {
         el.slotHostTitle.textContent = hostOnline ? oppProf.nickname : "Создатель комнаты";
+        if (typeof applyNicknameClass === "function") applyNicknameClass(el.slotHostTitle, hostOnline ? oppProf.equippedNickname : null);
         renderAvatarInto(
           el.slotHostAvatar,
           hostOnline ? oppProf.avatarType : "emoji",
@@ -11102,6 +11254,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         el.slotHostState.textContent = hostOnline ? "Пригласил тебя ✓" : "Ожидание хоста...";
 
         el.slotGuestTitle.textContent = myProf.nickname;
+        if (typeof applyNicknameClass === "function") applyNicknameClass(el.slotGuestTitle, myProf.equippedNickname);
         renderAvatarInto(el.slotGuestAvatar, myProf.avatarType, myProf.avatarData, "🧑");
         el.slotGuestState.textContent = state.guestSentReady ? "Готов к бою! ✓" : "Настройка профиля";
       }
@@ -11122,7 +11275,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           avatarType: prof.avatarType,
           avatarData: prof.avatarData,
           equippedTitle: prof.equippedTitle,
-          equippedFrame: prof.equippedFrame
+          equippedFrame: prof.equippedFrame,
+          equippedBanner: prof.equippedBanner,
+          equippedNickname: prof.equippedNickname
         }
       });
     }
@@ -11162,7 +11317,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         avatarData: validData,
         equippedTitle: typeof prof.equippedTitle === "string" ? prof.equippedTitle : null,
         equippedFrame: typeof prof.equippedFrame === "string" ? prof.equippedFrame : null,
-        equippedBanner: typeof prof.equippedBanner === "string" ? prof.equippedBanner : null
+        equippedBanner: typeof prof.equippedBanner === "string" ? prof.equippedBanner : null,
+        equippedNickname: typeof prof.equippedNickname === "string" ? prof.equippedNickname : null
       };
 
       if (state.matchStarted) {
@@ -13442,6 +13598,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       const cosFrameEl = document.getElementById("pp-cosmetic-frame");
       const cosEffectEl = document.getElementById("pp-cosmetic-effect");
       const cosBannerEl = document.getElementById("pp-cosmetic-banner");
+      const cosNicknameEl = document.getElementById("pp-cosmetic-nickname");
       const guestNoteEl = document.getElementById("pp-guest-note");
       const btnSharePp = document.getElementById("btn-share-pp");
 
@@ -13462,6 +13619,11 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         return SHOP_CATALOG.banners.find(b => b.id === bannerId) || null;
       }
 
+      function getNicknameMeta(nickId) {
+        if (!nickId || typeof SHOP_CATALOG === "undefined" || !Array.isArray(SHOP_CATALOG.nicknames)) return null;
+        return SHOP_CATALOG.nicknames.find(n => n.id === nickId) || null;
+      }
+
       function renderProfileData(data, isGuestOnly = false) {
         const nickname = data.nickname || data.player_name || "Amigo";
         const avatarType = data.avatar_type === "image" ? "image" : "emoji";
@@ -13474,6 +13636,9 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         }
 
         nameEl.textContent = nickname;
+        if (typeof applyNicknameClass === "function") {
+          applyNicknameClass(nameEl, data.equipped_nickname || null);
+        }
         applyCosmeticTitleBadge(titleBadgeEl, data.equipped_title || null);
 
         if (isGuestOnly) {
@@ -13544,14 +13709,33 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             cosBannerEl.classList.add("empty");
           }
         }
+
+        if (cosNicknameEl) {
+          const nickMeta = getNicknameMeta(data.equipped_nickname || null);
+          if (nickMeta) {
+            cosNicknameEl.textContent = `${nickMeta.icon || "🌟"} ${nickMeta.label}`;
+            cosNicknameEl.classList.remove("empty");
+          } else {
+            cosNicknameEl.textContent = "Обычный";
+            cosNicknameEl.classList.add("empty");
+          }
+        }
       }
 
       async function fetchProfileById(client, userId) {
         let res = await client
           .from("profiles")
-          .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_effect, equipped_banner")
+          .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_effect, equipped_banner, equipped_nickname")
           .eq("id", userId)
           .maybeSingle();
+
+        if (res.error) {
+          res = await client
+            .from("profiles")
+            .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_effect, equipped_banner")
+            .eq("id", userId)
+            .maybeSingle();
+        }
 
         if (res.error) {
           res = await client
@@ -13646,7 +13830,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         renderProfileData(initialRow, !hasFullStats && isGuestKey);
         modal.classList.add("open");
 
-        if (!isGuestKey && (!hasFullStats || initialRow.equipped_effect === undefined || initialRow.equipped_banner === undefined)) {
+        if (!isGuestKey && (!hasFullStats || initialRow.equipped_effect === undefined || initialRow.equipped_banner === undefined || initialRow.equipped_nickname === undefined)) {
           const client = ensureSupabaseClient();
           if (!client) return;
           try {
@@ -13684,7 +13868,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           equipped_title: state.economy ? state.economy.equippedTitle : null,
           equipped_frame: state.economy ? state.economy.equippedFrame : null,
           equipped_effect: state.economy ? state.economy.equippedEffect : null,
-          equipped_banner: state.economy ? state.economy.equippedBanner : null
+          equipped_banner: state.economy ? state.economy.equippedBanner : null,
+          equipped_nickname: state.economy ? state.economy.equippedNickname : null
         });
       });
     })();
@@ -13713,7 +13898,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         try {
           let { data, error } = await client
             .from("profiles")
-            .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_banner")
+            .select("id, nickname, avatar_type, avatar_data, elo, xp, wins, losses, equipped_title, equipped_frame, equipped_banner, equipped_nickname")
             .order("elo", { ascending: false })
             .order("wins", { ascending: false })
             .limit(20);
@@ -13778,6 +13963,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
          const name = document.createElement("span");
          name.className = "leaderboard-name";
          name.textContent = (row.nickname || "Amigo") + (isMe ? " (Ты)" : "");
+         if (typeof applyNicknameClass === "function") applyNicknameClass(name, row.equipped_nickname);
          info.appendChild(name);
 
          const titleMeta = typeof getTitleMeta === "function" ? getTitleMeta(row.equipped_title) : null;
@@ -14144,7 +14330,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         try {
           let { data, error } = await client
             .from("daily_results")
-            .select("player_key, player_name, avatar_type, avatar_data, equipped_title, equipped_frame, equipped_banner, correct_count, time_ms, streak")
+            .select("player_key, player_name, avatar_type, avatar_data, equipped_title, equipped_frame, equipped_banner, equipped_nickname, correct_count, time_ms, streak")
             .eq("day_key", dbDayKey)
             .order("correct_count", { ascending: false })
             .order("time_ms", { ascending: true })
@@ -14221,6 +14407,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
        const name = document.createElement("span");
        name.className = "leaderboard-name";
        name.textContent = (row.player_name || "Игрок") + (isMe ? " (Ты)" : "");
+       if (typeof applyNicknameClass === "function") applyNicknameClass(name, row.equipped_nickname);
        info.appendChild(name);
 
        const titleMeta = typeof getTitleMeta === "function" ? getTitleMeta(row.equipped_title) : null;
@@ -14273,6 +14460,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
             equipped_title: prof.equippedTitle || null,
             equipped_frame: prof.equippedFrame || null,
             equipped_banner: prof.equippedBanner || null,
+            equipped_nickname: prof.equippedNickname || null,
             correct_count: correctCount,
             time_ms: Math.max(100, Math.round(timeMs)),
             pattern,
@@ -14280,6 +14468,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
           };
           let { error } = await client.from("daily_results").insert(insertRow);
           if (error && error.code !== "23505") {
+            delete insertRow.equipped_nickname;
             delete insertRow.equipped_banner;
             const retry = await client.from("daily_results").insert(insertRow);
             error = retry.error;
@@ -16176,11 +16365,25 @@ loadDailyLeaderboard(dayKey, saveErr);
         { id: "banner_lavender", icon: "🪻", label: "Лавандовый вечер", price: 260, desc: "Закатные фиолетовые холмы и сумерки" },
         { id: "banner_aurora", icon: "🌌", label: "Северное сияние", price: 320, desc: "Арктическая ночь, сияние и горные пики" },
         { id: "banner_cosmos", icon: "🪐", label: "Дальний космос", price: 420, desc: "Туманность, планета с кольцами и комета" }
+      ],
+      nicknames: [
+        { id: "nick_terracotta", icon: "🏺", label: "Молочная терракота", price: 70, desc: "Тёплый кремово-терракотовый перелив и мягкое свечение" },
+        { id: "nick_ocean_wave", icon: "🌊", label: "Лазурный перелив", price: 110, desc: "Переливающаяся волна бирюзы и голубого неона" },
+        { id: "nick_spain", icon: "🇪🇸", label: "Испанский градиент", price: 150, desc: "Пылающий ало-золотой градиент с тёплым отблеском" },
+        { id: "nick_france", icon: "🇫🇷", label: "Парижский триколор", price: 150, desc: "Элегантный перелив синего, жемчужно-белого и алого" },
+        { id: "nick_emerald_pulse", icon: "💚", label: "Изумрудная волна", price: 190, desc: "Яркий изумрудно-лаймовый неоновый перелив" },
+        { id: "nick_sunset_gold", icon: "👑", label: "Золото Кастилии", price: 240, desc: "Сияющий перелив жидкого золота и шафрана" },
+        { id: "nick_cyber_neon", icon: "🔮", label: "Кибер-аметист", price: 280, desc: "Неоновый перелив фуксии, фиолетового и циана" },
+        { id: "nick_rainbow", icon: "🌈", label: "Радужная фиеста", price: 360, desc: "Плавный бегущий радужный спектр со свечением" }
       ]
     };
 
     const FRAME_CLASSES = ["frame_reindeer_lights", "frame_bronze", "frame_gold", "frame_neon", "frame_winter", "frame_fire", "frame_sombrero", "frame_beret", "frame_laurel", "frame_crown"];
     const BANNER_CLASSES = ["banner_winter", "banner_spain", "banner_night", "banner_lavender", "banner_aurora", "banner_cosmos"];
+    const NICKNAME_CLASSES = [
+      "nick_terracotta", "nick_ocean_wave", "nick_spain", "nick_france",
+      "nick_emerald_pulse", "nick_sunset_gold", "nick_cyber_neon", "nick_rainbow"
+    ];
 
     function playAnswerEffect(effectId, anchorEl = null) {
       if (!effectId) return;
@@ -16407,6 +16610,7 @@ loadDailyLeaderboard(dayKey, saveErr);
       equippedFrame: null,
       equippedEffect: null,
       equippedBanner: null,
+      equippedNickname: null,
       streakFreezes: 0,
       botCoinsToday: 0,
       botDailyLimit: 50,
@@ -16432,6 +16636,14 @@ loadDailyLeaderboard(dayKey, saveErr);
       BANNER_CLASSES.forEach(cls => cardEl.classList.remove(cls));
       if (bannerId && BANNER_CLASSES.includes(bannerId)) {
         cardEl.classList.add("has-banner", bannerId);
+      }
+    }
+    function applyNicknameClass(targetEl, nickId) {
+      if (!targetEl) return;
+      targetEl.classList.remove("nick-glow");
+      NICKNAME_CLASSES.forEach(cls => targetEl.classList.remove(cls));
+      if (nickId && NICKNAME_CLASSES.includes(nickId)) {
+        targetEl.classList.add("nick-glow", nickId);
       }
     }
 
@@ -16487,6 +16699,8 @@ loadDailyLeaderboard(dayKey, saveErr);
       const lobbyProfileCard = document.querySelector("#screen-lobby .profile-card");
       applyBannerClass(lobbyProfileCard, state.economy.equippedBanner);
       applyFrameClass(el.profileAvatarDisplay, state.economy.equippedFrame);
+      applyNicknameClass(el.nicknameInput, state.economy.equippedNickname);
+      applyNicknameClass(el.guestNicknameInput, state.economy.equippedNickname);
       applyCosmeticTitleBadge(document.getElementById("profile-equipped-title"), state.economy.equippedTitle);
 
       if (state.matchStarted) {
@@ -16497,6 +16711,7 @@ loadDailyLeaderboard(dayKey, saveErr);
     function updateDuelCosmeticsUI() {
       applyFrameClass(el.playerHudAvatar, state.economy.equippedFrame);
       applyBannerClass(el.combatantPlayer, state.economy.equippedBanner);
+      applyNicknameClass(el.playerNameLabel, state.economy.equippedNickname);
       const myTitleEl = document.getElementById("player-duel-title");
       const myMeta = getTitleMeta(state.economy.equippedTitle);
       if (myTitleEl) {
@@ -16510,6 +16725,7 @@ loadDailyLeaderboard(dayKey, saveErr);
 
       applyFrameClass(el.botHudAvatar, state.opponentProfile.equippedFrame || null);
       applyBannerClass(el.combatantBot, state.opponentProfile.equippedBanner || null);
+      applyNicknameClass(el.botNameLabel, state.opponentProfile.equippedNickname || null);
       const oppTitleEl = document.getElementById("bot-duel-title");
       const oppMeta = getTitleMeta(state.opponentProfile.equippedTitle || null);
       if (oppTitleEl) {
@@ -16527,6 +16743,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         state.economy = {
           loaded: false, coins: 0, ownedItems: [], equippedTitle: null,
           equippedFrame: null, equippedEffect: null, equippedBanner: null,
+          equippedNickname: null,
           streakFreezes: 0, botCoinsToday: 0, botDailyLimit: 50, claimedAchievements: []
         };
         updateEconomyUI();
@@ -16550,6 +16767,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         state.economy.equippedFrame = data.equipped_frame || null;
         state.economy.equippedEffect = data.equipped_effect || null;
         state.economy.equippedBanner = data.equipped_banner || null;
+        state.economy.equippedNickname = data.equipped_nickname || null;
         state.economy.streakFreezes = Number(data.streak_freezes) || 0;
         state.economy.botCoinsToday = Number(data.bot_coins_today) || 0;
         state.economy.botDailyLimit = Number(data.bot_daily_limit) || 50;
@@ -16677,6 +16895,7 @@ loadDailyLeaderboard(dayKey, saveErr);
       let previewTitleId = null;
       let previewFrameId = null;
       let previewBannerId = null;
+      let previewNicknameId = null;
 
       function renderPreview() {
         renderAvatarInto(previewAv, state.profile.avatarType, state.profile.avatarData, "🦊");
@@ -16684,10 +16903,12 @@ loadDailyLeaderboard(dayKey, saveErr);
         const showFrame = previewFrameId !== null ? previewFrameId : state.economy.equippedFrame;
         const showTitle = previewTitleId !== null ? previewTitleId : state.economy.equippedTitle;
         const showBanner = previewBannerId !== null ? previewBannerId : state.economy.equippedBanner;
+        const showNickname = previewNicknameId !== null ? previewNicknameId : state.economy.equippedNickname;
         applyFrameClass(previewAv, showFrame);
         applyBannerClass(previewCard, showBanner);
+        applyNicknameClass(previewName, showNickname);
         applyCosmeticTitleBadge(previewTitle, showTitle);
-        btnResetPreview.style.display = (previewTitleId !== null || previewFrameId !== null || previewBannerId !== null)
+        btnResetPreview.style.display = (previewTitleId !== null || previewFrameId !== null || previewBannerId !== null || previewNicknameId !== null)
           ? "inline-block"
           : "none";
       }
@@ -16727,9 +16948,15 @@ loadDailyLeaderboard(dayKey, saveErr);
         state.economy.equippedFrame = data.equipped_frame || null;
         state.economy.equippedEffect = data.equipped_effect || null;
         state.economy.equippedBanner = data.equipped_banner || null;
+        if (data.equipped_nickname !== undefined) {
+          state.economy.equippedNickname = data.equipped_nickname || null;
+        } else if (slot === "nickname") {
+          state.economy.equippedNickname = itemId || null;
+        }
         previewTitleId = null;
         previewFrameId = null;
         previewBannerId = null;
+        previewNicknameId = null;
         updateEconomyUI();
         renderPreview();
         renderShopItems();
@@ -16747,7 +16974,9 @@ loadDailyLeaderboard(dayKey, saveErr);
           ? SHOP_CATALOG.frames
           : activeTab === "effects"
           ? SHOP_CATALOG.effects
-          : SHOP_CATALOG.banners;
+          : activeTab === "banners"
+          ? SHOP_CATALOG.banners
+          : SHOP_CATALOG.nicknames;
 
         list.forEach(item => {
           const isSpecial = item.rarity === "special";
@@ -16759,7 +16988,9 @@ loadDailyLeaderboard(dayKey, saveErr);
             ? state.economy.equippedFrame === item.id
             : activeTab === "effects"
             ? state.economy.equippedEffect === item.id
-            : state.economy.equippedBanner === item.id;
+            : activeTab === "banners"
+            ? state.economy.equippedBanner === item.id
+            : state.economy.equippedNickname === item.id;
 
           const card = document.createElement("div");
           card.className = `shop-item-card${isEquipped ? " equipped" : ""}`;
@@ -16785,6 +17016,14 @@ loadDailyLeaderboard(dayKey, saveErr);
             const swatch = document.createElement("div");
             swatch.className = `shop-banner-swatch ${item.id}`;
             left.appendChild(swatch);
+          } else if (activeTab === "nicknames") {
+            const nickBox = document.createElement("div");
+            nickBox.className = "shop-nick-preview-box";
+            const nickSample = document.createElement("span");
+            nickSample.className = `shop-nick-preview-sample nick-glow ${item.id}`;
+            nickSample.textContent = (state.profile.nickname || "Amigo").trim().slice(0, 10);
+            nickBox.appendChild(nickSample);
+            left.appendChild(nickBox);
           }
 
           const info = document.createElement("div");
@@ -16816,6 +17055,9 @@ loadDailyLeaderboard(dayKey, saveErr);
             } else if (activeTab === "banners") {
               previewBannerId = item.id;
               renderPreview();
+            } else if (activeTab === "nicknames") {
+              previewNicknameId = item.id;
+              renderPreview();
             } else {
               soundFX.correct();
               playAnswerEffect(item.id, modal.querySelector(".modal-card"));
@@ -16829,7 +17071,9 @@ loadDailyLeaderboard(dayKey, saveErr);
             ? "frame"
             : activeTab === "effects"
             ? "effect"
-            : "banner";
+            : activeTab === "banners"
+            ? "banner"
+            : "nickname";
 
           if (isEquipped) {
             const btnUnequip = document.createElement("button");
@@ -16865,6 +17109,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         previewTitleId = null;
         previewFrameId = null;
         previewBannerId = null;
+        previewNicknameId = null;
         modal.classList.add("open");
         renderShopItems();
         await loadMyEconomy();
@@ -16885,6 +17130,7 @@ loadDailyLeaderboard(dayKey, saveErr);
         previewTitleId = null;
         previewFrameId = null;
         previewBannerId = null;
+        previewNicknameId = null;
         renderPreview();
       });
       btnBuyFreeze.addEventListener("click", () => handleBuy("streak_freeze", "Заморозка серии", 50));
