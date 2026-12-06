@@ -21694,6 +21694,654 @@ explanation: "Для местоимения «vosotros» (вы, мн. ч.) гл�
     options: ["están", "es", "son", "somos"],
     correct: 2,
     explanation: "Материал, из которого сделан предмет, всегда описывается глаголом «ser» (для мн. ч. — «son»)."
+  },
+  /* ========================================================================
+     НОВЫЕ 25 ВОПРОСОВ: УРОВЕНЬ A0 (tier: 0)
+     10 translate + 5 grammar + 3 visual + 4 audio + 2 builder + 1 reading
+     ======================================================================== */
+  {
+    id: "a0_749",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-испански называется «Олень»?",
+    options: ["El ciervo", "El lobo", "El zorro", "El conejo"],
+    correct: 0,
+    explanation: "«El ciervo» — олень."
+  },
+  {
+    id: "a0_750",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Что означает слово «El cocodrilo»?",
+    options: ["Черепаха", "Крокодил", "Ящерица", "Змея"],
+    correct: 1,
+    explanation: "«El cocodrilo» — крокодил."
+  },
+  {
+    id: "a0_751",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-испански будет «Голубь»?",
+    options: ["El loro", "El pato", "La paloma", "El búho"],
+    correct: 2,
+    explanation: "«La paloma» — голубь (женского рода)."
+  },
+  {
+    id: "a0_752",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело",
+    prompt: "Что означает слово «Los labios»?",
+    options: ["Зубы", "Щёки", "Глаза", "Губы"],
+    correct: 3,
+    explanation: "«El labio / los labios» — губа / губы."
+  },
+  {
+    id: "a0_753",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Кухня",
+    prompt: "Как по-испански называется «Сковорода»?",
+    options: ["La sartén", "La olla", "El plato", "La taza"],
+    correct: 0,
+    explanation: "«La sartén» — сковорода (женского рода), «la olla» — кастрюля."
+  },
+  {
+    id: "a0_754",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Что означает слово «El bolsillo»?",
+    options: ["Воротник", "Карман", "Ремень", "Пуговица"],
+    correct: 1,
+    explanation: "«El bolsillo» — карман (на куртке или брюках)."
+  },
+  {
+    id: "a0_755",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Напитки",
+    prompt: "Как по-испански называют «Газировку / прохладительный напиток»?",
+    options: ["El café", "El vino", "El refresco", "El té"],
+    correct: 2,
+    explanation: "«El refresco» — прохладительный безалкогольный напиток (обычно газировка)."
+  },
+  {
+    id: "a0_756",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Овощи",
+    prompt: "Что означает слово «El pimiento» (овощ)?",
+    options: ["Огурец", "Лук", "Чеснок", "Сладкий / болгарский перец"],
+    correct: 3,
+    explanation: "«El pimiento» — овощ перец, а молотая специя перец — «la pimienta»."
+  },
+  {
+    id: "a0_757",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Как по-испански сказать «Лёгкий» (по весу, антоним к «pesado»)?",
+    options: ["Ligero", "Fácil", "Corto", "Suave"],
+    correct: 0,
+    explanation: "«Ligero» — лёгкий по весу (например, «una maleta ligera» — лёгкий чемодан)."
+  },
+  {
+    id: "a0_758",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Места",
+    prompt: "Как по-испански называется «Зоопарк»?",
+    options: ["El bosque", "El zoológico", "La granja", "El jardín"],
+    correct: 1,
+    explanation: "«El zoológico» (разговорное «el zoo») — зоопарк."
+  },
+  {
+    id: "a0_759",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Estar",
+    prompt: "Вставь правильную форму глагола «estar» для местоположения («Я сейчас в школе»):",
+    subprompt: "Yo _____ en la escuela ahora.",
+    options: ["estás", "está", "estoy", "soy"],
+    correct: 2,
+    explanation: "Для местоимения «yo» форма глагола «estar» — «estoy»."
+  },
+  {
+    id: "a0_760",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Comprar",
+    prompt: "Вставь правильную форму глагола «comprar» («Мы покупаем фрукты на рынке»):",
+    subprompt: "Los sábados nosotros _____ fruta en el mercado.",
+    options: ["compro", "compras", "compran", "compramos"],
+    correct: 3,
+    explanation: "Для местоимения «nosotros» глаголы на «-ar» получают окончание «-amos»: «compramos»."
+  },
+  {
+    id: "a0_761",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Correr",
+    prompt: "Вставь правильную форму глагола «correr» («Собака быстро бежит по саду»):",
+    subprompt: "El perro _____ rápido por el jardín.",
+    options: ["corre", "corro", "corres", "corremos"],
+    correct: 0,
+    explanation: "Для 3-го лица единственного числа («el perro») глаголы на «-er» имеют окончание «-e»: «corre»."
+  },
+  {
+    id: "a0_762",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Притяжательные",
+    prompt: "Выбери правильное притяжательное слово («наш кот»):",
+    subprompt: "_____ gato es blanco y negro.",
+    options: ["Nuestra", "Nuestro", "Nuestros", "Mis"],
+    correct: 1,
+    explanation: "«Gato» — мужской род единственного числа, поэтому «наш» будет «Nuestro»."
+  },
+  {
+    id: "a0_763",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Множественное число",
+    prompt: "Как будет «часы» (несколько штук) во множественном числе от «el reloj»?",
+    subprompt: "En la tienda hay tres _____ nuevos.",
+    options: ["relojs", "reloja", "relojes", "reloj"],
+    correct: 2,
+    explanation: "К существительным на согласную («reloj») во множественном числе добавляется «-es»: «relojes»."
+  },
+  {
+    id: "a0_764",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Природа",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <polygon points="22,76 50,34 80,34 108,76" fill="#57534e"/>
+            <path d="M50 34 Q65 44 80 34 L73 50 L65 42 L57 52 Z" fill="#ef4444"/>
+            <circle cx="65" cy="20" r="8" fill="#cbd5e1" fill-opacity="0.8"/>
+            <circle cx="74" cy="14" r="6" fill="#e2e8f0" fill-opacity="0.7"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["El volcán", "El río", "La isla", "El bosque"],
+    correct: 0,
+    explanation: "Извергающийся вулкан по-испански — «el volcán»."
+  },
+  {
+    id: "a0_765",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Праздник",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="38" y="34" width="54" height="42" rx="4" fill="#ef4444"/>
+            <rect x="34" y="28" width="62" height="12" rx="3" fill="#dc2626"/>
+            <rect x="60" y="28" width="10" height="48" fill="#fbbf24"/>
+            <rect x="38" y="50" width="54" height="8" fill="#fbbf24"/>
+            <ellipse cx="56" cy="22" rx="8" ry="5" fill="none" stroke="#fbbf24" stroke-width="3"/>
+            <ellipse cx="74" cy="22" rx="8" ry="5" fill="none" stroke="#fbbf24" stroke-width="3"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["La carta", "El regalo", "El pastel", "La bolsa"],
+    correct: 1,
+    explanation: "Коробка с бантом — подарок, «el regalo»."
+  },
+  {
+    id: "a0_766",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Здания",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="32" y="36" width="18" height="42" fill="#94a3b8"/>
+            <rect x="80" y="36" width="18" height="42" fill="#94a3b8"/>
+            <rect x="50" y="46" width="30" height="32" fill="#cbd5e1"/>
+            <polygon points="30,36 41,18 52,36" fill="#ef4444"/>
+            <polygon points="78,36 89,18 100,36" fill="#ef4444"/>
+            <path d="M58 78 V62 A7 7 0 0 1 72 62 V78 Z" fill="#78350f"/>
+          </svg>`,
+    prompt: "Какое здание изображено на картинке?",
+    options: ["La tienda", "La escuela", "El castillo", "El cine"],
+    correct: 2,
+    explanation: "Старинный замок с башнями — «el castillo»."
+  },
+  {
+    id: "a0_audio_148",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Послушай фразу и выбери правильный перевод:",
+    audioText: "El cocodrilo verde nada en el río.",
+    options: [
+      "Зелёный крокодил плывёт в реке.",
+      "Большая черепаха спит на камне.",
+      "Маленькая лягушка прыгает у озера.",
+      "Серая рыба плавает в море."
+    ],
+    correct: 0,
+    explanation: "«El cocodrilo verde nada en el río» — Зелёный крокодил плывёт в реке."
+  },
+  {
+    id: "a0_audio_149",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Вещи",
+    prompt: "Где находится кошелёк?",
+    audioText: "Mi cartera está dentro del bolsillo.",
+    options: [
+      "Внутри рюкзака",
+      "Внутри кармана",
+      "На кухонном столе",
+      "Под стулом в комнате"
+    ],
+    correct: 1,
+    explanation: "«Mi cartera está dentro del bolsillo» — Мой кошелёк находится внутри кармана."
+  },
+  {
+    id: "a0_audio_150",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Напитки",
+    prompt: "Что просит человек?",
+    audioText: "Quiero un refresco frío sin hielo, por favor.",
+    options: [
+      "Тёплый чай с лимоном, пожалуйста.",
+      "Апельсиновый сок с сахаром, пожалуйста.",
+      "Холодную газировку без льда, пожалуйста.",
+      "Стакан воды со льдом, пожалуйста."
+    ],
+    correct: 2,
+    explanation: "«Quiero un refresco frío sin hielo, por favor» — Я хочу холодный прохладительный напиток без льда, пожалуйста."
+  },
+  {
+    id: "a0_audio_151",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Выходные",
+    prompt: "Куда семья ходит по воскресеньям?",
+    audioText: "Los domingos visitamos el zoológico con los niños.",
+    options: [
+      "В кинотеатр",
+      "На ферму",
+      "В музей",
+      "В зоопарк"
+    ],
+    correct: 3,
+    explanation: "«Los domingos visitamos el zoológico con los niños» — По воскресеньям мы ходим в зоопарк с детьми."
+  },
+  {
+    id: "a0_build_52",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Покупки",
+    prompt: "Собери на испанском: «Мы покупаем жёлтые лимоны на рынке»",
+    words: ["mercado", "Compramos", "amarillos", "en", "limones", "el", "la", "amarillas"],
+    answer: ["Compramos", "limones", "amarillos", "en", "el", "mercado"],
+    explanation: "«Compramos limones amarillos en el mercado» — «limones» мужского рода во мн. ч. («amarillos»)."
+  },
+  {
+    id: "a0_build_53",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Животные",
+    prompt: "Собери на испанском: «Большой слон пьёт холодную воду»",
+    words: ["fría", "El", "agua", "bebe", "elefante", "grande", "frío", "come"],
+    answer: ["El", "elefante", "grande", "bebe", "agua", "fría"],
+    explanation: "«El elefante grande bebe agua fría» — существительное «agua» женского рода («agua fría»)."
+  },
+  {
+    id: "read_vf_a0_103",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Verdadero o Falso",
+    readingTitle: "Una visita al zoológico",
+    readingText: "Hoy es sábado y voy al zoológico con mis dos amigos. El cielo está despejado y hace calor. Primero vemos un elefante gris muy grande y tres jirafas altas. Después miramos unos loros verdes y un cocodrilo tranquilo en el agua. Antes de salir compramos tres refrescos fríos.",
+    readingTranslation: "Сегодня суббота, и я иду в зоопарк с двумя своими друзьями. Небо ясное, и на улице жарко. Сначала мы видим очень большого серого слона и трёх высоких жирафов. Потом мы смотрим на зелёных попугаев и спокойного крокодила в воде. Перед уходом мы покупаем три холодных газировки.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Герой пошёл в зоопарк в субботу с двумя друзьями.", isTrue: true },
+      { text: "На улице холодно и идёт сильный дождь.", isTrue: false },
+      { text: "В зоопарке они увидели слона, жирафов, попугаев и крокодила.", isTrue: true },
+      { text: "Перед выходом друзья купили горячий чай.", isTrue: false }
+    ],
+    explanation: "Они пошли в субботу в жаркую ясную погоду («hace calor»), увидели слона, жирафов, попугаев и крокодила, а перед уходом купили холодные прохладительные напитки («refrescos fríos»)."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 25 ВОПРОСОВ: УРОВЕНЬ A1 (tier: 1)
+     8 translate + 7 grammar + 3 visual + 4 audio + 2 builder + 1 reading
+     ======================================================================== */
+  {
+    id: "a1_376",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город",
+    prompt: "Где в Испании покупают свежую рыбу и морепродукты — что такое «La pescadería»?",
+    options: ["Рыбный магазин", "Мясная лавка", "Булочная", "Аптека"],
+    correct: 0,
+    explanation: "«La pescadería» — рыбный магазин / рыбная лавка (от «el pescado» — рыба)."
+  },
+  {
+    id: "a1_377",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Техника",
+    prompt: "Что означает слово «Los auriculares»?",
+    options: ["Клавиатура", "Наушники", "Зарядка", "Колонки"],
+    correct: 1,
+    explanation: "«Los auriculares» — наушники (обычно во множественном числе)."
+  },
+  {
+    id: "a1_378",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Город",
+    prompt: "Что означает слово «El ayuntamiento» в центре испанского города?",
+    options: ["Университет", "Музей", "Мэрия / ратуша", "Супермаркет"],
+    correct: 2,
+    explanation: "«El ayuntamiento» — мэрия, городская ратуша."
+  },
+  {
+    id: "a1_379",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто лечит домашних животных — как по-испански «Ветеринар»?",
+    options: ["El médico", "El enfermero", "El bombero", "El veterinario"],
+    correct: 3,
+    explanation: "«El veterinario / la veterinaria» — ветеринар."
+  },
+  {
+    id: "a1_380",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Дом и быт",
+    prompt: "Что означает выражение «Poner la mesa»?",
+    options: [
+      "Накрывать на стол",
+      "Убирать со стола",
+      "Покупать новый стол",
+      "Садиться за стол"
+    ],
+    correct: 0,
+    explanation: "«Poner la mesa» — накрывать на стол (расставлять тарелки и приборы), а убирать со стола — «quitar la mesa»."
+  },
+  {
+    id: "a1_381",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Числительные",
+    prompt: "Какое число означает слово «Trescientos»?",
+    options: ["30", "300", "130", "3000"],
+    correct: 1,
+    explanation: "«Trescientos» — триста (300)."
+  },
+  {
+    id: "a1_382",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Наречия",
+    prompt: "Что означает выражение «A menudo»?",
+    options: ["Редко", "Никогда", "Часто", "Позавчера"],
+    correct: 2,
+    explanation: "«A menudo» переводится как «часто» (синоним «con frecuencia»)."
+  },
+  {
+    id: "a1_383",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Техника",
+    prompt: "Что такое «La pantalla» у смартфона или компьютера?",
+    options: ["Батарея", "Кнопка", "Корпус", "Экран"],
+    correct: 3,
+    explanation: "«La pantalla» — экран или дисплей."
+  },
+  {
+    id: "a1_384",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Сравнение с числами",
+    prompt: "Выбери правильный предлог перед числом в значении «более тридцати»:",
+    subprompt: "En mi estantería hay más _____ treinta libros.",
+    options: ["de", "que", "como", "por"],
+    correct: 0,
+    explanation: "Перед числительными в конструкциях «más de ...» (более) и «menos de ...» (менее) всегда ставится «de», а не «que»."
+  },
+  {
+    id: "a1_385",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Servir",
+    prompt: "Выбери правильную форму глагола «servir» (подавать / обслуживать, e→i):",
+    subprompt: "En este restaurante el camarero _____ la comida muy rápido.",
+    options: ["serve", "sirve", "sirvo", "servimos"],
+    correct: 1,
+    explanation: "В глаголе «servir» ударная «e» в корне меняется на «i»: «él sirve»."
+  },
+  {
+    id: "a1_386",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глагол Probar",
+    prompt: "Выбери правильную форму глагола «probar» (пробовать, o→ue):",
+    subprompt: "Cuando viajo, yo siempre _____ los platos típicos.",
+    options: ["probo", "pruebas", "pruebo", "probamos"],
+    correct: 2,
+    explanation: "В глаголе «probar» корневая «o» переходит в «ue»: «yo pruebo»."
+  },
+  {
+    id: "a1_387",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Навык (Saber)",
+    prompt: "Какой глагол нужен, чтобы спросить об умении/навыке («Ты умеешь играть на гитаре?»):",
+    subprompt: "¿_____ tú tocar la guitarra?",
+    options: ["Conoces", "Tienes", "Eres", "Sabes"],
+    correct: 3,
+    explanation: "Приобретённые умения и навыки («уметь что-то делать») в испанском выражаются глаголом «saber + инфинитив»."
+  },
+  {
+    id: "a1_388",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Согласование Demasiado",
+    prompt: "Выбери правильную форму слова «слишком много» перед «maletas» (чемоданы — ж. р., мн. ч.):",
+    subprompt: "No lleves _____ maletas para un viaje de tres días.",
+    options: ["demasiadas", "demasiado", "demasiados", "muy"],
+    correct: 0,
+    explanation: "Перед существительным «demasiado» согласуется в роде и числе: «las maletas» → «demasiadas maletas»."
+  },
+  {
+    id: "a1_389",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Согласование Todo",
+    prompt: "Выбери правильную форму («Каждое утро я бегаю в парке»):",
+    subprompt: "_____ las mañanas corro media hora en el parque.",
+    options: ["Todos", "Todas", "Todo", "Toda"],
+    correct: 1,
+    explanation: "«Las mañanas» — женский род множественного числа, поэтому «Todas las mañanas»."
+  },
+  {
+    id: "a1_390",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Передвижение",
+    prompt: "Вставь правильный предлог («Я иду на работу пешком»):",
+    subprompt: "Hoy no cojo el autobús, voy al trabajo _____ pie.",
+    options: ["en", "con", "a", "por"],
+    correct: 2,
+    explanation: "С видами транспорта используется «en» («en autobús»), но для ходьбы пешком — «a pie»."
+  },
+  {
+    id: "a1_391",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="36" y2="59" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="77" y2="63" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Son las ocho y veinte",
+      "Son las cuatro y cuarenta",
+      "Son las ocho menos veinte",
+      "Son las nueve y veinte"
+    ],
+    correct: 0,
+    explanation: "Часовая стрелка чуть за 8, минутная на 4 (20 минут) — «Son las ocho y veinte»."
+  },
+  {
+    id: "a1_392",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Музей",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="38" fill="#1e293b" stroke="#ef4444" stroke-width="6"/>
+            <rect x="36" y="40" width="38" height="24" rx="4" fill="#cbd5e1"/>
+            <rect x="46" y="34" width="18" height="7" rx="2" fill="#94a3b8"/>
+            <circle cx="55" cy="52" r="7" fill="#0f172a"/>
+            <line x1="30" y1="25" x2="80" y2="75" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Что запрещает этот знак в зале музея?",
+    options: [
+      "Prohibido hablar",
+      "Prohibido hacer fotos",
+      "Prohibido comer",
+      "Prohibido entrar"
+    ],
+    correct: 1,
+    explanation: "Перечёркнутый фотоаппарат означает «Prohibido hacer fotos» (Фотографировать запрещено)."
+  },
+  {
+    id: "a1_393",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Магазин",
+    svg: `<svg width="215" height="92" viewBox="0 0 215 92">
+            <rect x="8" y="6" width="199" height="80" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="107" y="31" fill="#6ee7b7" font-size="13" font-weight="bold" text-anchor="middle">OFERTA ESPECIAL</text>
+            <text x="107" y="54" fill="#fbbf24" font-size="18" font-weight="900" text-anchor="middle">2 x 1</text>
+            <text x="107" y="74" fill="#f1f5f9" font-size="10.5" text-anchor="middle">En todos los zumos naturales</text>
+          </svg>`,
+    prompt: "Что означает акция «OFERTA 2 x 1» в супермаркете?",
+    options: [
+      "Магазин работает с двух часов до часу",
+      "Скидка действует только на один товар",
+      "Берёшь два товара, а платишь за один",
+      "Цена выросла в два раза"
+    ],
+    correct: 2,
+    explanation: "«Oferta 2x1» в испанских магазинах означает «два товара по цене одного»."
+  },
+  {
+    id: "a1_audio_92",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Животные",
+    prompt: "Куда и зачем человек ведёт собаку?",
+    audioText: "Llevo mi perro al veterinario porque está enfermo.",
+    options: [
+      "К ветеринару, потому что собака больна.",
+      "В парк, чтобы погулять с друзьями.",
+      "В магазин за новым кормом и игрушкой.",
+      "На пляж, чтобы искупаться в море."
+    ],
+    correct: 0,
+    explanation: "«Llevo mi perro al veterinario porque está enfermo» — Я веду свою собаку к ветеринару, потому что она больна."
+  },
+  {
+    id: "a1_audio_93",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Техника",
+    prompt: "Что ищет собеседник?",
+    audioText: "No encuentro mis auriculares para escuchar el pódcast.",
+    options: [
+      "Зарядное устройство для телефона",
+      "Свои наушники, чтобы послушать подкаст",
+      "Пароль от домашнего интернета",
+      "Ключи от рабочего кабинета"
+    ],
+    correct: 1,
+    explanation: "«No encuentro mis auriculares para escuchar el pódcast» — Я не нахожу свои наушники, чтобы послушать подкаст."
+  },
+  {
+    id: "a1_audio_94",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Покупки",
+    prompt: "Как часто она покупает свежую рыбу?",
+    audioText: "A menudo compro pescado fresco en la pescadería del barrio.",
+    options: [
+      "Никогда не покупает рыбу в районе",
+      "Покупает рыбу только по праздникам",
+      "Часто покупает свежую рыбу в районном рыбном магазине",
+      "Покупает рыбу раз в год в отпуске"
+    ],
+    correct: 2,
+    explanation: "«A menudo compro pescado fresco en la pescadería del barrio» — Я часто покупаю свежую рыбу в рыбном магазине нашего района."
+  },
+  {
+    id: "a1_audio_95",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Распорядок",
+    prompt: "Что делает говорящий перед завтраком?",
+    audioText: "Todas las mañanas pongo la mesa antes de desayunar.",
+    options: [
+      "Открывает все окна в спальне.",
+      "Моет посуду после вчерашнего ужина.",
+      "Готовит кофе и тосты на кухне.",
+      "Накрывает на стол каждое утро."
+    ],
+    correct: 3,
+    explanation: "«Todas las mañanas pongo la mesa antes de desayunar» — Каждое утро я накрываю на стол перед завтраком."
+  },
+  {
+    id: "a1_build_57",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Числа",
+    prompt: "Собери на испанском: «В моей комнате больше двадцати книг»",
+    words: ["libros", "En", "hay", "mi", "de", "habitación", "veinte", "más", "que", "están"],
+    answer: ["En", "mi", "habitación", "hay", "más", "de", "veinte", "libros"],
+    explanation: "«En mi habitación hay más de veinte libros» — перед числом после «más» ставится предлог «de»."
+  },
+  {
+    id: "a1_build_58",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Привычки",
+    prompt: "Собери на испанском: «Каждое утро мы идём на работу пешком»",
+    words: ["pie", "Todas", "vamos", "mañanas", "a", "las", "trabajo", "al", "Todos", "en"],
+    answer: ["Todas", "las", "mañanas", "vamos", "al", "trabajo", "a", "pie"],
+    explanation: "«Todas las mañanas vamos al trabajo a pie» — «mañanas» женского рода («Todas»), а «пешком» — «a pie»."
+  },
+  {
+    id: "read_vf_a1_104",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Verdadero o Falso",
+    readingTitle: "Sábado de compras en el barrio",
+    readingText: "El sábado por la mañana salgo a comprar por mi barrio. Primero paso por la pescadería que está detrás del ayuntamiento y compro pescado fresco para la cena. Después voy a la frutería porque hoy tienen una oferta dos por uno en naranjas. Hay un poco de cola en la caja, pero pago rápido y vuelvo a casa a pie.",
+    readingTranslation: "В субботу утром я выхожу за покупками по своему району. Сначала я захожу в рыбный магазин, который находится за ратушей, и покупаю свежую рыбу на ужин. Затем я иду во фруктовую лавку, потому что сегодня там акция «два по цене одного» на апельсины. На кассе есть небольшая очередь, но я быстро плачу и возвращаюсь домой пешком.",
+    prompt: "Verdadero o Falso — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Рыбный магазин находится прямо перед вокзалом.", isTrue: false },
+      { text: "Герой покупает свежую рыбу на ужин.", isTrue: true },
+      { text: "Во фруктовой лавке действует акция 2x1 на апельсины.", isTrue: true },
+      { text: "На кассе совсем не было очереди, а домой герой поехал на автобусе.", isTrue: false }
+    ],
+    explanation: "Рыбный магазин за ратушей («detrás del ayuntamiento»), рыба куплена на ужин, на апельсины акция 2x1, на кассе была небольшая очередь («un poco de cola»), а домой герой пошёл пешком («a pie»)."
   }
 ];
 
