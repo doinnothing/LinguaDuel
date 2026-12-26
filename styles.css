@@ -7643,4 +7643,11 @@ html:not([data-theme]):not(:has(body[data-theme])) {
     background-image: linear-gradient(135deg, var(--bg-surface) 45%, rgba(var(--glow), 0.2)) !important;
   }
 }
+/* ===== Свечение вокруг доски потише ===== */
+:is([data-theme="ocean"], [data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))) .app-wrapper {
+  box-shadow:
+    0 8px 0 var(--shadow-color),
+    0 0 18px 2px rgba(var(--glow), 0.5),
+    0 0 50px 6px rgba(var(--glow), 0.22);
+}
 
