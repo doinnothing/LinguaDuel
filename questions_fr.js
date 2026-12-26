@@ -5346,6 +5346,633 @@ const QUESTIONS_DB_FR = [
       { text: "Домой он поехал на автобусе из-за дождя.", isTrue: false }
     ],
     explanation: "В кондитерской было много людей, пришлось постоять в очереди 10 минут («je fais la queue pendant dix minutes»), он купил 4 клубничные тарталетки по карте и пошёл домой пешком в хорошую погоду."
+  },
+  /* ========================================================================
+     НОВЫЕ 30 ВОПРОСОВ: ФРАНЦУЗСКИЙ A0 (tier: 0)
+     fr_a0_170..191 + fr_a0_audio_49..52 + fr_a0_build_30..32 + fr_read_vf_a0_14
+     ======================================================================== */
+  {
+    id: "fr_a0_170",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Напитки",
+    prompt: "Как по-французски будет «Молоко»?",
+    options: ["Le lait", "L'eau", "Le jus", "Le thé"],
+    correct: 0,
+    explanation: "«Le lait» (лё ле) — молоко."
+  },
+  {
+    id: "fr_a0_171",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Овощи",
+    prompt: "Что означает слово «La tomate»?",
+    options: ["Огурец", "Помидор", "Морковь", "Лук"],
+    correct: 1,
+    explanation: "«La tomate» (ла тома́т) — помидор."
+  },
+  {
+    id: "fr_a0_172",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Как по-французски называется «Свинья / поросёнок»?",
+    options: ["Le mouton", "Le loup", "Le cochon", "Le renard"],
+    correct: 2,
+    explanation: "«Le cochon» (лё кошо́н) — свинья / поросёнок."
+  },
+  {
+    id: "fr_a0_173",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Животные",
+    prompt: "Что означает слово «La grenouille»?",
+    options: ["Черепаха", "Змея", "Утка", "Лягушка"],
+    correct: 3,
+    explanation: "«La grenouille» (ла грену́й) — лягушка."
+  },
+  {
+    id: "fr_a0_174",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Как по-французски сказать «Голова»?",
+    options: ["La tête", "Le bras", "La jambe", "Le dos"],
+    correct: 0,
+    explanation: "«La tête» (ла тэт) — голова."
+  },
+  {
+    id: "fr_a0_175",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Тело человека",
+    prompt: "Что означает слово «Le doigt»?",
+    options: ["Зуб", "Палец", "Шея", "Ухо"],
+    correct: 1,
+    explanation: "«Le doigt» (лё дуа́) — палец."
+  },
+  {
+    id: "fr_a0_176",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Одежда",
+    prompt: "Как по-французски называется «Куртка / пиджак»?",
+    options: ["Le manteau", "Le pull", "La veste", "La jupe"],
+    correct: 2,
+    explanation: "«La veste» (ла вест) — куртка или пиджак."
+  },
+  {
+    id: "fr_a0_177",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Посуда",
+    prompt: "Что означает слово «L'assiette»?",
+    options: ["Чашка", "Стакан", "Бутылка", "Тарелка"],
+    correct: 3,
+    explanation: "«L'assiette» (ласье́т, ж. р.) — тарелка."
+  },
+  {
+    id: "fr_a0_178",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Мебель",
+    prompt: "Как по-французски называется «Кровать»?",
+    options: ["Le lit", "Le canapé", "L'armoire", "Le miroir"],
+    correct: 0,
+    explanation: "«Le lit» (лё ли) — кровать."
+  },
+  {
+    id: "fr_a0_179",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Природа",
+    prompt: "Что означает слово «La rivière»?",
+    options: ["Озеро", "Река", "Море", "Остров"],
+    correct: 1,
+    explanation: "«La rivière» (ла ривье́р) — река."
+  },
+  {
+    id: "fr_a0_180",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Прилагательные",
+    prompt: "Как по-французски сказать «Трудный / сложный»?",
+    options: ["Facile", "Rapide", "Difficile", "Propre"],
+    correct: 2,
+    explanation: "«Difficile» (дифиси́ль) — трудный, сложный (антоним к «facile»)."
+  },
+  {
+    id: "fr_a0_181",
+    tier: 0,
+    type: "translate",
+    typeLabel: "База A0 • Глаголы",
+    prompt: "Что означает глагол «Chercher»?",
+    options: ["Покупать", "Открывать", "Рисовать", "Искать"],
+    correct: 3,
+    explanation: "«Chercher» (шерше́) — искать."
+  },
+  {
+    id: "fr_a0_182",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Aller",
+    prompt: "Вставь правильную форму глагола «aller» («Я еду в школу на автобусе»):",
+    subprompt: "Je _____ à l'école en bus.",
+    options: ["vais", "vas", "va", "allons"],
+    correct: 0,
+    explanation: "Для местоимения «je» форма глагола «aller» — «vais» (же ве)."
+  },
+  {
+    id: "fr_a0_183",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Глагол Boire",
+    prompt: "Вставь правильную форму глагола «boire» (пить) для «nous»:",
+    subprompt: "Nous _____ de l'eau froide.",
+    options: ["bois", "buvons", "boit", "boivent"],
+    correct: 1,
+    explanation: "Спряжение «boire»: je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent."
+  },
+  {
+    id: "fr_a0_184",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Множественное число (-al)",
+    prompt: "Как будет «лошади» во множественном числе от «un cheval»?",
+    subprompt: "Dans le pré, il y a trois _____.",
+    options: ["chevals", "cheval", "chevaux", "chevaus"],
+    correct: 2,
+    explanation: "Большинство существительных на «-al» во множественном числе меняют окончание на «-aux»: «un cheval» → «trois chevaux»."
+  },
+  {
+    id: "fr_a0_185",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Род прилагательных",
+    prompt: "Выбери форму женского рода от прилагательного «heureux» (счастливый):",
+    subprompt: "Ma mère est très _____ aujourd'hui.",
+    options: ["heureux", "heureuxes", "heureu", "heureuse"],
+    correct: 3,
+    explanation: "Прилагательные на «-eux» в женском роде получают окончание «-euse»: «heureux» → «heureuse»."
+  },
+  {
+    id: "fr_a0_186",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Вопросительные слова",
+    prompt: "Выбери правильное вопросительное слово («Кто этот мужчина?»):",
+    subprompt: "_____ est ce monsieur ?",
+    options: ["Qui", "Que", "Où", "Quand"],
+    correct: 0,
+    explanation: "Для одушевлённых лиц («Кто?») используется слово «Qui» (ки)."
+  },
+  {
+    id: "fr_a0_187",
+    tier: 0,
+    type: "grammar",
+    typeLabel: "Грамматика A0 • Притяжательные",
+    prompt: "Выбери притяжательное слово перед множественным числом («твои туфли»):",
+    subprompt: "Où sont _____ chaussures noires ?",
+    options: ["ton", "tes", "ta", "ma"],
+    correct: 1,
+    explanation: "Перед существительным во множественном числе «твой / твоя» становится «tes»: «tes chaussures»."
+  },
+  {
+    id: "fr_a0_188",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Фрукты",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="36" y="42" width="58" height="24" rx="10" fill="#fde047"/>
+            <path d="M36 48 Q24 38 28 30 Q36 34 42 42" fill="#fde047"/>
+            <circle cx="84" cy="50" r="2.5" fill="#0f172a"/>
+          </svg>`,
+    prompt: "Какой фрукт изображён на картинке?",
+    options: ["La pomme", "La poire", "La banane", "Le citron"],
+    correct: 2,
+    explanation: "Банан по-французски — «la banane»."
+  },
+  {
+    id: "fr_a0_189",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Посуда",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <polygon points="44,22 86,22 80,74 50,74" fill="#38bdf8" fill-opacity="0.25" stroke="#e2e8f0" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="48,44 82,44 78,72 52,72" fill="#38bdf8" fill-opacity="0.75"/>
+          </svg>`,
+    prompt: "Что изображено на картинке?",
+    options: ["La tasse", "L'assiette", "La bouteille", "Le verre"],
+    correct: 3,
+    explanation: "Стакан по-французски — «le verre»."
+  },
+  {
+    id: "fr_a0_190",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Природа",
+    svg: `<svg width="130" height="90" viewBox="0 0 130 90">
+            <path d="M20 70 A45 45 0 0 1 110 70" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+            <path d="M27 70 A38 38 0 0 1 103 70" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>
+            <path d="M34 70 A31 31 0 0 1 96 70" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M41 70 A24 24 0 0 1 89 70" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>`,
+    prompt: "Какое природное явление изображено на картинке?",
+    options: ["L'arc-en-ciel", "Le nuage", "La neige", "La lune"],
+    correct: 0,
+    explanation: "Радуга по-французски — «l'arc-en-ciel» (буквально «дуга в небе»)."
+  },
+  {
+    id: "fr_a0_191",
+    tier: 0,
+    type: "visual",
+    typeLabel: "Картинка A0 • Часы",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="72" y2="62" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="55" y2="23" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: ["Il est deux heures", "Il est quatre heures", "Il est sept heures", "Il est huit heures"],
+    correct: 1,
+    explanation: "Часовая стрелка на 4, минутная на 12 — ровно четыре часа: «Il est quatre heures»."
+  },
+  {
+    id: "fr_a0_audio_49",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Животные",
+    prompt: "Послушай фразу и выбери правильный перевод:",
+    audioText: "La grenouille verte saute dans l'eau.",
+    options: [
+      "Зелёная лягушка прыгает в воду.",
+      "Маленькая рыба плавает в реке.",
+      "Белая утка сидит на траве.",
+      "Большая черепаха спит на камне."
+    ],
+    correct: 0,
+    explanation: "«La grenouille verte saute dans l'eau» — Зелёная лягушка прыгает в воду."
+  },
+  {
+    id: "fr_a0_audio_50",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Завтрак",
+    prompt: "Что человек пьёт на завтрак?",
+    audioText: "Je prends du chocolat chaud pour le petit-déjeuner.",
+    options: [
+      "Холодное молоко",
+      "Горячий шоколад",
+      "Чёрный кофе с сахаром",
+      "Свежий апельсиновый сок"
+    ],
+    correct: 1,
+    explanation: "«Je prends du chocolat chaud pour le petit-déjeuner» — Я беру (пью) горячий шоколад на завтрак."
+  },
+  {
+    id: "fr_a0_audio_51",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Одежда",
+    prompt: "Что ищет его брат?",
+    audioText: "Mon frère cherche ses chaussettes propres.",
+    options: [
+      "Свои чёрные ботинки",
+      "Свою новую куртку",
+      "Свои чистые носки",
+      "Свои синие перчатки"
+    ],
+    correct: 2,
+    explanation: "«Mon frère cherche ses chaussettes propres» — Мой брат ищет свои чистые носки."
+  },
+  {
+    id: "fr_a0_audio_52",
+    tier: 0,
+    type: "audio",
+    typeLabel: "Аудирование A0 • Город",
+    prompt: "Что говорится о библиотеке?",
+    audioText: "La bibliothèque est fermée aujourd'hui.",
+    options: [
+      "Библиотека открывается в девять часов.",
+      "Библиотека находится рядом со школой.",
+      "В библиотеке много новых книг.",
+      "Библиотека сегодня закрыта."
+    ],
+    correct: 3,
+    explanation: "«La bibliothèque est fermée aujourd'hui» — Библиотека сегодня закрыта."
+  },
+  {
+    id: "fr_a0_build_30",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Дом",
+    prompt: "Собери на французском: «Я открываю дверь комнаты»",
+    words: ["chambre", "J'ouvre", "la", "de", "porte", "la", "le", "ferme"],
+    answer: ["J'ouvre", "la", "porte", "de", "la", "chambre"],
+    explanation: "«J'ouvre la porte de la chambre» — принадлежность передаётся предлогом «de»."
+  },
+  {
+    id: "fr_a0_build_31",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Творчество",
+    prompt: "Собери на французском: «Девочка рисует зелёное дерево»",
+    words: ["vert", "La", "un", "dessine", "arbre", "fille", "verte", "une"],
+    answer: ["La", "fille", "dessine", "un", "arbre", "vert"],
+    explanation: "«La fille dessine un arbre vert» — «un arbre» мужского рода, поэтому «vert»."
+  },
+  {
+    id: "fr_a0_build_32",
+    tier: 0,
+    type: "builder",
+    typeLabel: "Конструктор A0 • Семья",
+    prompt: "Собери на французском: «Мой дедушка живёт в спокойной деревне»",
+    words: ["calme", "Mon", "un", "habite", "village", "grand-père", "dans", "une", "sur"],
+    answer: ["Mon", "grand-père", "habite", "dans", "un", "village", "calme"],
+    explanation: "«Mon grand-père habite dans un village calme» — «un village» мужского рода."
+  },
+  {
+    id: "fr_read_vf_a0_14",
+    tier: 0,
+    type: "reading",
+    typeLabel: "Чтение A0 • Vrai ou Faux",
+    readingTitle: "Le matin de Léa",
+    readingText: "Léa se réveille à sept heures et demie. Dans la cuisine, elle boit du chocolat chaud et mange du pain frais avec du beurre. Ensuite, elle met sa veste verte et prend une petite bouteille d'eau dans son sac. Elle marche vers l'école le long de la rivière calme.",
+    readingTranslation: "Леа просыпается в половине восьмого. На кухне она пьёт горячий шоколад и ест свежий хлеб со сливочным маслом. Затем она надевает свою зелёную куртку и берёт маленькую бутылку воды в сумку. Она идёт в школу вдоль спокойной реки.",
+    prompt: "Vrai ou Faux — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Утром на кухне Леа пьёт кофе с молоком.", isTrue: false },
+      { text: "Она ест свежий хлеб со сливочным маслом.", isTrue: true },
+      { text: "Леа надевает зелёную куртку и берёт воду.", isTrue: true },
+      { text: "В школу она едет на синем автобусе.", isTrue: false }
+    ],
+    explanation: "Леа пьёт горячий шоколад («chocolat chaud»), ест хлеб с маслом, надевает зелёную куртку, берёт воду и идёт в школу пешком вдоль реки («elle marche... le long de la rivière»)."
+  },
+
+  /* ========================================================================
+     НОВЫЕ 20 ВОПРОСОВ: ФРАНЦУЗСКИЙ A1 (tier: 1)
+     fr_a1_81..94 + fr_a1_audio_19..21 + fr_a1_build_16..17 + fr_read_vf_a1_15
+     ======================================================================== */
+  {
+    id: "fr_a1_81",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Календарь",
+    prompt: "Какой месяц по-французски называется «Avril»?",
+    options: ["Апрель", "Август", "Март", "Июнь"],
+    correct: 0,
+    explanation: "«Avril» (аври́ль) — апрель."
+  },
+  {
+    id: "fr_a1_82",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Времена года",
+    prompt: "Как по-французски будет «Осень»?",
+    options: ["L'hiver", "L'automne", "Le printemps", "L'été"],
+    correct: 1,
+    explanation: "«L'automne» (лото́н, м. р.) — осень."
+  },
+  {
+    id: "fr_a1_83",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Вокзал",
+    prompt: "Что означает слово «Le quai» на железнодорожном вокзале?",
+    options: ["Билетная касса", "Зал ожидания", "Платформа / перрон", "Камера хранения"],
+    correct: 2,
+    explanation: "«Le quai» (лё ке) — платформа / перрон на вокзале (а также набережная)."
+  },
+  {
+    id: "fr_a1_84",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Профессии",
+    prompt: "Кто такой «Le coiffeur»?",
+    options: ["Пекарь", "Врач", "Повар", "Парикмахер"],
+    correct: 3,
+    explanation: "«Le coiffeur / la coiffeuse» — парикмахер."
+  },
+  {
+    id: "fr_a1_85",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Здоровье",
+    prompt: "Что означает слово «L'ordonnance» (у врача или в аптеке)?",
+    options: ["Рецепт на лекарство", "Температура", "Пластырь", "Кашель"],
+    correct: 0,
+    explanation: "«L'ordonnance» (ж. р.) — врачебный рецепт на лекарство (а рецепт блюда — «la recette»)."
+  },
+  {
+    id: "fr_a1_86",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Техника",
+    prompt: "Что означает выражение «Le mot de passe»?",
+    options: ["Экран", "Пароль", "Наушники", "Клавиатура"],
+    correct: 1,
+    explanation: "«Le mot de passe» — пароль (например, от Wi-Fi или учётной записи)."
+  },
+  {
+    id: "fr_a1_87",
+    tier: 1,
+    type: "translate",
+    typeLabel: "Перевод A1 • Частотность",
+    prompt: "Как по-французски будет «Часто»?",
+    options: ["Jamais", "Parfois", "Souvent", "Tard"],
+    correct: 2,
+    explanation: "«Souvent» (сува́н) — часто."
+  },
+  {
+    id: "fr_a1_88",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глаголы 2-й группы (Finir)",
+    prompt: "Выбери правильную форму глагола «finir» (заканчивать) для «nous»:",
+    subprompt: "Nous _____ notre travail à six heures.",
+    options: ["finons", "finissez", "finit", "finissons"],
+    correct: 3,
+    explanation: "Глаголы 2-й группы на «-ir» во множественном числе получают суффикс «-iss-»: «nous finissons»."
+  },
+  {
+    id: "fr_a1_89",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Глаголы 2-й группы (Choisir)",
+    prompt: "Выбери правильную форму глагола «choisir» (выбирать) для «tu»:",
+    subprompt: "Qu'est-ce que tu _____ comme dessert ?",
+    options: ["choisis", "choisit", "choisissons", "choisissez"],
+    correct: 0,
+    explanation: "Спряжение «choisir» в ед. ч.: je choisis, tu choisis, il choisit."
+  },
+  {
+    id: "fr_a1_90",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Количественные выражения",
+    prompt: "Какой предлог ставится после «beaucoup» перед существительным?",
+    subprompt: "Il y a beaucoup _____ monde dans le métro.",
+    options: ["des", "de", "du", "les"],
+    correct: 1,
+    explanation: "После наречий количества («beaucoup», «peu», «trop», «assez») всегда ставится предлог «de» (без артикля!): «beaucoup de monde»."
+  },
+  {
+    id: "fr_a1_91",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Слияние (à + les)",
+    prompt: "Выбери правильную стяжённую форму («Преподаватель обращается к студентам»):",
+    subprompt: "Le professeur parle _____ étudiants.",
+    options: ["à les", "des", "aux", "au"],
+    correct: 2,
+    explanation: "Предлог «à» и артикль множественного числа «les» всегда сливаются в «aux»."
+  },
+  {
+    id: "fr_a1_92",
+    tier: 1,
+    type: "grammar",
+    typeLabel: "Грамматика A1 • Страны во мн. ч.",
+    prompt: "Выбери правильный предлог со страной во множественном числе («в США»):",
+    subprompt: "Mon cousin habite _____ États-Unis.",
+    options: ["en", "au", "à", "aux"],
+    correct: 3,
+    explanation: "Со странами во множественном числе («les États-Unis») всегда используется «aux»."
+  },
+  {
+    id: "fr_a1_93",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Время",
+    svg: `<svg width="110" height="100" viewBox="0 0 110 100">
+            <circle cx="55" cy="50" r="40" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+            <text x="55" y="21" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">12</text>
+            <text x="85" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+            <text x="55" y="85" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">6</text>
+            <text x="25" y="54" fill="#f1f5f9" font-size="10" font-weight="bold" text-anchor="middle">9</text>
+            <line x1="55" y1="50" x2="36" y2="62" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="50" x2="80" y2="50" stroke="#f1f5f9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="55" cy="50" r="3.5" fill="#38bdf8"/>
+          </svg>`,
+    prompt: "Который час показывают часы?",
+    options: [
+      "Il est huit heures et quart",
+      "Il est huit heures et demie",
+      "Il est trois heures quarante",
+      "Il est huit heures moins le quart"
+    ],
+    correct: 0,
+    explanation: "Часовая стрелка чуть за 8, минутная на 3 (15 минут = et quart) — «Il est huit heures et quart»."
+  },
+  {
+    id: "fr_a1_94",
+    tier: 1,
+    type: "visual",
+    typeLabel: "Картинка A1 • Кафе",
+    svg: `<svg width="225" height="92" viewBox="0 0 225 92">
+            <rect x="8" y="6" width="209" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <text x="112" y="28" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">WI-FI GRATUIT</text>
+            <text x="112" y="49" fill="#f1f5f9" font-size="11" text-anchor="middle">RÉSEAU : BistrotSoleil</text>
+            <text x="112" y="69" fill="#fbbf24" font-size="10.5" font-weight="bold" text-anchor="middle">MOT DE PASSE : cafe2025</text>
+          </svg>`,
+    prompt: "Что означает надпись «WI-FI GRATUIT» на табличке в кафе?",
+    options: [
+      "Пароль меняется каждый час",
+      "Бесплатный Wi-Fi",
+      "Сеть работает только для персонала",
+      "Доступ открыт только в выходные"
+    ],
+    correct: 1,
+    explanation: "«Gratuit» (гратюи́) — бесплатный."
+  },
+  {
+    id: "fr_a1_audio_19",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Вокзал",
+    prompt: "Откуда отправляется поезд?",
+    audioText: "Le train pour Bordeaux part du quai numéro cinq.",
+    options: [
+      "Поезд в Бордо отправляется с 5-й платформы.",
+      "Поезд из Бордо прибывает на 2-ю платформу.",
+      "Поезд в Бордо задерживается на 5 минут.",
+      "Поезд в Лион отправляется с 5-го пути."
+    ],
+    correct: 0,
+    explanation: "«Le train pour Bordeaux part du quai numéro cinq» — Поезд в Бордо отправляется с пятой платформы."
+  },
+  {
+    id: "fr_a1_audio_20",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Здоровье",
+    prompt: "Как чувствует себя собеседник?",
+    audioText: "J'ai de la fièvre et je reste au lit aujourd'hui.",
+    options: [
+      "Он хочет пойти в аптеку за лекарством.",
+      "У него температура, и сегодня он остаётся в постели.",
+      "Он устал, но собирается пойти на работу.",
+      "У него болит спина после спорта."
+    ],
+    correct: 1,
+    explanation: "«J'ai de la fièvre et je reste au lit aujourd'hui» — У меня жар (температура), и я остаюсь в постели сегодня."
+  },
+  {
+    id: "fr_a1_audio_21",
+    tier: 1,
+    type: "audio",
+    typeLabel: "Аудирование A1 • Ресторан",
+    prompt: "Где сядут посетители?",
+    audioText: "Nous choisissons une table près de la fenêtre.",
+    options: [
+      "За стойкой у входа",
+      "На улице на террасе",
+      "За столиком рядом с окном",
+      "В углу зала у двери"
+    ],
+    correct: 2,
+    explanation: "«Nous choisissons une table près de la fenêtre» — Мы выбираем столик рядом с окном."
+  },
+  {
+    id: "fr_a1_build_16",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Планы",
+    prompt: "Собери на французском: «Завтра вечером мы приглашаем наших друзей»",
+    words: ["amis", "Demain", "invitons", "nos", "soir", "nous", "notre", "invitez"],
+    answer: ["Demain", "soir", "nous", "invitons", "nos", "amis"],
+    explanation: "«Demain soir nous invitons nos amis» — перед множественным числом «наши» = «nos»."
+  },
+  {
+    id: "fr_a1_build_17",
+    tier: 1,
+    type: "builder",
+    typeLabel: "Конструктор A1 • Сравнение",
+    prompt: "Собери на французском: «Этот поезд менее быстрый, чем самолёт»",
+    words: ["l'avion", "Ce", "rapide", "moins", "train", "que", "est", "de", "plus"],
+    answer: ["Ce", "train", "est", "moins", "rapide", "que", "l'avion"],
+    explanation: "«Ce train est moins rapide que l'avion» — конструкция сравнения «moins ... que»."
+  },
+  {
+    id: "fr_read_vf_a1_15",
+    tier: 1,
+    type: "reading",
+    typeLabel: "Чтение A1 • Vrai ou Faux",
+    readingTitle: "Chez le coiffeur et à la pharmacie",
+    readingText: "Ce matin, je suis allé chez le coiffeur à neuf heures et demie. Ensuite, je suis passé à la pharmacie avec l'ordonnance de mon médecin pour acheter un sirop contre la toux. Comme il pleut beaucoup en automne cette semaine, j'ai pris le tramway pour rentrer chez moi sans me mouiller.",
+    readingTranslation: "Сегодня утром в половине десятого я сходил к парикмахеру. Затем я зашёл в аптеку с рецептом от моего врача, чтобы купить сироп от кашля. Поскольку этой осенью на этой неделе часто идёт дождь, я поехал домой на трамвае, чтобы не промокнуть.",
+    prompt: "Vrai ou Faux — оцени все 4 утверждения по тексту:",
+    statements: [
+      { text: "Утром в 9:30 герой ходил к парикмахеру.", isTrue: true },
+      { text: "В аптеке он покупал сироп от кашля без рецепта врача.", isTrue: false },
+      { text: "На этой неделе осенью идёт сильный дождь.", isTrue: true },
+      { text: "Домой герой вернулся пешком под дождём.", isTrue: false }
+    ],
+    explanation: "В 9:30 он был у парикмахера, затем в аптеке с рецептом врача («avec l'ordonnance de mon médecin»), а домой в дождь уехал на трамвае («j'ai pris le tramway»)."
   }
 ];
 
