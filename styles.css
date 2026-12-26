@@ -7593,4 +7593,54 @@ body:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [da
     margin-bottom: 12px !important;
   }
 }
+/* ===== Глоу и текстуры: Ocean и España Roja ===== */
+[data-theme="ocean"] {
+  --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32'%3E%3Cpath d='M0 12Q14 0 28 12T56 12M0 28Q14 16 28 28T56 28' fill='none' stroke='%230369a1' stroke-width='1.5' opacity='.13'/%3E%3Ccircle cx='14' cy='20' r='1.5' fill='%230d9488' opacity='.25'/%3E%3Ccircle cx='42' cy='4' r='1.5' fill='%230d9488' opacity='.25'/%3E%3C/svg%3E");
+  --glow: 14, 165, 233;
+}
+[data-theme="espana"],
+html:not([data-theme]):not(:has(body[data-theme])) {
+  --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6L39 25L58 32L39 39L32 58L25 39L6 32L25 25Z' fill='%23d97706' fill-opacity='.07' stroke='%23c8321a' stroke-opacity='.17'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23c8321a' opacity='.16'/%3E%3Cpath d='M0 12A12 12 0 0 0 12 0M52 0A12 12 0 0 0 64 12M64 52A12 12 0 0 0 52 64M12 64A12 12 0 0 0 0 52' fill='none' stroke='%23627d32' stroke-width='2' opacity='.22'/%3E%3C/svg%3E");
+  --glow: 249, 115, 22;
+}
+
+:is([data-theme="ocean"], [data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))) {
+  .app-wrapper {
+    background-image: var(--tex), var(--paper-grain);
+    box-shadow:
+      0 8px 0 var(--shadow-color),
+      0 0 24px 4px rgba(var(--glow), 0.75),
+      0 0 80px 12px rgba(var(--glow), 0.4);
+  }
+
+  .hero-card,
+  .profile-card:not(.has-banner),
+  .seo-card,
+  .duel-settings-card {
+    background-image: var(--tex), linear-gradient(135deg, var(--bg-surface) 45%, rgba(var(--glow), 0.2));
+    box-shadow: 0 4px 0 var(--shadow-color), 0 0 18px rgba(var(--glow), 0.28);
+  }
+
+  .mode-card.selected,
+  .diff-card.selected,
+  .timer-pill-btn.selected {
+    box-shadow: 0 5px 0 var(--accent-shadow), 0 0 22px rgba(var(--glow), 0.75);
+  }
+
+  .primary-btn:not(:disabled) {
+    box-shadow: 0 5px 0 var(--accent-shadow), 0 0 26px rgba(var(--glow), 0.7);
+  }
+
+  .mode-card:hover,
+  .diff-card:hover,
+  .history-trigger-btn:hover {
+    box-shadow: 0 5px 0 var(--shadow-color), 0 0 16px rgba(var(--glow), 0.55);
+  }
+}
+/* ===== Узор только на фоне, не на карточках ===== */
+:is([data-theme="ocean"], [data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))) {
+  :is(.hero-card, .profile-card:not(.has-banner), .seo-card, .duel-settings-card) {
+    background-image: linear-gradient(135deg, var(--bg-surface) 45%, rgba(var(--glow), 0.2)) !important;
+  }
+}
 
