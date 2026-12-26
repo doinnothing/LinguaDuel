@@ -2610,7 +2610,21 @@
     .hp-number.player { color: var(--player-color); }
     .hp-number.bot { color: var(--bot-color); }
 
+    .combatant-box.hit-flash {
+      animation: combatantHitFlash 0.55s ease;
+    }
+
+    @keyframes combatantHitFlash {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      25% {
+        border-color: var(--danger-color);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.45), inset 0 0 18px rgba(239, 68, 68, 0.28);
+      }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
     .hp-track {
+      position: relative;
       width: 100%;
       height: 11px;
       background: var(--bg-surface);
@@ -2620,11 +2634,26 @@
       box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.14);
     }
 
-    .hp-fill {
+    .hp-trail {
+      position: absolute;
+      left: 0;
+      top: 0;
       height: 100%;
       width: 100%;
       border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, #fde047, #fb7185);
+      opacity: 0.92;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+      z-index: 1;
+    }
+
+    .hp-fill {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      transition: width 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
     }
 
     .hp-fill.player {
@@ -7283,6 +7312,7 @@
             </div>
             <div id="player-duel-title" class="duel-title-sub" style="display:none;"></div>
             <div class="hp-track">
+              <div id="player-hp-trail" class="hp-trail player"></div>
               <div id="player-hp-bar" class="hp-fill player"></div>
             </div>
           </div>
@@ -7297,6 +7327,7 @@
             </div>
             <div id="bot-duel-title" class="duel-title-sub" style="display:none;"></div>
             <div class="hp-track">
+              <div id="bot-hp-trail" class="hp-trail bot"></div>
               <div id="bot-hp-bar" class="hp-fill bot"></div>
             </div>
           </div>
@@ -8245,6 +8276,7 @@
       timeoutGraceTimer: null,
       autoSpeakTimeout: null,
       gameOverDelayTimeout: null,
+      hpDamageAnimTimeout: null,
 
       // Friend multiplayer state
       clientId: "p_" + generateRandomId(10),
@@ -8395,6 +8427,8 @@
       botNameLabel: document.getElementById("bot-name-label"),
       playerHpText: document.getElementById("player-hp-text"),
       botHpText: document.getElementById("bot-hp-text"),
+      playerHpTrail: document.getElementById("player-hp-trail"),
+      botHpTrail: document.getElementById("bot-hp-trail"),
       playerHpBar: document.getElementById("player-hp-bar"),
       botHpBar: document.getElementById("bot-hp-bar"),
       botStatus: document.getElementById("bot-status"),
@@ -11732,7 +11766,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       };
 
       updateDuelIdentityUI();
-      updateHpBars();
+      updateHpBars({ immediate: true });
       switchScreen("duel");
       startRound();
     }
@@ -12015,7 +12049,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       };
 
       updateDuelIdentityUI();
-      updateHpBars();
+      updateHpBars({ immediate: true });
       switchScreen("duel");
       startRound();
     }
@@ -12069,6 +12103,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       el.oppReadyNote.classList.remove("visible");
       el.vocabRoundStrip.style.display = "none";
       el.vocabRoundChips.innerHTML = "";
+      updateHpBars({ immediate: true });
       updateResumeDuelBanner();
 
       const stake = getRoundStake(state.round);
@@ -12439,6 +12474,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         clearTimeout(state.gameOverDelayTimeout);
         state.gameOverDelayTimeout = null;
       }
+      if (state.hpDamageAnimTimeout) {
+        clearTimeout(state.hpDamageAnimTimeout);
+        state.hpDamageAnimTimeout = null;
+      }
     }
 
     function handlePlayerDraftSelect(index) {
@@ -12652,6 +12691,8 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       let outcomeType = "draw";
       let outcomeTitleText = "";
       let dmgText = "0 HP";
+      let damageTarget = null;
+      let damageAmount = 0;
 
       if (playerCorrect && !oppCorrect) {
         outcomeType = "win";
@@ -12659,13 +12700,15 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         dmgText = `${oppLabel} -${stake} HP`;
         state.oppHp = Math.max(0, state.oppHp - stake);
         state.stats.damageDealt += stake;
-        triggerDamageFeedback("bot", stake);
+        damageTarget = "bot";
+        damageAmount = stake;
       } else if (!playerCorrect && oppCorrect) {
         outcomeType = "lose";
         outcomeTitleText = state.playerChoice === null ? "⏱️ Время вышло!" : "💥 Промах!";
         dmgText = `Ты -${stake} HP`;
         state.playerHp = Math.max(0, state.playerHp - stake);
-        triggerDamageFeedback("player", stake);
+        damageTarget = "player";
+        damageAmount = stake;
       } else if (playerCorrect && oppCorrect) {
         outcomeType = "draw";
         outcomeTitleText = "🤝 Оба ответили верно!";
@@ -12676,7 +12719,23 @@ function prepareReviewVocabTools(q, correctAnswerText) {
         dmgText = "0 HP";
       }
 
-      updateHpBars();
+      if (damageTarget) {
+        const didScrollUp = scrollDuelHudIntoViewIfNeeded();
+        const animDelay = didScrollUp ? 260 : 0;
+
+        if (animDelay > 0) {
+          state.hpDamageAnimTimeout = setTimeout(() => {
+            state.hpDamageAnimTimeout = null;
+            updateHpBars({ immediate: false });
+            triggerDamageFeedback(damageTarget, damageAmount);
+          }, animDelay);
+        } else {
+          updateHpBars({ immediate: false });
+          triggerDamageFeedback(damageTarget, damageAmount);
+        }
+      } else {
+        updateHpBars({ immediate: true });
+      }
       if (typeof window.trackQuestEvent === "function") {
         window.trackQuestEvent("duel_round", {
           correct: playerCorrect,
@@ -12727,20 +12786,102 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       }
 
       el.roundResultBox.classList.add("visible");
-      if (screens.duel.classList.contains("active")) {
+      if (screens.duel.classList.contains("active") && !damageTarget) {
         el.roundResultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
 
-    function updateHpBars() {
+    const hpAnimState = {
+      playerShown: DEFAULT_HP,
+      botShown: DEFAULT_HP,
+      rafPlayer: null,
+      rafBot: null
+    };
+
+    function scrollDuelHudIntoViewIfNeeded() {
+      if (!screens.duel || !screens.duel.classList.contains("active") || !el.duelHud) return false;
+      const rect = el.duelHud.getBoundingClientRect();
+      const isCompact = window.innerWidth <= 640 || window.matchMedia("(pointer: coarse)").matches;
+      const isHudCutOff = rect.top < 8 || rect.bottom > window.innerHeight;
+
+      if (!isHudCutOff && !(isCompact && window.scrollY > 16)) {
+        return false;
+      }
+
+      const targetTop = Math.max(0, window.scrollY + rect.top - 10);
+      window.scrollTo({
+        top: targetTop,
+        behavior: "smooth"
+      });
+      return true;
+    }
+
+    function animateHpNumber(side, targetVal, immediate = false) {
+      const textEl = side === "player" ? el.playerHpText : el.botHpText;
+      const rafKey = side === "player" ? "rafPlayer" : "rafBot";
+      const shownKey = side === "player" ? "playerShown" : "botShown";
+
+      if (hpAnimState[rafKey]) {
+        cancelAnimationFrame(hpAnimState[rafKey]);
+        hpAnimState[rafKey] = null;
+      }
+
+      const startVal = Number(hpAnimState[shownKey]);
+      const cleanTarget = Math.max(0, Math.round(targetVal));
+
+      if (immediate || Number.isNaN(startVal) || startVal === cleanTarget) {
+        hpAnimState[shownKey] = cleanTarget;
+        if (textEl) textEl.textContent = cleanTarget;
+        return;
+      }
+
+      const duration = 680;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + (cleanTarget - startVal) * eased);
+        hpAnimState[shownKey] = current;
+        if (textEl) textEl.textContent = current;
+
+        if (progress < 1) {
+          hpAnimState[rafKey] = requestAnimationFrame(step);
+        } else {
+          hpAnimState[shownKey] = cleanTarget;
+          if (textEl) textEl.textContent = cleanTarget;
+          hpAnimState[rafKey] = null;
+        }
+      }
+
+      hpAnimState[rafKey] = requestAnimationFrame(step);
+    }
+
+    function setHpBarWidth(barEl, trailEl, pct, immediate) {
+      if (!barEl) return;
+      if (immediate) {
+        barEl.style.transition = "none";
+        if (trailEl) trailEl.style.transition = "none";
+        barEl.style.width = `${pct}%`;
+        if (trailEl) trailEl.style.width = `${pct}%`;
+        void barEl.offsetWidth;
+        barEl.style.transition = "";
+        if (trailEl) trailEl.style.transition = "";
+      } else {
+        barEl.style.width = `${pct}%`;
+        if (trailEl) trailEl.style.width = `${pct}%`;
+      }
+    }
+
+    function updateHpBars({ immediate = false } = {}) {
       const maxHp = Math.max(1, sanitizeMaxHp(state.matchRules.maxHp));
       const playerPct = Math.max(0, (state.playerHp / maxHp) * 100);
       const oppPct = Math.max(0, (state.oppHp / maxHp) * 100);
 
-      el.playerHpText.textContent = state.playerHp;
-      el.botHpText.textContent = state.oppHp;
-      el.playerHpBar.style.width = `${playerPct}%`;
-      el.botHpBar.style.width = `${oppPct}%`;
+      animateHpNumber("player", state.playerHp, immediate);
+      animateHpNumber("bot", state.oppHp, immediate);
+      setHpBarWidth(el.playerHpBar, el.playerHpTrail, playerPct, immediate);
+      setHpBarWidth(el.botHpBar, el.botHpTrail, oppPct, immediate);
       updateResumeDuelBanner();
     }
 
@@ -12750,6 +12891,10 @@ function prepareReviewVocabTools(q, correctAnswerText) {
       void el.duelHud.offsetWidth;
       el.duelHud.classList.add("shake-hit");
 
+      targetEl.classList.remove("hit-flash");
+      void targetEl.offsetWidth;
+      targetEl.classList.add("hit-flash");
+
       const popup = document.createElement("div");
       popup.className = "damage-popup";
       popup.textContent = `-${amount} HP`;
@@ -12757,6 +12902,7 @@ function prepareReviewVocabTools(q, correctAnswerText) {
 
       setTimeout(() => {
         if (popup.parentNode) popup.parentNode.removeChild(popup);
+        targetEl.classList.remove("hit-flash");
       }, 1350);
     }
 
