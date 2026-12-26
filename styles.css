@@ -6659,3 +6659,98 @@ a:focus-visible {
 
 /* 8. Фикс: блик на кнопке ответа теперь проигрывается при наведении */
 .submit-answer-btn:not(:disabled):not(:hover)::after { left: -65%; }
+/* ===== ДИЗАЙН V3: FIESTA ===== */
+
+/* 1. Расписная плитка вместо черточек */
+.app-wrapper::before {
+  height: 17px;
+  opacity: 1;
+  border-radius: 0 0 9px 9px;
+  border: 2px solid var(--azulejo-3);
+  border-top: 0;
+  background-color: var(--azulejo-1);
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--azulejo-3) 0 2px, transparent 2.5px),
+    radial-gradient(2.5px 4px at 50% 22%, #fff6e3 90%, transparent),
+    radial-gradient(2.5px 4px at 50% 78%, #fff6e3 90%, transparent),
+    radial-gradient(4.5px 2.5px at 33% 50%, #fff6e3 90%, transparent),
+    radial-gradient(4.5px 2.5px at 67% 50%, #fff6e3 90%, transparent),
+    radial-gradient(circle at 0 0, var(--azulejo-2) 0 6px, #fff6e3 6px 7.5px, transparent 8px),
+    radial-gradient(circle at 100% 0, var(--azulejo-2) 0 6px, #fff6e3 6px 7.5px, transparent 8px),
+    radial-gradient(circle at 0 100%, var(--azulejo-2) 0 6px, #fff6e3 6px 7.5px, transparent 8px),
+    radial-gradient(circle at 100% 100%, var(--azulejo-2) 0 6px, #fff6e3 6px 7.5px, transparent 8px);
+  background-size: 30px 15px;
+  background-repeat: round;
+}
+
+/* 2. Праздничная гирлянда из флажков под шапкой */
+.top-bar {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.top-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 11px;
+  pointer-events: none;
+  background-image:
+    conic-gradient(from -32deg at 50% 100%, var(--azulejo-1) 64deg, transparent 0),
+    conic-gradient(from -32deg at 50% 100%, var(--azulejo-3) 64deg, transparent 0),
+    conic-gradient(from -32deg at 50% 100%, var(--azulejo-2) 64deg, transparent 0);
+  background-size: 48px 11px;
+  background-position: 0 0, 16px 0, 32px 0;
+  background-repeat: repeat-x;
+}
+
+/* 3. Лучи солнца за кубком при победе */
+.gameover-card:has(.gameover-title.victory) .gameover-icon {
+  position: relative;
+  isolation: isolate;
+}
+.gameover-card:has(.gameover-title.victory) .gameover-icon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(var(--azulejo-3) 0 10deg, transparent 10deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%);
+  mask: radial-gradient(circle, #000 20%, transparent 70%);
+  animation: sunSpin 14s linear infinite;
+}
+@keyframes sunSpin { to { transform: rotate(360deg); } }
+
+/* 4. Ответ: правильный подпрыгивает, неправильный трясётся */
+.option-btn.correct { animation: answerPop 0.4s ease; }
+.option-btn.wrong { animation: shakeHud 0.35s ease; }
+@keyframes answerPop {
+  50% { transform: scale(1.035); }
+}
+
+/* 5. Таймер пульсирует, когда время кончается */
+.timer-text.urgent {
+  display: inline-block;
+  animation: timerBeat 0.7s ease-in-out infinite;
+}
+@keyframes timerBeat {
+  50% { transform: scale(1.3); }
+}
+
+/* Для тех, у кого отключены анимации */
+@media (prefers-reduced-motion: reduce) {
+  .gameover-icon::before,
+  .option-btn.correct,
+  .option-btn.wrong,
+  .timer-text.urgent {
+    animation: none !important;
+  }
+}
