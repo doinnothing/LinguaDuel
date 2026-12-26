@@ -6906,22 +6906,26 @@ a:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 18px 28px;
+    padding: 20px 20px 30px;
   }
 
   .app-wrapper {
-    max-width: 1020px;
+    max-width: 1100px;
     width: 100%;
     margin: auto;
-    padding: 18px 24px 26px;
+    padding: 20px 28px 28px;
   }
 
-  /* Лобби: слева кабинет игрока, справа панель быстрого запуска */
+  .top-bar {
+    margin-bottom: 18px;
+  }
+
+  /* Лобби: слева кабинет игрока (ровно 6 строк), справа панель быстрого запуска */
   #screen-lobby.active {
     display: grid;
-    grid-template-columns: minmax(350px, 395px) minmax(0, 1fr);
+    grid-template-columns: minmax(380px, 415px) minmax(0, 1fr);
     align-items: start;
-    gap: 11px 22px;
+    gap: 11px 24px;
   }
 
   #resume-duel-banner {
@@ -6931,12 +6935,12 @@ a:focus-visible {
 
   #screen-lobby.active > .profile-block {
     grid-column: 1;
-    grid-row: 1 / span 7;
-    gap: 10px;
+    grid-row: 1 / span 6;
+    gap: 8px;
   }
 
   #screen-lobby.active:has(#resume-duel-banner.visible) > .profile-block {
-    grid-row: 2 / span 7;
+    grid-row: 2 / span 6;
   }
 
   #screen-lobby.active > .hero-card,
@@ -6950,21 +6954,45 @@ a:focus-visible {
     margin-top: 0;
   }
 
-  /* Выравниваем левую колонку по высоте с правой */
+  /* Отодвигаем кнопку «Гид» от углового орнамента карточки */
+  .hero-card {
+    padding: 13px 16px;
+  }
+
+  .hero-card-head {
+    padding-right: 52px;
+  }
+
+  /* Аккуратный профиль и сетка кнопок без визуального шума */
   .profile-card {
-    padding: 13px 14px;
+    padding: 12px 14px;
+  }
+
+  .profile-rank-row {
+    justify-content: flex-start;
+    gap: 5px 7px;
   }
 
   .daily-trigger-btn {
-    padding: 11px 14px;
+    padding: 10px 14px;
   }
 
   .menu-shortcuts-grid {
-    gap: 8px;
+    gap: 7px;
   }
 
   .menu-shortcuts-grid .history-trigger-btn {
-    padding: 9px 11px;
+    padding: 7px 11px;
+    gap: 3px;
+  }
+
+  /* Приглушаем фоновые узоры на мелких плитках, чтобы текст читался чище */
+  .menu-shortcuts-grid .history-trigger-btn::after {
+    opacity: 0.08 !important;
+  }
+
+  .menu-shortcuts-grid .history-trigger-btn:hover::after {
+    opacity: 0.15 !important;
   }
 
   .menu-shortcuts-grid .shop-shortcut-btn {
@@ -6978,21 +7006,26 @@ a:focus-visible {
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between;
-    padding: 9px 12px;
+    padding: 8px 12px;
   }
 
-  /* Превращаем 3 длинные полосы сложности в 3 компактные плитки в ряд (как «Режим игры») */
+  /* Плитки режима и сложности: в 1 строку заголовки, одинаковая высота */
+  .mode-card {
+    height: 100%;
+  }
+
   .diff-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 9px;
   }
 
   .diff-card {
+    height: 100%;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 12px 12px 11px;
+    padding: 12px 13px 12px 15px;
     gap: 6px;
   }
 
@@ -7010,19 +7043,20 @@ a:focus-visible {
   }
 
   .diff-name {
-    font-size: 13px;
-    padding-right: 40px;
+    font-size: 13.5px;
+    padding-right: 0;
+    white-space: nowrap;
   }
 
   .diff-desc {
     font-size: 11px;
-    line-height: 1.3;
+    line-height: 1.32;
   }
 
   .diff-tag {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 11px;
+    right: 11px;
   }
 
   .diff-card::after {
@@ -7031,7 +7065,7 @@ a:focus-visible {
     height: 50px;
   }
 
-  /* Нижний SEO-блок: обе карточки одинаковой высоты без пустоты под правой */
+  /* Нижний SEO-блок: ровные карточки без пустоты в центре */
   #screen-lobby.active > .seo-showcase {
     grid-column: 1 / -1;
     display: grid;
@@ -7040,10 +7074,14 @@ a:focus-visible {
     gap: 14px;
   }
 
+  .seo-card {
+    padding: 16px 18px;
+  }
+
   .seo-levels-links {
     grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: auto;
+    gap: 9px;
+    margin-top: 4px;
   }
 
   .seo-showcase > :last-child {
@@ -7053,7 +7091,7 @@ a:focus-visible {
   .seo-faq-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 8px 10px;
     align-items: start;
   }
 
@@ -7061,9 +7099,9 @@ a:focus-visible {
   #screen-duel.active,
   #screen-training.active {
     display: grid;
-    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-columns: 370px minmax(0, 1fr);
     align-items: start;
-    gap: 18px;
+    gap: 20px;
   }
 
   #screen-duel.active > .duel-hud,
@@ -7085,12 +7123,12 @@ a:focus-visible {
     grid-column: 1 / -1;
     flex-direction: row !important;
     align-items: flex-start;
-    gap: 18px !important;
+    gap: 20px !important;
   }
 
   #daily-play-area > .duel-hud,
   #review-play-area > .duel-hud {
-    flex: 0 0 360px;
+    flex: 0 0 370px;
     position: sticky;
     top: 16px;
   }
@@ -7128,7 +7166,7 @@ a:focus-visible {
     gap: 10px;
   }
 
-  /* Материалы: топ-100 слов в 2 колонки */
+  /* Материалы: топ-100 слов в 2 колонки, тексты комфортнее читать */
   #top100-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -7136,18 +7174,40 @@ a:focus-visible {
     max-height: 60vh;
   }
 
+  .reading-card {
+    max-width: 780px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .reading-passage {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
   /* Центрированные карточки комнаты друга, итогов и пустого экрана ошибок */
   #screen-friend-lobby.active > .room-card,
   #screen-gameover.active > .gameover-card,
   #review-empty-card,
   #review-summary-card {
-    max-width: 620px;
+    max-width: 640px;
     width: 100%;
     margin: 0 auto;
   }
 
   .modal-card.history-modal-card {
-    max-width: 620px;
+    max-width: 640px;
+  }
+
+  /* Вкладки магазина на ПК — в одну аккуратную строку */
+  .shop-tabs-row {
+    flex-wrap: nowrap;
+  }
+
+  .shop-tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px;
   }
 
   .github-widget {
@@ -7263,3 +7323,274 @@ body[data-theme="sakura"]::before {
   [data-theme="sakura"] body::before,
   body[data-theme="sakura"]::before { display: none; }
 }
+/* ==========================================================================
+   АПГРЕЙД ТЕМ И ПК-ВЕРСИИ (вставлять в самый конец styles.css)
+   ========================================================================== */
+[data-theme="espana"] {
+  --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 8L48 32L72 40L48 48L40 72L32 48L8 40L32 32Z' fill='none' stroke='%23e0a53a' stroke-width='1.5' stroke-linecap='round' opacity='0.16'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23d1492f' opacity='0.3'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%23627d32' opacity='0.25'/%3E%3Ccircle cx='80' cy='80' r='6' fill='%23627d32' opacity='0.25'/%3E%3C/svg%3E");
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' viewBox='0 0 32 12'%3E%3Cpath d='M0 0Q16 8 32 0' fill='none' stroke='%239b7c56' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M8 3L16 12L24 3Z' fill='%23d1492f' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Ccircle cx='0' cy='3' r='2.5' fill='%23d99b26' opacity='1'/%3E%3C/svg%3E");
+  --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='46' cy='0' r='20' fill='%23d99b26' opacity='1'/%3E%3Cpath d='M20 0L4 6M24 14L10 24M32 22L24 38M46 26L42 42' fill='none' stroke='%23d1492f' stroke-width='3' stroke-linecap='round' opacity='1'/%3E%3C/svg%3E");
+}
+[data-theme="ocean"] {
+  --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cpath d='M0 15Q15 0 30 15T60 15' fill='none' stroke='%237fb2e5' stroke-width='1.5' stroke-linecap='round' opacity='0.22'/%3E%3Cpath d='M0 30Q15 15 30 30T60 30' fill='none' stroke='%232dd4bf' stroke-width='1.5' stroke-linecap='round' opacity='0.12'/%3E%3C/svg%3E");
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' viewBox='0 0 32 12'%3E%3Cpath d='M0 4Q8 12 16 4T32 4' fill='none' stroke='%231967b2' stroke-width='2.5' stroke-linecap='round' opacity='1'/%3E%3Ccircle cx='16' cy='2' r='1.8' fill='%230d9488' opacity='1'/%3E%3C/svg%3E");
+  --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='46' cy='0' r='14' fill='%231967b2' opacity='1'/%3E%3Cpath d='M26 0A20 20 0 0 0 46 20M16 0A30 30 0 0 0 46 30' fill='none' stroke='%230d9488' stroke-width='3' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M6 0A40 40 0 0 0 46 40' fill='none' stroke='%23e09f24' stroke-width='2' stroke-linecap='round' opacity='1'/%3E%3C/svg%3E");
+}
+[data-theme="emerald"] {
+  --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath d='M15 70Q35 45 70 20' fill='none' stroke='%2334d399' stroke-width='1.5' stroke-linecap='round' opacity='0.14'/%3E%3Cpath d='M38 46Q22 42 24 28Q40 30 38 46ZM52 34Q68 40 66 54Q50 50 52 34Z' fill='%2384cc16' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='0.11'/%3E%3C/svg%3E");
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='13' viewBox='0 0 36 13'%3E%3Cpath d='M0 3H36' fill='none' stroke='%2334705c' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M10 3Q4 9 10 13Q16 9 10 3Z' fill='%2310b981' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M27 3Q23 8 27 10Q31 8 27 3Z' fill='%2384cc16' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3C/svg%3E");
+  --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M46 40Q30 20 0 0' fill='none' stroke='%2310b981' stroke-width='2' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M24 17Q22 2 36 4Q38 18 24 17ZM32 27Q18 24 16 38Q30 40 32 27Z' fill='%2384cc16' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3C/svg%3E");
+}
+[data-theme="violet"] {
+  --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z' transform='translate%2820 25%29 scale%280.8%29' fill='%23c4b5fd' opacity='0.35'/%3E%3Cpath d='M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z' transform='translate%2888 70%29 scale%280.5%29' fill='%23f0abfc' opacity='0.4'/%3E%3Ccircle cx='60' cy='15' r='1.2' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='35' cy='90' r='1.5' fill='%23a855f7' opacity='0.6'/%3E%3Ccircle cx='105' cy='110' r='1' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='100' cy='25' r='1' fill='%23fff' opacity='0.3'/%3E%3C/svg%3E");
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='13' viewBox='0 0 40 13'%3E%3Cpath d='M0 2Q20 8 40 2' fill='none' stroke='%23534085' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z' transform='translate%2820 8%29 scale%280.7%29' fill='%23fbbf24' opacity='1'/%3E%3Ccircle cx='0' cy='3' r='2' fill='%23ec4899' opacity='1'/%3E%3C/svg%3E");
+  --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M32 6A13 13 0 1 0 42 27A10 10 0 1 1 32 6Z' fill='%23e9d5ff' stroke='none' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z' transform='translate%2812 11%29 scale%280.8%29' fill='%23fbbf24' opacity='1'/%3E%3Cpath d='M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z' transform='translate%2816 33%29 scale%280.5%29' fill='%23ec4899' opacity='1'/%3E%3C/svg%3E");
+}
+[data-theme="amber"] {
+  --page-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='20' cy='30' r='2' fill='%23fbbf24' opacity='0.35'/%3E%3Ccircle cx='70' cy='15' r='1.2' fill='%23fde68a' opacity='0.4'/%3E%3Ccircle cx='85' cy='75' r='2.5' fill='%23ea580c' opacity='0.3'/%3E%3Ccircle cx='45' cy='65' r='1' fill='%23fbbf24' opacity='0.5'/%3E%3Cpath d='M50 100Q60 85 55 70' fill='none' stroke='%23f59e0b' stroke-width='1.5' stroke-linecap='round' opacity='0.15'/%3E%3C/svg%3E");
+  --garland: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='13' viewBox='0 0 32 13'%3E%3Cpath d='M0 2H32' fill='none' stroke='%23755038' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Cpath d='M16 2V6' fill='none' stroke='%23d8b89a' stroke-width='1.5' stroke-linecap='round' opacity='1'/%3E%3Ccircle cx='16' cy='9' r='3.5' fill='%23f59e0b' opacity='1'/%3E%3Ccircle cx='16' cy='9' r='1.5' fill='%23fef3c7' opacity='1'/%3E%3C/svg%3E");
+  --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Ccircle cx='46' cy='0' r='18' fill='%23f59e0b' opacity='1'/%3E%3Ccircle cx='46' cy='0' r='26' fill='%23ea580c' opacity='0.35'/%3E%3Ccircle cx='46' cy='0' r='36' fill='%23ea580c' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+html:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]), html:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) body,
+body:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) {
+  background-image: var(--page-art),
+    radial-gradient(circle at 15% 10%, rgba(var(--accent-rgb), 0.28), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(var(--accent-rgb), 0.2), transparent 50%);
+}
+:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar::after {
+  height: 13px;
+  background: var(--garland) repeat-x left top;
+}
+:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .hero-card::after {
+  content: "";
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  opacity: 0.9;
+  background: var(--corner) no-repeat center / contain;
+}
+:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .hero-card {
+  background: linear-gradient(120deg, var(--bg-surface) 55%, var(--accent-soft)), var(--bg-surface);
+}
+:is([data-theme="espana"], [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) :is(.brand-title, .modal-title, .room-title) {
+  color: var(--accent-text);
+}
+/* Тёмные темы: мягкое свечение доски и выбранных карточек */
+:is([data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .app-wrapper {
+  box-shadow: 0 8px 0 var(--shadow-color), 0 0 60px rgba(var(--accent-rgb), 0.22), 0 24px 55px var(--board-shadow);
+}
+:is([data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) :is(.mode-card, .diff-card).selected {
+  box-shadow: 0 5px 0 var(--accent-shadow), 0 0 18px rgba(var(--accent-rgb), 0.35);
+}
+
+/* ---------- ПК ---------- */
+@media (min-width: 880px) {
+  .app-wrapper { padding: 24px 30px 30px; }
+  .brand-title { font-size: 23px; }
+  .brand-sub { font-size: 12px; }
+  .icon-pill-btn { font-size: 13px; padding: 8px 13px; }
+  .hero-card { padding: 20px 22px; }
+  .hero-card h1 { font-size: 26px; }
+  .hero-card p { font-size: 14px; max-width: 60ch; }
+  #btn-start-duel.primary-btn { font-size: 19px; padding: 17px; }
+  .modal-card { max-width: 500px; padding: 24px; }
+  .modal-card.history-modal-card { max-width: 760px; }
+
+  /* Списки в окнах (история, словарь, магазин, достижения, топ) в 2 колонки */
+  :is(.history-list, .leaderboard-list):has(> :is(.history-item, .vocab-card, .shop-item-card, .ach-card, .leaderboard-row)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    align-items: start;
+  }
+  :is(.history-list, .leaderboard-list) > :is(.history-empty, .qa-section-block) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-wrapper { max-width: 1160px; }
+  #screen-lobby.active {
+    grid-template-columns: 420px minmax(0, 1fr);
+    column-gap: 30px;
+  }
+  #screen-duel.active, #screen-training.active {
+    grid-template-columns: 420px minmax(0, 1fr);
+    gap: 26px;
+  }
+  #daily-play-area > .duel-hud, #review-play-area > .duel-hud { flex-basis: 420px; }
+  .question-card { padding: 26px; gap: 16px; }
+  .question-prompt { font-size: 25px; }
+  .option-btn { font-size: 17px; padding: 17px 18px; }
+  .word-chip { font-size: 17px; padding: 11px 16px; }
+}
+
+/* Низкие экраны ноутбуков: компактнее по высоте */
+@media (min-width: 880px) and (max-height: 800px) {
+  body { padding-top: 10px; }
+  .hero-card { padding: 12px 18px; }
+  .hero-card h1 { font-size: 21px; }
+  #btn-start-duel.primary-btn { padding: 12px; }
+  .question-card { padding: 18px; gap: 11px; }
+  .option-btn { padding: 12px 14px; }
+}
+/* ===== ТЕМЫ V2: новые цвета, шапка, кнопки (вставлять в самый конец) ===== */
+:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))) {
+  --bg-outer: #3a1208;
+  --bg-primary: #fde9c8;
+  --bg-surface: #fffaf0;
+  --bg-surface-hover: #fff2d8;
+  --bg-elevated: #fbd99f;
+  --bg-inset: #f3cc8c;
+  --border-color: #c9772f;
+  --border-subtle: #e8b877;
+  --shadow-color: #a85a22;
+  --accent-color: #c8321a;
+  --accent-deep: #a3220f;
+  --accent-shadow: #6e1406;
+  --accent-rgb: 200,50,26;
+  --accent-text: #8f1f0c;
+  --accent-on: #fff;
+  --head: linear-gradient(120deg, #8f1f0c,#c8321a 55%,#b85c00);
+  --radius-lg: 18px;
+}
+[data-theme="ocean"] {
+  --bg-outer: #06294a;
+  --bg-primary: #e3f4fb;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eefaff;
+  --bg-elevated: #cbeaf6;
+  --bg-inset: #b8e0f0;
+  --border-color: #3c97bd;
+  --border-subtle: #a3d3e6;
+  --shadow-color: #2a7598;
+  --accent-color: #0369a1;
+  --accent-deep: #075985;
+  --accent-shadow: #0c4361;
+  --accent-rgb: 3,105,161;
+  --accent-text: #075985;
+  --accent-on: #fff;
+  --head: linear-gradient(120deg, #0c4a6e,#0369a1 55%,#0f766e);
+  --radius-lg: 24px;
+}
+[data-theme="emerald"] {
+  --bg-outer: #020b08;
+  --bg-primary: #06201a;
+  --bg-surface: #0d3429;
+  --bg-surface-hover: #124436;
+  --bg-elevated: #17523f;
+  --bg-inset: #04140f;
+  --border-color: #2fa47a;
+  --border-subtle: #1d644c;
+  --shadow-color: #01100a;
+  --accent-color: #34e0a1;
+  --accent-deep: #14b87e;
+  --accent-shadow: #05603f;
+  --accent-rgb: 52,224,161;
+  --accent-text: #b5f7db;
+  --accent-on: #022c1d;
+  --head: linear-gradient(120deg, #064e3b,#047857 60%,#3f6212);
+  --radius-lg: 14px;
+}
+[data-theme="violet"] {
+  --bg-outer: #08031a;
+  --bg-primary: #140a2e;
+  --bg-surface: #221345;
+  --bg-surface-hover: #2d1a5a;
+  --bg-elevated: #38216b;
+  --bg-inset: #0d0620;
+  --border-color: #7c55d6;
+  --border-subtle: #492f88;
+  --shadow-color: #05010f;
+  --accent-color: #c473ff;
+  --accent-deep: #9333ea;
+  --accent-shadow: #4c1d95;
+  --accent-rgb: 196,115,255;
+  --accent-text: #eed9ff;
+  --accent-on: #1c0536;
+  --head: linear-gradient(120deg, #3b0764,#6d28d9 55%,#a21caf);
+  --radius-lg: 22px;
+}
+[data-theme="amber"] {
+  --bg-outer: #120802;
+  --bg-primary: #27140a;
+  --bg-surface: #3a1f0e;
+  --bg-surface-hover: #4a2913;
+  --bg-elevated: #573116;
+  --bg-inset: #1a0d05;
+  --border-color: #b86a22;
+  --border-subtle: #70431d;
+  --shadow-color: #0d0501;
+  --accent-color: #ffb020;
+  --accent-deep: #f08300;
+  --accent-shadow: #7a3b05;
+  --accent-rgb: 255,176,32;
+  --accent-text: #ffe0a3;
+  --accent-on: #2a1300;
+  --head: linear-gradient(120deg, #78350f,#b45309 55%,#9a3412);
+  --radius-lg: 12px;
+}
+
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .app-wrapper { border-color: var(--accent-color); }
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar {
+  background: var(--head);
+  border: 2px solid var(--accent-shadow);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 0 var(--accent-shadow);
+  padding: 10px;
+  margin-bottom: 22px;
+}
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar .brand, :is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar .brand-title, :is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar .brand-sub {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .top-bar::after { top: calc(100% + 6px); }
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) :is(.profile-card:not(.has-banner), .mode-card, .diff-card, .question-card, .duel-hud) {
+  border-top: 5px solid var(--accent-color);
+}
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) :is(.primary-btn, .audio-play-btn) {
+  background: var(--head);
+  color: #fff;
+  border-radius: 999px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) :is(.mode-card, .diff-card).selected {
+  background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.32), var(--bg-surface) 80%);
+}
+:is(:is([data-theme="espana"], html:not([data-theme]):not(:has(body[data-theme]))), [data-theme="ocean"], [data-theme="emerald"], [data-theme="violet"], [data-theme="amber"]) .option-btn:not(.correct):not(.wrong) .option-key {
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: var(--accent-on);
+}
+/* ===== Шапка без яркой заливки ===== */
+.top-bar {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--border-color) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 2px 14px !important;
+  margin-bottom: 18px !important;
+}
+.top-bar::after {
+  top: 100% !important;
+}
+.top-bar .brand,
+.top-bar .brand-title {
+  color: var(--accent-text) !important;
+  text-shadow: none !important;
+}
+.top-bar .brand-sub {
+  color: var(--text-secondary) !important;
+  text-shadow: none !important;
+}
+@media (max-width: 640px) {
+  .top-bar {
+    padding: 2px 2px 9px !important;
+    margin-bottom: 12px !important;
+  }
+}
+
