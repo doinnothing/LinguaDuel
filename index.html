@@ -109,7 +109,7 @@
     (function applySavedThemeEarly() {
       try {
         var savedTheme = localStorage.getItem("linguaduel_theme");
-        var validThemes = ["ocean", "espana", "emerald", "violet", "amber"];
+        var validThemes = ["ocean", "espana", "emerald", "violet", "amber", "sakura"];
         if (savedTheme && validThemes.indexOf(savedTheme) !== -1) {
           document.documentElement.setAttribute("data-theme", savedTheme);
         } else {
@@ -121,7 +121,7 @@
       
     })(); 
   </script>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Yandex.Metrika counter -->
@@ -739,6 +739,13 @@
           <span class="theme-option-left">
             <span class="theme-swatch amber"></span>
             <span>Sunset Amber</span>
+          </span>
+          <span class="theme-check">✓</span>
+        </button>
+        <button type="button" class="theme-option-btn" data-theme-choice="sakura" role="menuitemradio" aria-checked="false">
+          <span class="theme-option-left">
+            <span class="theme-swatch sakura"></span>
+            <span>Сакура 🌸</span>
           </span>
           <span class="theme-check">✓</span>
         </button>
@@ -1928,7 +1935,7 @@
 
     const PRESET_AVATARS = ["🦊", "🐼", "🦁", "🐸", "🐙", "🦄", "🐝", "🦉", "🌮", "🔥"];
     const ALLOWED_DUEL_REACTIONS = ["🔥", "😅", "👏", "🤯", "😎"];
-    const VALID_THEMES = ["ocean", "espana", "emerald", "violet", "amber"];
+    const VALID_THEMES = ["ocean", "espana", "emerald", "violet", "amber", "sakura"];
     const HISTORY_STORAGE_KEY = "lingoduel_history";
     const HISTORY_MAX_ITEMS = 30;
     const ELO_STORAGE_KEY = "linguaduel_rank";
@@ -2530,7 +2537,8 @@
         espana: "España Roja",
         emerald: "Emerald Neon",
         violet: "Cyber Violet",
-        amber: "Sunset Amber"
+        amber: "Sunset Amber",
+        sakura: "Сакура 🌸"
       };
 
       const settingsModal = document.getElementById("settings-modal");

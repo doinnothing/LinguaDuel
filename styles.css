@@ -7155,3 +7155,111 @@ a:focus-visible {
     margin: 0 auto;
   }
 }
+/* ==========================================================================
+   ТЕМА 6: САКУРА (вставлять в самый конец styles.css)
+   ========================================================================== */
+[data-theme="sakura"] {
+  --bg-outer: #e8a7bb;
+  --bg-primary: #fdeef2;
+  --bg-surface: #fff9fa;
+  --bg-surface-hover: #fff1f5;
+  --bg-elevated: #fbdfe7;
+  --bg-inset: #f7d2dd;
+
+  --border-color: #d9879f;
+  --border-subtle: #efbccb;
+  --shadow-color: #b8647f;
+  --board-shadow: rgba(84, 28, 52, 0.38);
+
+  --text-primary: #3f1c2c;
+  --text-secondary: #7c4a5e;
+
+  --accent-color: #c92f6b;
+  --accent-deep: #ab2058;
+  --accent-shadow: #781339;
+  --accent-2: #66804a;
+  --accent-rgb: 201, 47, 107;
+  --accent-soft: rgba(201, 47, 107, 0.12);
+  --accent-text: #941a4b;
+  --accent-on: #ffffff;
+
+  --player-color: #557536;
+  --player-deep: #3f5927;
+  --bot-color: #c92f6b;
+  --bot-deep: #9c1f50;
+
+  --stakes-bg: #fff0cc;
+  --stakes-border: #c98a2b;
+  --stakes-text: #754705;
+
+  --success-color: #4f772d;
+  --success-bg: #e8f2da;
+  --success-shadow: #314e19;
+  --success-text: #2a4515;
+
+  --danger-color: #c62f2f;
+  --danger-bg: #fde0de;
+  --danger-shadow: #821c1c;
+  --danger-text: #8a1c1c;
+
+  --azulejo-1: #d6497d;
+  --azulejo-2: #7c9458;
+  --azulejo-3: #f4b4c6;
+}
+
+.theme-swatch.sakura { background: linear-gradient(135deg, #c92f6b, #ffc2d4); }
+
+/* Верхняя кайма доски: цветы */
+[data-theme="sakura"] .app-wrapper::before {
+  background-color: var(--azulejo-1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 15' width='34' height='15'%3E%3Cg transform='translate%289 8%29 scale%280.32%29' fill='%23fff0f4'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2825 11%29 rotate%2845%29 scale%280.3%29' fill='%23f8b4c8'/%3E%3C/svg%3E");
+  background-size: 34px 100%;
+  background-repeat: repeat-x;
+}
+
+/* Гирлянда под шапкой: цветы вместо флажков */
+[data-theme="sakura"] .top-bar::after {
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14' width='48' height='14'%3E%3Cg transform='translate%2810 7%29 scale%280.33%29' fill='%23f48fb1'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cg transform='translate%2834 6%29 scale%280.25%29' fill='%23f8b4c8'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3C/svg%3E") repeat-x left top / 48px 12px;
+}
+
+/* Цветок в углу главной карточки */
+[data-theme="sakura"] .hero-card::after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cg transform='translate%2830 16%29 scale%280.65%29' fill='%23f48fb1'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cg transform='translate%2813 9%29 scale%280.3%29' fill='%23f8b4c8'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2837 42%29 rotate%2830%29 scale%280.35%29' fill='%23f48fb1'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Веточка сакуры на кнопках и карточках */
+[data-theme="sakura"] .menu-shortcuts-grid .history-trigger-btn::after,
+[data-theme="sakura"] .daily-trigger-btn::after,
+[data-theme="sakura"] .mode-card::after,
+[data-theme="sakura"] .diff-card::after,
+[data-theme="sakura"] .hero-card::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cpath d='M122 60Q86 52 66 34T22 20M72 40Q76 24 94 14' fill='none' stroke='%238a5560' stroke-width='3' stroke-linecap='round'/%3E%3Cg transform='translate%2894 16%29 scale%280.6%29' fill='%23f48fb1'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cg transform='translate%2862 32%29 scale%280.5%29' fill='%23f8b4c8'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cg transform='translate%2828 21%29 scale%280.4%29' fill='%23f48fb1'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cg transform='translate%28104 48%29 scale%280.45%29' fill='%23f8b4c8'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%280%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%2872%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28144%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28216%29'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='rotate%28288%29'/%3E%3Ccircle r='4' fill='%23c22d68'/%3E%3C/g%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2844 48%29 rotate%2860%29 scale%280.4%29' fill='%23f48fb1'/%3E%3C/svg%3E");
+  opacity: 0.3;
+}
+
+/* Падающие лепестки (только CSS, без JS) */
+[data-theme="sakura"] body::before,
+body[data-theme="sakura"]::before {
+  content: "";
+  position: fixed;
+  top: -400px;
+  left: -300px;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' width='300' height='400'%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2830 60%29 rotate%2835%29 scale%280.6%29' fill='%23f48fb1'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%28170 30%29 rotate%28-50%29 scale%280.45%29' fill='%23f8b4c8'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%28255 150%29 rotate%28120%29 scale%280.65%29' fill='%23ee7fa5'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2895 210%29 rotate%28200%29 scale%280.5%29' fill='%23f8b4c8'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%28200 290%29 rotate%2870%29 scale%280.55%29' fill='%23f48fb1'/%3E%3Cpath d='M0 0C-9-5-10-17-4-20L0-16L4-20C10-17 9-5 0 0Z' transform='translate%2850 355%29 rotate%28-110%29 scale%280.4%29' fill='%23ee7fa5'/%3E%3C/svg%3E");
+  background-size: 300px 400px;
+  opacity: 0.55;
+  animation: sakuraFall 18s linear infinite;
+}
+
+@keyframes sakuraFall {
+  to { transform: translate3d(300px, 400px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="sakura"] body::before,
+  body[data-theme="sakura"]::before { display: none; }
+}
