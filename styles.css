@@ -6539,3 +6539,123 @@
       background: var(--border-color);
       border-radius: 999px;
     }
+    /* ===== ДИЗАЙН V2: AZULEJO ===== */
+
+/* 1. Керамическая кайма вместо полосок */
+.app-wrapper::before {
+  height: 10px;
+  background-color: var(--azulejo-1);
+  background-image:
+    radial-gradient(circle, var(--azulejo-3) 0 2px, transparent 2.5px),
+    conic-gradient(from 45deg, var(--azulejo-2) 25%, transparent 0 50%, var(--azulejo-2) 0 75%, transparent 0);
+  background-size: 14px 10px;
+}
+
+/* 2. Главная карточка: угол расписной плитки вместо звёздочки */
+.hero-card::after {
+  content: "";
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  opacity: 0.9;
+  background: radial-gradient(circle at 100% 0,
+    var(--azulejo-1) 0 13px, var(--azulejo-3) 13px 18px,
+    transparent 18px 23px, var(--azulejo-2) 23px 28px,
+    transparent 29px 34px, var(--azulejo-1) 34px 36px,
+    transparent 37px);
+}
+.hero-card-head { padding-right: 36px; }
+
+/* 3. Заголовки разделов: без капса, с маленькой плиткой */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 9px 1px 2px;
+  background: var(--azulejo-1);
+  box-shadow: 0 0 0 2px var(--azulejo-3);
+  transform: rotate(45deg);
+}
+
+/* 4. Выбранный режим и сложность видно сразу */
+.mode-card.selected::before {
+  content: "✓";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: var(--accent-on);
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.diff-card.selected::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: repeating-linear-gradient(var(--azulejo-1) 0 10px, var(--azulejo-3) 10px 14px, var(--azulejo-2) 14px 24px);
+}
+
+/* 5. Дуэль: значок VS между игроками */
+.hp-grid { position: relative; gap: 16px; }
+.hp-grid::after {
+  content: "VS";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 6px;
+  background: var(--accent-color);
+  border: 2px solid var(--azulejo-3);
+  color: transparent;
+  pointer-events: none;
+}
+.hp-grid::before {
+  content: "VS";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  font: 900 10px var(--font-sans);
+  color: var(--accent-on);
+  pointer-events: none;
+}
+
+/* 6. Цветная кайма у окон и экрана победы */
+.modal-card,
+.gameover-card {
+  background-image:
+    repeating-linear-gradient(90deg, var(--azulejo-1) 0 18px, var(--azulejo-3) 18px 26px, var(--azulejo-2) 26px 44px, var(--azulejo-3) 44px 52px),
+    var(--paper-grain);
+  background-size: 100% 7px, auto;
+  background-repeat: no-repeat, repeat;
+}
+
+/* 7. Видимый фокус с клавиатуры */
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--azulejo-3);
+  outline-offset: 3px;
+}
+
+/* 8. Фикс: блик на кнопке ответа теперь проигрывается при наведении */
+.submit-answer-btn:not(:disabled):not(:hover)::after { left: -65%; }
