@@ -7650,4 +7650,93 @@ html:not([data-theme]):not(:has(body[data-theme])) {
     0 0 18px 2px rgba(var(--glow), 0.5),
     0 0 50px 6px rgba(var(--glow), 0.22);
 }
+/* ==========================================================================
+   ДИЗАЙН V4: СПОКОЙНАЯ ПЛИТКА
+   Яркое — только кайма, главная кнопка и выбранный вариант.
+   Объём (нижняя грань) — только у того, что нажимается.
+   ========================================================================== */
+:root:root:root:root {
+  --soft: 0 6px 18px -12px color-mix(in srgb, var(--shadow-color) 70%, transparent);
+  --radius-lg: 18px;
 
+  /* доска: без неона и узора под текстом */
+  .app-wrapper {
+    background-image: var(--paper-grain);
+    border: 2px solid var(--border-color);
+    box-shadow: 0 30px 60px -20px var(--board-shadow);
+  }
+
+  /* статичные карточки плоские */
+  :is(.hero-card, .profile-card:not(.has-banner), .seo-card, .duel-settings-card,
+      .question-card, .duel-hud, .room-card, .gameover-card, .daily-top-card) {
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--soft);
+  }
+  :is(.hero-card, .profile-card:not(.has-banner), .seo-card, .duel-settings-card) {
+    background: var(--bg-surface) !important;
+  }
+  .hero-card::before { display: none; }
+  .hero-card { padding-block: 18px; }
+  .hero-card h1 { font-size: 23px; letter-spacing: -0.01em; text-wrap: balance; }
+  .hero-card p { font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+
+  /* гирлянда под шапкой убрана (у сакуры остаётся) */
+  .top-bar { border-bottom-width: 1px !important; }
+  .top-bar::after { display: none; }
+  :is([data-theme="sakura"] .top-bar)::after { display: block; }
+
+  /* кнопки и плитки: одна тонкая рамка и короткая грань */
+  :is(.mode-card, .diff-card, .timer-pill-btn, .option-btn:not(.correct):not(.wrong):not(.selected-pending),
+      .history-trigger-btn:not(.quest-ready):not(.ready), .icon-pill-btn:not(.active)) {
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 0 var(--border-subtle);
+  }
+  .option-btn { background-color: var(--bg-surface); }
+  .option-btn.correct { background-color: var(--success-bg); }
+  .option-btn.wrong { background-color: var(--danger-bg); }
+  .option-btn.selected-pending { background-color: var(--accent-soft); }
+
+  :is(.mode-card, .diff-card, .timer-pill-btn).selected {
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 3px 0 var(--accent-shadow);
+    transform: none;
+  }
+  :is(.mode-card, .diff-card)::after,
+  .history-trigger-btn::after { display: none; }
+  .daily-trigger-btn:not(.done) { animation: none; }
+  :is(.mode-card, .diff-card, .history-trigger-btn, .option-btn:not(:disabled):not(.resolved)):active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--border-color);
+  }
+
+  .primary-btn:not(:disabled) {
+    box-shadow: 0 4px 0 var(--accent-shadow), var(--soft);
+  }
+  .primary-btn:not(:disabled):active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--accent-shadow);
+  }
+
+  /* читаемость */
+  :is(.mode-sub, .diff-desc, .explanation-text, .seo-text, .quest-desc, .ach-desc, .shop-item-sub) {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .question-prompt { text-wrap: balance; }
+
+  /* пунктир заменён тонкими линиями */
+  :is(.reaction-bar, .history-toolbar, .duel-settings-body, .seo-showcase,
+      .github-footer-wrap, .qa-section-head) {
+    border-style: solid;
+    border-width: 0;
+    border-color: var(--border-subtle);
+  }
+  :is(.reaction-bar, .duel-settings-body, .seo-showcase, .github-footer-wrap) { border-top-width: 1px; }
+  :is(.history-toolbar, .qa-section-head) { border-bottom-width: 1px; }
+}
+
+/* iPhone не будет приближать страницу при вводе */
+@media (pointer: coarse) {
+  input.nickname-input, input.vocab-note-input, input.review-note-input { font-size: 16px; }
+}
